@@ -16,6 +16,24 @@ symfony server:start -d
 
 Open the local URL printed by the Symfony CLI. Each work can be read in the browser or downloaded in Fountain screenplay format.
 
+## In the browser
+
+Bard also runs with no server, on PHP compiled to WebAssembly by
+[lyrixx/php-wasm-builder](https://github.com/lyrixx/php-wasm-builder): https://survos-sites.github.io/bard/.
+It needs Docker, [castor](https://castor.jolicode.com) and node:
+
+```bash
+castor wasm:build    # a copy of bard in prod, on SQLite, and PHP 8.6 with it in it, in site/
+castor wasm:smoke    # boots the build in node, and asks it for pages
+castor wasm:serve    # http://127.0.0.1:8000/bard/
+```
+
+The corpus is not in the build. `castor wasm:publish-corpus` loads it into SQLite with `app:load`
+and publishes it on Hugging Face, as [museado/bard-sqlite](https://huggingface.co/datasets/museado/bard-sqlite),
+with `hf/README.md` as its card. The page downloads it on the first visit, with a progress bar, and
+keeps it in IndexedDB until `site/build/data.json` names another version. `.github/workflows/pages.yml`
+deploys `site/` on each push to `main`.
+
 ## Data
 
 The corpus is not committed to this repository. `app:load` downloads `oss-textdb.zip` from the [Open Source Shakespeare downloads page](https://www.opensourceshakespeare.org/downloads/) to `data/oss-textdb.zip` on first run (resumable, via `survos/fetch-bundle`) and reads the tables straight out of the archive through PHP's `zip://` stream wrapper — nothing is ever unpacked to disk.
