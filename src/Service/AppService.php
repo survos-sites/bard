@@ -43,7 +43,11 @@ final class AppService
         $this->archive->ensure($io, $refresh);
 
         $connection = $this->em->getConnection();
-        $connection->executeStatement('TRUNCATE bard_paragraph, bard_chapter, bard_character, bard_work CASCADE');
+        // Children first; the platform writes TRUNCATE (PostgreSQL) or DELETE FROM (SQLite, in the browser build)
+        $platform = $connection->getDatabasePlatform();
+        foreach (['bard_paragraph', 'bard_chapter', 'bard_character', 'bard_work'] as $table) {
+            $connection->executeStatement($platform->getTruncateTableSQL($table, true));
+        }
 
         $this->loadWorks();
         $this->loadCharacters();
