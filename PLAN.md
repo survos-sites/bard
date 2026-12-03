@@ -4,6 +4,8 @@ Current and near-term work. Append decision records as work progresses.
 
 ## Status
 
+December 2026: BardChat ships as a per-play reader with Folger TEI evidence, Wikipedia introductions, and an optional DuckDB passage index. See the README. The parked Scholar proposal below records the earlier Postgres experiment.
+
 Corpus loads itself (`app:load` fetches `oss-textdb.zip` and reads it in place via `zip://`).
 Scene-level vectorization is wired but unrun — `app:vectorize` needs `OPENAI_API_KEY`.
 
@@ -203,3 +205,13 @@ embedding of the question plus one chat completion over ~5 retrieved scenes.
   today (~300ms full load), but it's the first number that degrades on a phone.
 - Publish the normalized tables as a Hugging Face dataset.
 - Derive stable chunks for Symfony AI vector-store tests.
+
+
+## Deferred: shared TEI reading library
+
+Harvest's `TeiTranscriptParser` handles oral-history speech turns and AFC's speaker-in-paragraph
+format. VoxStory consumes Folio dialogue (speaker, text, optional start/end times); Cue uses timed
+subtitles. Bard's Folger TEI also needs verse lines, stage directions, speaker references and
+citation anchors. Before extracting shared code, exercise one interview and one play against the
+same plain-PHP reader. Keep edition-specific adapters in their apps until that interface is clear.
+A Symfony bundle or a character-by-character Wikipedia ingestion queue can wait.

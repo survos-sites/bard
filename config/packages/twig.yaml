@@ -1,4 +1,6 @@
 twig:
+    globals:
+        bard_chat_enabled: '%env(bool:BARD_CHAT_ENABLED)%'
     file_name_pattern: '*.twig'
 
 when@test:

@@ -28,6 +28,12 @@ test('bard answers, with the corpus', async () => {
     assert.equal(index.status, 200, `/ answers ${index.status}: ${index.body.slice(0, 500)}`);
     assert.match(index.body, /Hamlet/, 'The index does not list Hamlet: the corpus is not there.');
 
+    const folger = await get('/works/hamlet/folger');
+    assert.equal(folger.status, 200);
+    assert.match(folger.body, /Folger Shakespeare Library/);
+    assert.doesNotMatch(folger.body, /Ask BardChat/);
+    assert.equal((await get('/works/hamlet/chat')).status, 404);
+
     const workId = /\/works\/([^"/.?]+)"/.exec(index.body)?.[1];
     assert.ok(workId, 'The index links to no work.');
     for (const path of [`/works/${workId}`, `/works/${workId}.fountain`]) {

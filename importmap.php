@@ -20,19 +20,21 @@
  *     package_specifier?: string, // Remote "package-name/path" specifier, defaults to the import name
  *     type?: 'js'|'css'|'json',
  *     entrypoint?: bool,
+ *     esm?: bool,                 // Whether jsDelivr's ESM build is used, defaults to true
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
-    '@hotwired/stimulus' => ['version' => '3.2.2'],
-    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
-    '@hotwired/turbo' => ['version' => '8.0.23'],
-    '@tabler/core' => ['version' => '1.6.1'],
-    '@tabler/core/dist/css/tabler.min.css' => ['version' => '1.6.1', 'type' => 'css'],
-    'flag-icons/css/flag-icons.min.css' => ['version' => '7.5.0', 'type' => 'css'],
-    '@floating-ui/dom' => ['version' => '1.8.0'],
     '@floating-ui/core' => ['version' => '1.8.0'],
+    '@floating-ui/dom' => ['version' => '1.8.0'],
     '@floating-ui/utils' => ['version' => '0.2.12'],
     '@floating-ui/utils/dom' => ['version' => '0.2.12'],
+    '@hotwired/stimulus' => ['version' => '3.2.2'],
+    '@hotwired/turbo' => ['version' => '8.0.23'],
+    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    '@tabler/core' => ['version' => '1.8.1'],
+    '@tabler/core/dist/css/tabler.min.css' => ['version' => '1.8.1', 'type' => 'css'],
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'deep-chat/dist/deepChat.bundle.js' => ['version' => '2.5.1'],
+    'flag-icons/css/flag-icons.min.css' => ['version' => '7.5.0', 'type' => 'css'],
     'marked' => ['version' => '18.0.14'],
 ];

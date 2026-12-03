@@ -9,7 +9,12 @@
                 <div class="text-secondary text-uppercase">{{ work.genre.label }} · {{ work.year }}</div>
                 <h1>{{ work.longTitle }}</h1>
             </div>
-            <div class="ms-auto">
+            <div class="ms-auto d-flex gap-2 flex-wrap align-items-center">
+                <a href="{{ work.ossUrl }}">Open Source Shakespeare</a>
+                {% if work.play %}
+                    <a href="{{ path('work_edition', work.rp) }}">Folger edition</a>
+                    {% if bard_chat_enabled %}<a class="btn btn-primary" href="{{ path('work_chat', work.rp) }}">Ask BardChat</a>{% endif %}
+                {% endif %}
                 <a class="btn btn-primary" href="{{ path('work_fountain', work.rp) }}">Download Fountain</a>
             </div>
         </div>
@@ -20,12 +25,15 @@
                 <section class="card mb-4">
                     <div class="card-header">
                         <h2 class="card-title">Act {{ chapter.section }}, Scene {{ chapter.scene }} — {{ chapter.description }}</h2>
+                        {% if work.play %}<a class="ms-auto" href="https://www.opensourceshakespeare.org/views/plays/play_view.php?{{ {WorkID: work.id, Act: chapter.section, Scene: chapter.scene, Scope: 'scene'}|url_encode }}">Scene at OSS</a>{% endif %}
                     </div>
                     <div class="card-body">
                         {% for paragraph in chapter.paragraphs %}
                             <div class="mb-3">
                                 {% if paragraph.speakerCode and paragraph.speakerCode|lower != 'xxx' %}
-                                    <strong class="text-primary">{{ paragraph.character.name|default(paragraph.speakerCode) }}</strong>
+                                    {% if work.play and paragraph.character %}
+                                        <a class="fw-bold" href="https://www.opensourceshakespeare.org/views/plays/characters/charlines.php?{{ {WorkID: work.id, CharID: paragraph.character.id}|url_encode }}">{{ paragraph.character.name }}</a>
+                                    {% else %}<strong>{{ paragraph.character.name|default(paragraph.speakerCode) }}</strong>{% endif %}
                                 {% endif %}
                                 <div class="text-body">{{ paragraph.text|replace({'[p]': "\n"})|nl2br }}</div>
                             </div>

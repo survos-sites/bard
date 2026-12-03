@@ -53,6 +53,9 @@
             "bin/phpunit"
         ]
     },
+    "survos/ai-chat-bundle": {
+        "version": "dev-main"
+    },
     "survos/atlas-bundle": {
         "version": "2.10.19"
     },
@@ -85,6 +88,15 @@
         "files": [
             "config/packages/ai.yaml"
         ]
+    },
+    "symfony/ai-ollama-platform": {
+        "version": "1.0",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "0.1",
+            "ref": "8d8a4c5ebfa1423d3e2a2c39cce16b0a270e81f0"
+        }
     },
     "symfony/ai-open-ai-platform": {
         "version": "0.13",
@@ -215,6 +227,15 @@
             "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
         }
     },
+    "symfony/mattermost-notifier": {
+        "version": "8.1",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "5.1",
+            "ref": "4ef2737ce2b73ffa6941da9d75101faa6205eb43"
+        }
+    },
     "symfony/messenger": {
         "version": "8.1",
         "recipe": {
@@ -287,6 +308,18 @@
         "files": [
             "config/packages/security.yaml",
             "config/routes/security.yaml"
+        ]
+    },
+    "symfony/security-csrf": {
+        "version": "8.2",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "8.2",
+            "ref": "939ab3e95126f02c1d7a481abf72c40f810ea1cb"
+        },
+        "files": [
+            "config/packages/csrf_protection.yaml"
         ]
     },
     "symfony/stimulus-bundle": {

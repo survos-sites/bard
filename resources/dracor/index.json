@@ -1,0 +1,153 @@
+{
+  "commit": "66efae847ba80c1d66cb346665117b1be3b790e5",
+  "plays": {
+    "12night": {
+      "slug": "twelfth-night",
+      "id": "shake000013"
+    },
+    "allswell": {
+      "slug": "alls-well-that-ends-well",
+      "id": "shake000012"
+    },
+    "antonycleo": {
+      "slug": "antony-and-cleopatra",
+      "id": "shake000035"
+    },
+    "asyoulikeit": {
+      "slug": "as-you-like-it",
+      "id": "shake000010"
+    },
+    "comedyerrors": {
+      "slug": "the-comedy-of-errors",
+      "id": "shake000005"
+    },
+    "coriolanus": {
+      "slug": "coriolanus",
+      "id": "shake000026"
+    },
+    "cymbeline": {
+      "slug": "cymbeline",
+      "id": "shake000036"
+    },
+    "hamlet": {
+      "slug": "hamlet",
+      "id": "shake000032"
+    },
+    "henry4p1": {
+      "slug": "henry-iv-part-1",
+      "id": "shake000017"
+    },
+    "henry4p2": {
+      "slug": "henry-iv-part-2",
+      "id": "shake000018"
+    },
+    "henry5": {
+      "slug": "henry-v",
+      "id": "shake000019"
+    },
+    "henry6p1": {
+      "slug": "henry-vi-part-1",
+      "id": "shake000020"
+    },
+    "henry6p2": {
+      "slug": "henry-vi-part-2",
+      "id": "shake000021"
+    },
+    "henry6p3": {
+      "slug": "henry-vi-part-3",
+      "id": "shake000022"
+    },
+    "henry8": {
+      "slug": "henry-viii",
+      "id": "shake000024"
+    },
+    "juliuscaesar": {
+      "slug": "julius-caesar",
+      "id": "shake000030"
+    },
+    "kingjohn": {
+      "slug": "king-john",
+      "id": "shake000015"
+    },
+    "kinglear": {
+      "slug": "king-lear",
+      "id": "shake000033"
+    },
+    "loveslabours": {
+      "slug": "loves-labors-lost",
+      "id": "shake000007"
+    },
+    "macbeth": {
+      "slug": "macbeth",
+      "id": "shake000031"
+    },
+    "measure": {
+      "slug": "measure-for-measure",
+      "id": "shake000004"
+    },
+    "merchantvenice": {
+      "slug": "the-merchant-of-venice",
+      "id": "shake000009"
+    },
+    "merrywives": {
+      "slug": "the-merry-wives-of-windsor",
+      "id": "shake000003"
+    },
+    "midsummer": {
+      "slug": "a-midsummer-nights-dream",
+      "id": "shake000008"
+    },
+    "muchado": {
+      "slug": "much-ado-about-nothing",
+      "id": "shake000006"
+    },
+    "othello": {
+      "slug": "othello",
+      "id": "shake000034"
+    },
+    "pericles": {
+      "slug": "pericles",
+      "id": "shake000037"
+    },
+    "richard2": {
+      "slug": "richard-ii",
+      "id": "shake000016"
+    },
+    "richard3": {
+      "slug": "richard-iii",
+      "id": "shake000023"
+    },
+    "romeojuliet": {
+      "slug": "romeo-and-juliet",
+      "id": "shake000028"
+    },
+    "tamingshrew": {
+      "slug": "the-taming-of-the-shrew",
+      "id": "shake000011"
+    },
+    "tempest": {
+      "slug": "the-tempest",
+      "id": "shake000001"
+    },
+    "timonathens": {
+      "slug": "timon-of-athens",
+      "id": "shake000029"
+    },
+    "titus": {
+      "slug": "titus-andronicus",
+      "id": "shake000027"
+    },
+    "troilus": {
+      "slug": "troilus-and-cressida",
+      "id": "shake000025"
+    },
+    "twogents": {
+      "slug": "two-gentlemen-of-verona",
+      "id": "shake000002"
+    },
+    "winterstale": {
+      "slug": "the-winters-tale",
+      "id": "shake000014"
+    }
+  }
+}

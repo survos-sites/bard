@@ -28,6 +28,21 @@ final class Work implements RouteParametersInterface
     #[ORM\OrderBy(['section' => 'ASC', 'scene' => 'ASC'])]
     public Collection $chapters;
 
+    public function isPlay(): bool
+    {
+        return !in_array($this->genre, [Genre::Poem, Genre::Sonnet], true);
+    }
+
+    public function getOssUrl(): string
+    {
+        $base = 'https://www.opensourceshakespeare.org/views/';
+        return $base.match ($this->genre) {
+            Genre::Sonnet => 'sonnets/sonnets.php',
+            Genre::Poem => 'poems/poem_view.php?WorkID='.rawurlencode($this->id),
+            default => 'plays/playmenu.php?WorkID='.rawurlencode($this->id),
+        };
+    }
+
     public function __construct(
         #[ORM\Id]
         #[ORM\Column(length: 32)]

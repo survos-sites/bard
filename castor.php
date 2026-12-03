@@ -139,6 +139,7 @@ function prepare(): void
         DATABASE_URL="sqlite:///{$data}/data.db"
         MESSENGER_TRANSPORT_DSN=sync://
         MAILER_DSN=null://null
+        BARD_CHAT_ENABLED=0
         OPENAI_API_KEY=
         SESSIONS_DIR={$data}/sessions
         ENV);
@@ -240,7 +241,7 @@ function stack(): Stack
     return Stack::named('bard')
         ->php('8.6.0')
         // What Symfony, Doctrine, Twig, intl and zip:// need. Not pgsql: SQLite.
-        ->extensions('ctype', 'dom', 'fileinfo', 'filter', 'iconv', 'intl', 'mbstring', 'pdo_sqlite', 'session', 'simplexml', 'tokenizer', 'xml', 'zip')
+        ->extensions('ctype', 'dom', 'fileinfo', 'filter', 'iconv', 'intl', 'mbstring', 'pdo_sqlite', 'session', 'simplexml', 'tokenizer', 'xml', 'zip', 'zlib')
         ->embed('build/wasm/app', at: '/app')
         ->warmup('bin/console', 'cache:warmup')
         ->opcache(Opcache::Runtime)

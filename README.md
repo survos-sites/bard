@@ -1,6 +1,6 @@
 # Bard
 
-A Symfony 8.1 application for browsing and experimenting with the structured Shakespeare corpus from [Open Source Shakespeare](https://www.opensourceshakespeare.org/).
+A Symfony 8.2 application for browsing and experimenting with the structured Shakespeare corpus from [Open Source Shakespeare](https://www.opensourceshakespeare.org/).
 
 ## Local setup
 
@@ -16,6 +16,50 @@ symfony server:start -d
 
 Open the local URL printed by the Symfony CLI. Each work can be read in the browser or downloaded in Fountain screenplay format.
 
+## BardChat and the two editions
+
+Open a play, then **Ask BardChat**. For example, ask Hamlet who speaks “To be or not to be.”
+BardChat uses the shared Deep Chat Twig component and Symfony AI with a server-side Ollama
+model. Install the model with `ollama pull qwen3:1.7b` and start Ollama on the web server
+or set `BARD_OLLAMA_URL` to a reachable instance. `BARD_CHAT_MODEL` selects the chat model,
+and `BARD_CHAT_ENABLED=0` hides chat and disables its endpoint. The reader works independently.
+The last ten exchanges per play are kept in the reader’s server-side session.
+
+The original reader and Fountain download use **Open Source Shakespeare**. Play, scene and
+speaker links take readers directly to the corresponding OSS page. **Folger edition** opens
+the second text, directly from the original TEI. Its speech anchors link BardChat answers
+back to the passage. The 37 plays are matched by Wikidata ID, so spelling differences and
+ambiguous titles such as *Henry V* do not mix editions. BardChat looks up passages within the
+selected play and uses its revision-linked Wikipedia introduction for background.
+
+To refresh the sources, run `php bin/console app:download`, then `python3 tools/fetch-play-summaries.py`
+and `python3 tools/fetch-dracor.py`. The former uses four batched MediaWiki requests for the
+37 introductions. The latter fetches original XML from a pinned ShakeDraCor revision.
+Reads and chat requests use the bundled files. [Folger downloads](https://www.folgerdigitaltexts.org/download/) ·
+[ShakeDraCor](https://dracor.org/shake) · [Data credits and licenses](DATA_LICENSE.md)
+
+## Portable semantic search
+
+Build a DuckDB snapshot with the same Nomic model and query prefix as the TMDB project:
+
+```sh
+ollama pull nomic-embed-text:v1.5
+uv run tools/build-vectors.py data/bard.duckdb
+duckdb -readonly data/bard.duckdb -c 'SELECT kind, count(*) FROM documents GROUP BY kind'
+```
+
+`documents` has one 768-dimensional vector per play introduction, OSS character/play record,
+or Folger passage. `dialogue` keeps the TEI speeches and source anchors. Its speaker, text and
+nullable startMs/endMs follow the oral-history Folio dialogue convention. Untimed plays have
+null timestamps. `_dataset` and `_embeddings` describe the sources, model digest, dimensions
+and query format. For an external search, embed `search_query: YOUR QUESTION` and order by
+`array_cosine_distance(embedding, CAST(? AS FLOAT[768]))`.
+
+When the snapshot is present at `data/bard.duckdb` and PHP has `pdo_duckdb`, BardChat adds
+the two nearest passages from the selected play to its text matches. It checks the Ollama
+model digest before searching. For the original normalized OSS tables the existing
+[SQLite dataset](https://huggingface.co/datasets/museado/bard-sqlite) is also available.
+
 ## Optional proof of concept — PHP in the browser
 
 The ordinary Symfony app runs on the server. The optional WebAssembly proof of concept runs the same reader and SQLite in the browser, using PHP compiled by
@@ -28,21 +72,17 @@ castor wasm:smoke    # boots the build in node, and asks it for pages
 castor wasm:serve    # http://127.0.0.1:8000/bard/
 ```
 
-The corpus is not in the build. `castor wasm:publish-corpus` loads it into SQLite with `app:load`
+The OSS SQLite database is downloaded separately. `castor wasm:publish-corpus` loads it into SQLite with `app:load`
 and publishes it on Hugging Face, as [museado/bard-sqlite](https://huggingface.co/datasets/museado/bard-sqlite),
 with `hf/README.md` as its card. The page downloads it on the first visit, with a progress bar, and
 keeps it in IndexedDB until `site/build/data.json` names another version. The **Pages** workflow runs only when started manually. It builds and smoke-tests by default. Select **Deploy the tested build** on main to publish it.
 
 ## Data
 
-The corpus is not committed to this repository. `app:load` downloads `oss-textdb.zip` from the [Open Source Shakespeare downloads page](https://www.opensourceshakespeare.org/downloads/) to `data/oss-textdb.zip` on first run (resumable, via `survos/fetch-bundle`) and reads the tables straight out of the archive through PHP's `zip://` stream wrapper — nothing is ever unpacked to disk.
+The OSS source archive is downloaded separately. `app:load` downloads `oss-textdb.zip` from the [Open Source Shakespeare downloads page](https://www.opensourceshakespeare.org/downloads/) to `data/oss-textdb.zip` on first run (resumable, via `survos/fetch-bundle`) and reads the tables straight out of the archive through PHP's `zip://` stream wrapper — nothing is ever unpacked to disk.
 
 Run `app:download` on its own to fetch the archive without loading, and add `--force` (or `app:load --refresh`) to pull a fresh copy.
 
 See [DATA_LICENSE.md](DATA_LICENSE.md). The OSS structure and metadata are CC BY-NC 4.0; do not assume that the application's source-code license applies to the data. The legacy OSS PHP site is reference material only and is not incorporated into this application.
 
-## Next candidates
-
-See [PLAN.md](PLAN.md). Ask the Scholar is designed but parked — the corpus is a good showcase
-for semantic search and a poor test of it, since the model already knows Shakespeare. Also queued: lexical and faceted search through `survos/search-bundle`
-and `survos/eliastica-bundle`, and publishing the normalized tables as a Hugging Face dataset.
+Further design notes and the earlier vector-search experiments are in [PLAN.md](PLAN.md).
