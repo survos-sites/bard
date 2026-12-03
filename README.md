@@ -4,7 +4,7 @@ A Symfony 8.1 application for browsing and experimenting with the structured Sha
 
 ## Local setup
 
-The app follows the Survos shared-development conventions and defaults to the shared PostgreSQL server on port 5434, database `bard`.
+The app follows the Survos shared-development conventions and defaults to the shared PostgreSQL server on port 5432, database `bard`.
 
 ```bash
 composer install
@@ -15,6 +15,23 @@ symfony server:start -d
 ```
 
 Open the local URL printed by the Symfony CLI. Each work can be read in the browser or downloaded in Fountain screenplay format.
+
+## Optional proof of concept — PHP in the browser
+
+The ordinary Symfony app runs on the server. The optional WebAssembly proof of concept runs the same reader and SQLite in the browser, using PHP compiled by
+[lyrixx/php-wasm-builder](https://github.com/lyrixx/php-wasm-builder): https://survos-sites.github.io/bard/.
+It needs Docker, [castor](https://castor.jolicode.com) and node:
+
+```bash
+castor wasm:build    # a copy of bard in prod, on SQLite, and PHP 8.6 with it in it, in site/
+castor wasm:smoke    # boots the build in node, and asks it for pages
+castor wasm:serve    # http://127.0.0.1:8000/bard/
+```
+
+The corpus is not in the build. `castor wasm:publish-corpus` loads it into SQLite with `app:load`
+and publishes it on Hugging Face, as [museado/bard-sqlite](https://huggingface.co/datasets/museado/bard-sqlite),
+with `hf/README.md` as its card. The page downloads it on the first visit, with a progress bar, and
+keeps it in IndexedDB until `site/build/data.json` names another version. The **Pages** workflow runs only when started manually. It builds and smoke-tests by default. Select **Deploy the tested build** on main to publish it.
 
 ## Data
 

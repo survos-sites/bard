@@ -21,3 +21,10 @@
 
 # Open Source Shakespeare corpus (CC BY-NC 4.0); fetched by app:download.
 /data/
+
+###> lyrixx/php-wasm-builder, castor.php ###
+.castor.stub.php
+/.castor/vendor/
+/build/
+/site/build/
+###< lyrixx/php-wasm-builder, castor.php ###
