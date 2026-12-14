@@ -21,6 +21,11 @@ doctrine:
                 prefix: 'App\Entity'
                 alias: App
 
+when@dev:
+    doctrine:
+        dbal:
+            logging: false
+
 when@test:
     doctrine:
         dbal:
