@@ -57,7 +57,7 @@ final class BardChatController extends AbstractController
         try {
             $answer = $chat->answer($work, $sources, $question, $history);
         } catch (\Throwable $e) {
-            $logger->error('BardChat could not answer for {work}.', ['work' => $work->id, 'exception' => $e]);
+            $logger->error('Bardado Chat could not answer for {work}.', ['work' => $work->id, 'exception' => $e]);
             return $this->json(['error' => 'BardChat is unavailable. Try again in a moment.'], 503);
         }
         $history[] = ['role' => 'user', 'text' => $question];

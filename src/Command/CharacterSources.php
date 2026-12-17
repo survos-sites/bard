@@ -115,7 +115,7 @@ final readonly class CharacterSources
     {
         usleep(300000);
         $result = $this->http->request('GET', "https://$host/w/api.php", [
-            'headers' => ['User-Agent' => 'BardReader/1.0 (https://github.com/survos-sites/bard)'],
+            'headers' => ['User-Agent' => 'Bardado/1.0 (https://github.com/survos-sites/bard)'],
             'query' => $query + ['format' => 'json', 'formatversion' => 2],
         ])->toArray();
         if (isset($result['error'])) {

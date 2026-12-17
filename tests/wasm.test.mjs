@@ -31,7 +31,7 @@ test('bard answers, with the corpus', async () => {
     const folger = await get('/works/hamlet/folger');
     assert.equal(folger.status, 200);
     assert.match(folger.body, /Folger Shakespeare Library/);
-    assert.doesNotMatch(folger.body, /Ask BardChat/);
+    assert.doesNotMatch(folger.body, /Ask Bardado Chat/);
     assert.equal((await get('/works/hamlet/chat')).status, 404);
 
     const workId = /\/works\/([^"/.?]+)"/.exec(index.body)?.[1];

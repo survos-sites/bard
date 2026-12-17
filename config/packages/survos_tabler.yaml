@@ -3,15 +3,20 @@ survos_tabler:
         home: work_index
     app:
         code: bard
-        title: Bard
-        description: A structured Shakespeare corpus viewer and search playground.
-        abbr: '<b>Bard</b>'
+        title: Bardado
+        description: Explore Shakespeare’s works, characters and words.
+        abbr: '<b>Bardado</b>'
         homepage_route: work_index
         links:
             github: https://github.com/survos-sites/bard
-            site: https://www.opensourceshakespeare.org/
+            site: https://bardado.org/
         header:
             auth:
                 enabled: false
     favicon:
         text: B
+
+when@prod:
+    survos_tabler:
+        debug:
+            admin_toolbar: false

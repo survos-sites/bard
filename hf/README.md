@@ -19,7 +19,7 @@ The works of Shakespeare from [Open Source Shakespeare](https://www.opensourcesh
 one SQLite file: 43 works, 945 chapters (scenes, and the parts of the poems), 1,266 characters and
 35,465 paragraphs (speeches, stage directions and lines of the poems).
 
-[Bard](https://github.com/survos-sites/bard), a Symfony application, builds it with `app:load` from
+[Bardado](https://github.com/survos-sites/bard), a Symfony application, builds it with `app:load` from
 the `oss-textdb.zip` of Open Source Shakespeare, and downloads it when it runs in a browser, on PHP
 compiled to WebAssembly.
 

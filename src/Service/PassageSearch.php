@@ -38,7 +38,7 @@ final readonly class PassageSearch
             $stmt->execute([$workId, json_encode($vector, JSON_THROW_ON_ERROR)]);
             return $stmt->fetchAll(\PDO::FETCH_ASSOC);
         } catch (\Exception $e) {
-            $this->logger->warning('BardChat used text lookup because the vector search failed: {message}', ['message' => $e->getMessage()]);
+            $this->logger->warning('Bardado Chat used text lookup because the vector search failed: {message}', ['message' => $e->getMessage()]);
             return [];
         }
     }

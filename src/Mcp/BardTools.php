@@ -44,7 +44,7 @@ final readonly class BardTools
         return ['plays' => $plays];
     }
 
-    #[McpTool(name: 'get_play', description: 'Get sources, introduction and relative Lantern script and cast URLs for a play. Resolve URLs against the Bard server.')]
+    #[McpTool(name: 'get_play', description: 'Get sources, introduction and relative Lantern script and cast URLs for a play. Resolve URLs against the Bardado server.')]
     public function play(string $workId): array
     {
         $sources = $this->edition->sources($workId) ?? throw new \InvalidArgumentException('Unknown play.');

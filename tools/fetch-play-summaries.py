@@ -35,7 +35,7 @@ def fetch():
                       exintro=1, explaintext=1, exlimit=10, format='json', formatversion=2,
                       titles='|'.join(t for _, t in batch))
         req = Request('https://en.wikipedia.org/w/api.php?' + urlencode(params),
-                      headers={'User-Agent': 'BardReader/1.0 (https://github.com/survos-sites/bard)'})
+                      headers={'User-Agent': 'Bardado/1.0 (https://github.com/survos-sites/bard)'})
         with urlopen(req, timeout=45) as response:
             query = json.load(response)['query']
         aliases = {r['from']: r['to'] for key in ('normalized', 'redirects') for r in query.get(key, [])}

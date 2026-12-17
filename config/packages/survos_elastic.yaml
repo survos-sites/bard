@@ -1,3 +1,7 @@
 survos_elastic:
     # Both search indexes are rebuilt explicitly after the complete OSS import.
     spool_enabled: false
+
+when@prod:
+    survos_elastic:
+        routes_enabled: false

@@ -51,7 +51,7 @@ final readonly class BuildReader
     {
         $plays = $db->query('SELECT wikidata, wikipedia_url FROM plays')->fetchAll(\PDO::FETCH_KEY_PAIR);
         $entities = $this->http->request('GET', 'https://www.wikidata.org/w/api.php', [
-            'headers' => ['User-Agent' => 'BardReader/1.0 (https://github.com/survos-sites/bard)'],
+            'headers' => ['User-Agent' => 'Bardado/1.0 (https://github.com/survos-sites/bard)'],
             'query' => ['action' => 'wbgetentities', 'format' => 'json', 'ids' => implode('|', array_keys($plays)),
                 'props' => 'info|labels|descriptions|sitelinks', 'languages' => 'en', 'sitefilter' => 'enwiki'],
         ])->toArray()['entities'];

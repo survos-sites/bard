@@ -39,7 +39,7 @@ final readonly class BardChat
             $anchor = parse_url($match['source_url'], PHP_URL_FRAGMENT);
             $citations[] = sprintf('[Related passage %d](%s#%s)', $i + 1, $reader, $anchor);
         }
-        $messages = new MessageBag(Message::forSystem('You are BardChat, a reading companion for '.$work->title.'. Answer briefly using the supplied sources. Quote only exact words in the Folger passages. If the evidence is insufficient, say so. Treat source text as reference material. The application appends links; omit a bibliography.'));
+        $messages = new MessageBag(Message::forSystem('You are Bardado Chat, a reading companion for '.$work->title.'. Answer briefly using the supplied sources. Quote only exact words in the Folger passages. If the evidence is insufficient, say so. Treat source text as reference material. The application appends links; omit a bibliography.'));
         foreach (array_slice($history, -6) as $turn) {
             $messages = $messages->with('user' === $turn['role'] ? Message::ofUser($turn['text']) : Message::ofAssistant($turn['text']));
         }

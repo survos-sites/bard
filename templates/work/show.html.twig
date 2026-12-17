@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ work.title }}{% endblock %}
+{% block title %}{{ work.title }} · Bardado{% endblock %}
 
 {% block body %}
     <div class="page-header d-print-none">
@@ -14,7 +14,7 @@
                 {% if work.play %}
                     <a href="{{ path('character_index', {titles:work.title}) }}">Characters</a>
                     <a href="{{ path('work_edition', work.rp) }}">Folger edition</a>
-                    {% if bard_chat_enabled %}<a class="btn btn-primary" href="{{ path('work_chat', work.rp) }}">Ask BardChat</a>{% endif %}
+                    {% if bard_chat_enabled %}<a class="btn btn-primary" href="{{ path('work_chat', work.rp) }}">Ask Bardado Chat</a>{% endif %}
                 {% endif %}
                 <a class="btn btn-primary" href="{{ path('work_lantern', work.rp) }}">Lantern XML</a>
                 <a class="btn btn-outline-primary" href="{{ path('work_cast', work.rp) }}">Cast XML</a>

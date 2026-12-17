@@ -1,6 +1,6 @@
 {
     "name": "bard",
-    "description": "Shakespeare corpus viewer and search playground",
+    "description": "Bardado — Explore Shakespeare’s works, characters and words.",
     "keywords": [
         "php",
         "symfony",

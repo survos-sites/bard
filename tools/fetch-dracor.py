@@ -13,7 +13,7 @@ XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
 
 
 def read(url):
-    request = Request(url, headers={'User-Agent': 'BardReader/1.0 (https://github.com/survos-sites/bard)'})
+    request = Request(url, headers={'User-Agent': 'Bardado/1.0 (https://github.com/survos-sites/bard)'})
     with urlopen(request, timeout=60) as response:
         data = response.read()
         return gzip.decompress(data) if data.startswith(b'\x1f\x8b') else data

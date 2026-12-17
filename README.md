@@ -1,4 +1,6 @@
-# Bard
+# Bardado
+
+[Production release checklist](docs/deploy.md) · Public domain `bardado.org` · Repository `survos-sites/bard`
 
 A Symfony 8.2 application for browsing and experimenting with the structured Shakespeare corpus from [Open Source Shakespeare](https://www.opensourceshakespeare.org/).
 
@@ -24,14 +26,14 @@ See /about for edition and counting conventions. The PHP importer runs bard:coun
 
 The local read-only MCP endpoint at /mcp exposes list_plays, get_play, rank_cast and search_characters. Use rank_cast with workId=hamlet and sort=lines, words or speeches. A work's character count includes listed roles with no speeches.
 
-GET /works/hamlet.lantern.xml and /works/hamlet.cast.lantern.xml return a validated script and catalog. In Scriptado, run php bin/console bard:import hamlet to create a new production without replacing an existing draft. The studio link previews live Bard data. The production owns further character and action edits.
+GET /works/hamlet.lantern.xml and /works/hamlet.cast.lantern.xml return a validated script and catalog. In Scriptado, run php bin/console bard:import hamlet to create a new production without replacing an existing draft. The studio link previews live Bardado data. The production owns further character and action edits.
 
 For Jardinado, php bin/console bard:build --wikidata --embed exports the current database to data/reader.duckdb. Both flags are optional. The first verifies English sitelinks against the play IDs. The second embeds only play introductions with Ollama nomic-embed-text:v1.5. Link the file into Jardinado's var/duckdb directory as bard.duckdb. The older passage experiment below uses a separate file.
 
-## BardChat and the two editions
+## Bardado Chat and the two editions
 
-Open a play, then **Ask BardChat**. For example, ask Hamlet who speaks “To be or not to be.”
-BardChat uses the shared Deep Chat Twig component and Symfony AI with a server-side Ollama
+Open a play, then **Ask Bardado Chat**. For example, ask Hamlet who speaks “To be or not to be.”
+Bardado Chat uses the shared Deep Chat Twig component and Symfony AI with a server-side Ollama
 model. Install the model with `ollama pull qwen3:1.7b` and start Ollama on the web server
 or set `BARD_OLLAMA_URL` to a reachable instance. `BARD_CHAT_MODEL` selects the chat model,
 and `BARD_CHAT_ENABLED=0` hides chat and disables its endpoint. The reader works independently.
@@ -39,9 +41,9 @@ The last ten exchanges per play are kept in the reader’s server-side session.
 
 The main reader and Lantern export use **Open Source Shakespeare**. Play, scene and
 speaker links take readers directly to the corresponding OSS page. **Folger edition** opens
-the second text, directly from the original TEI. Its speech anchors link BardChat answers
+the second text, directly from the original TEI. Its speech anchors link Bardado Chat answers
 back to the passage. The 37 plays are matched by Wikidata ID, so spelling differences and
-ambiguous titles such as *Henry V* do not mix editions. BardChat looks up passages within the
+ambiguous titles such as *Henry V* do not mix editions. Bardado Chat looks up passages within the
 selected play and uses its revision-linked Wikipedia introduction for background.
 
 To refresh the sources, run `php bin/console app:download`, then `python3 tools/fetch-play-summaries.py`
@@ -67,7 +69,7 @@ null timestamps. `_dataset` and `_embeddings` describe the sources, model digest
 and query format. For an external search, embed `search_query: YOUR QUESTION` and order by
 `array_cosine_distance(embedding, CAST(? AS FLOAT[768]))`.
 
-When the snapshot is present at `data/bard.duckdb` and PHP has `pdo_duckdb`, BardChat adds
+When the snapshot is present at `data/bard.duckdb` and PHP has `pdo_duckdb`, Bardado Chat adds
 the two nearest passages from the selected play to its text matches. It checks the Ollama
 model digest before searching. For the original normalized OSS tables the existing
 [SQLite dataset](https://huggingface.co/datasets/museado/bard-sqlite) is also available.

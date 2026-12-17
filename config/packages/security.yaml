@@ -37,3 +37,8 @@ when@test:
                 cost: 4 # Lowest possible value for bcrypt
                 time_cost: 3 # Lowest possible value for argon
                 memory_cost: 10 # Lowest possible value for argon
+
+when@prod:
+    security:
+        access_control:
+            - { path: '^/(?:admin|entity|entity-constants|debug-menu|docs|routes-sitemap|instant-search|ask/connect)(?:[/.]|$)', allow_if: 'false' }

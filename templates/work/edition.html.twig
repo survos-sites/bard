@@ -1,5 +1,5 @@
 {% extends 'base.html.twig' %}
-{% block title %}{{ work.title }} · Folger edition{% endblock %}
+{% block title %}{{ work.title }} · Folger edition · Bardado{% endblock %}
 {% block body %}
 <main class="container-xl py-4" style="max-width:58rem">
     <h1>{{ work.title }}</h1>
@@ -7,7 +7,7 @@
     <p>Folger Shakespeare Library, edited by Barbara A. Mowat and Paul Werstine. TEI edition from
         <a href="{{ sources.dracor }}">ShakeDraCor</a> · <a href="{{ sources.tei }}">Source XML</a> ·
         <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>.</p>
-    <p><a href="{{ work.ossUrl }}">Compare Open Source Shakespeare</a>{% if bard_chat_enabled %} · <a href="{{ path('work_chat', work.rp) }}">Ask BardChat</a>{% endif %}</p>
+    <p><a href="{{ work.ossUrl }}">Compare Open Source Shakespeare</a>{% if bard_chat_enabled %} · <a href="{{ path('work_chat', work.rp) }}">Ask Bardado Chat</a>{% endif %}</p>
     {% for p in passages %}
         {% if p.kind == 'heading' %}<h2 class="mt-4">{{ p.text }}</h2>
         {% elseif p.kind == 'stage' %}<p id="{{ p.id }}"><em>{{ p.text }}</em></p>

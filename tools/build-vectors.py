@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["duckdb>=1.4,<2"]
 # ///
-"""Build a portable DuckDB of Bard plays and cast with real local Nomic embeddings."""
+"""Build a portable DuckDB of Bardado plays and cast with real local Nomic embeddings."""
 import argparse
 from collections import Counter
 import csv
@@ -135,7 +135,7 @@ def build(output, base):
                     if len(vector) != 768 or not all(map(math.isfinite, vector)) or not any(vector):
                         raise ValueError(f'Invalid embedding for {r[0]}')
                     db.execute('INSERT INTO documents VALUES (?,?,?,?,?,?,?,?,?,?)', [*r, vector])
-            metadata = dict(title='Bard plays and characters', rows=len(rows), source='Open Source Shakespeare',
+            metadata = dict(title='Bardado plays and characters', rows=len(rows), source='Open Source Shakespeare',
                             archive_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                             summaries_sha256=hashlib.sha256(wiki.read_bytes()).hexdigest(),
                             dracor_commit=json.loads((ROOT / 'resources/dracor/index.json').read_text())['commit'],
