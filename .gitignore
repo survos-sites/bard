@@ -28,3 +28,8 @@
 /build/
 /site/build/
 ###< lyrixx/php-wasm-builder, castor.php ###
+
+# Generated cast media lives in the office S3 library. Git holds the published hashes.
+/resources/themes/default/*.jpg
+/resources/themes/default/*.wav
+/resources/themes/default/*.mp3

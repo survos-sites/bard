@@ -4,6 +4,7 @@
 <main class="container-xl py-4">
     <h1>Shakespeare’s characters</h1>
     <p class="text-secondary">Explore the Folger cast lists, including silent roles and groups. Gender comes from ShakeDraCor and Wikidata. Age and appearance reflect descriptions in the text. Paintings show individual artists’ interpretations.</p>
+    <a class="btn btn-primary mb-3" href="{{ path('character_theme') }}">Meet the cast · portraits and voices</a>
     {% if app.environment == 'dev' and app.request.host in ['127.0.0.1', 'bard.wip'] %}
         <nav class="d-flex align-items-center gap-3 flex-wrap mb-4" aria-label="A Dry Jest portrait studio">
             <strong>A Dry Jest · Portrait studio</strong>

@@ -1,0 +1,78 @@
+{
+  "12night": {
+    "source": "https://www.broadwayworld.com/equity-audition/TWELFTH-NIGHT-New-DateTime-The-Shakepseare-Center-of-Los-Angeles-2016-13179",
+    "production": "Shakespeare Center of Los Angeles, 2016",
+    "roles": {
+      "AndrewAguecheek_TN": {
+        "description": "A tall, lanky knight with a narrow face and straight hair. He takes up a lot of space until someone asks him to fight.",
+        "speeches": ["sp-0130", "sp-0207", "sp-0210", "sp-2419"],
+        "playingAge": [25, 35],
+        "look": {"height": "tall", "build": "lanky", "face": "narrow", "hairTexture": "straight"}
+      },
+      "Maria_TN": {
+        "description": "Olivia’s waiting gentlewoman. Short and slim, she can quiet a room with a look. She knows the household well enough to forge her mistress’s hand.",
+        "speeches": ["sp-0855", "sp-1039"],
+        "playingAge": [35, 45],
+        "look": {"height": "short", "build": "slim"}
+      },
+      "Malvolio_TN": {
+        "description": "A steward who carries himself as if he already owns the house. Save the fixed grin and cross-gartered yellow stockings for the prank.",
+        "speeches": ["sp-1228"],
+        "playingAge": [40, 60]
+      },
+      "Viola_TN": {
+        "description": "A young survivor passing as Cesario. Keep the face smooth and the voice light enough for Orsino to notice.",
+        "speeches": ["sp-0281"],
+        "playingAge": [18, 25]
+      }
+    }
+  },
+  "comedyerrors": {
+    "source": "https://www.mercurytheatre.co.uk/wp-content/uploads/2022/02/MERCURY-COMEDY-OF-ERRORS-2022-CASTING.pdf",
+    "production": "Mercury Theatre, 2022",
+    "roles": {
+      "DromioOfEphesus_Err": {
+        "description": "A young household servant with a familiar face all over town. Always checking which of his two employers is about to give the next order.",
+        "speeches": ["sp-0031", "sp-1887"],
+        "playingAge": [20, 39],
+        "twin": "DromioOfSyracuse_Err"
+      },
+      "DromioOfSyracuse_Err": {
+        "description": "A young travelling servant with his twin’s face. He can turn a reprimand into a joke before his master finishes speaking.",
+        "speeches": ["sp-0031", "sp-1887"],
+        "playingAge": [20, 39],
+        "twin": "DromioOfEphesus_Err"
+      },
+      "AntipholusOfSyracuse_Err": {
+        "description": "A traveller searching for his twin. Every stranger who greets him by name gives him a moment of hope and then fresh cause for alarm.",
+        "speeches": ["sp-0031"],
+        "playingAge": [20, 39],
+        "twin": "AntipholusOfEphesus_Err"
+      },
+      "AntipholusOfEphesus_Err": {
+        "description": "A prosperous local with his brother’s face. Let his easy assurance evaporate when he cannot get through his own front door.",
+        "speeches": ["sp-0031"],
+        "playingAge": [20, 39],
+        "twin": "AntipholusOfSyracuse_Err"
+      },
+      "Adriana_Err": {
+        "description": "Mistress of the house. She meets a suspected betrayal head on, then privately wonders what she did to cause it.",
+        "playingAge": [20, 39]
+      },
+      "Luciana_Err": {
+        "description": "Adriana’s sister, ready with calm advice until the man she takes for her sister’s husband starts courting her.",
+        "playingAge": [20, 39]
+      },
+      "Egeon_Err": {
+        "description": "An elderly merchant with a deeply lined face, grey hair and a voice that cracks. He searches his sons’ faces for recognition.",
+        "speeches": ["sp-0096", "sp-1764", "sp-1775"],
+        "look": {"face": "lined", "hairColor": "grey"}
+      },
+      "Pinch_Err": {
+        "description": "A schoolmaster called in to drive out spirits. Try a gaunt face and worn clothes, allowing for the hostility of the man describing him.",
+        "speeches": ["sp-1677"],
+        "look": {"face": "gaunt"}
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
                         <div class="rounded bg-azure-lt d-flex justify-content-center align-items-center display-6" style="height:122px">{{ hit.name|first|upper }}</div>
                     {% endif %}
                 </div>
-                <div><h2 class="h3 mb-1">{{ hit.name }}</h2>
+                <div><h2 class="h3 mb-1"><a href="{{ path('character_profile',{id:hit.id}) }}">{{ hit.name }}</a></h2>
                 {% if hit.qid %}<a class="small text-secondary" href="https://www.wikidata.org/wiki/{{ hit.qid }}">{{ hit.qid }} ↗</a>{% endif %}
                 {% if hit.wikipedia %}<a class="small" href="{{ hit.wikipedia }}">Wikipedia ↗</a>{% endif %}
                 <div class="mt-1">{% for value in [hit.gender,hit.age] %}{% if value != "Unspecified" %}<span class="badge bg-blue-lt me-1">{{ value }}</span>{% endif %}{% endfor %}</div>

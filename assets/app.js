@@ -9,3 +9,16 @@ import './styles/app.css';
 
 import '@tabler/core';
 import '@tabler/core/dist/css/tabler.min.css';
+
+document.addEventListener('click', event => {
+    const play = event.target.closest('[data-read-intro]');
+    if (!play) return;
+    if (!window.speechSynthesis) {
+        play.textContent = 'Speech unavailable in this browser';
+        return;
+    }
+    speechSynthesis.cancel();
+    const intro = new SpeechSynthesisUtterance(play.dataset.readIntro);
+    intro.lang = 'en-GB';
+    speechSynthesis.speak(intro);
+});

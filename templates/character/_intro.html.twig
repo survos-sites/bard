@@ -1,0 +1,26 @@
+<div class="card card-body mb-4">
+    <div class="row align-items-center g-3">
+        {% if role.headshot is defined %}
+            <div class="col-auto"><img src="{{ path('character_media',{name:role.headshot}) }}" alt="{{ role.name }}" width="140" class="rounded"></div>
+        {% endif %}
+        <div class="col">
+            <p class="fs-3 mb-2">“{{ role.intro }}”</p>
+            {% if role.audio is defined %}
+                <div class="d-flex flex-wrap gap-3">
+                {% for kind, label in {audio:'Introduction · ' ~ role.audioEngine, sample:'VoiceStudio · default voice'} %}
+                    {% if role[kind] is defined %}
+                    <div><small class="d-block text-secondary mb-1">{{ label }}</small>
+                        <audio controls preload="metadata" aria-label="{{ label }}" style="height:38px;max-width:100%" src="{{ path('character_media',{name:role[kind]}) }}"></audio>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+                </div>
+            {% else %}
+                <button type="button" class="btn btn-outline-secondary" data-read-intro="{{ role.intro }}">Listen · browser voice</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% if role.audio is defined %}
+    <a class="btn mb-3" href="{{ path('character_lines',{id:role.id}) }}">Listen to dialogue</a>
+{% endif %}

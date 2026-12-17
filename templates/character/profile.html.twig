@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ role.name }} · Bardado{% endblock %}
+{% block body %}
+<main class="container-xl py-4" style="max-width:980px">
+    <a href="{{ path('character_theme') }}">← The repertory company</a>
+    <h1 class="mt-4">{{ role.name }}</h1>
+    {% include 'character/_intro.html.twig' %}
+    {% if role.brief %}<p>{{ role.brief.description }}</p>{% endif %}
+    {% if role.studioId and app.environment == 'dev' and app.request.host in ['127.0.0.1','bard.wip'] %}
+        <a class="btn btn-primary mb-3" href="{{ path('character_studio',{id:role.studioId}) }}">Adjust appearance</a>
+    {% endif %}
+    {% if role.body is defined %}<a class="btn mb-3" href="{{ path('character_media',{name:role.body}) }}">Full body</a>{% endif %}
+    <h2>On stage</h2>
+    {% for id,title in role.titles %}<a class="me-3" href="{{ path('work_show',{workId:id}) }}">{{ title }}</a>{% endfor %}
+</main>
+{% endblock %}

@@ -1,0 +1,447 @@
+{
+    "schema": "bard.theme/1",
+    "id": "default",
+    "name": "The repertory company",
+    "description": "A travelling company plays Shakespeare in modern tailoring and borrowed period pieces. A few everyday objects carry the joke.",
+    "props": {
+        "12night": {
+            "Buttery bar": "Oak counter along the back wall, with casks and a shelf of bottles. Leave the path to the passage clear.",
+            "Tankard": "A single handled wooden mug on the near end of the bar. Give the joke a visible destination. Leave both actors’ hands free.",
+            "Buttery door": "Open arched passage, stage right from the actors’ perspective. Keep Andrew on the hall side."
+        },
+        "hamlet": {
+            "Skull": "A weathered skull, small enough to cradle in one hand.",
+            "Letter": "Folded paper with a broken seal."
+        },
+        "comedyerrors": {
+            "Purse": "A weighty purse of coins on a short cord.",
+            "Chain": "A bright gold chain that catches the light."
+        }
+    },
+    "roles": {
+        "Hamlet_Ham": {
+            "name": "Hamlet",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 28,
+                "hair": "Pixie Messy",
+                "outfit": "Open Suit",
+                "tint": "121621"
+            },
+            "direction": "Hold still in company. Speak privately to the audience when alone.",
+            "intro": "I’m Hamlet, Prince of Denmark. My uncle took the throne, my mother married him, and now my father’s ghost wants a word. You see why I need a little time to think.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1830
+                }
+            },
+            "headshot": "Hamlet_Ham.jpg",
+            "audio": "Hamlet_Ham-e841f0a3ac6419ce.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Maria_TN": {
+            "name": "Maria",
+            "works": [
+                "12night"
+            ],
+            "look": {
+                "tone": 99,
+                "hair": "Wavy Bob Bangs",
+                "color": "Blond",
+                "outfit": "Stylish Casual",
+                "age": 35,
+                "tint": "155956"
+            },
+            "direction": "Watch the hand before the eyes. Enjoy making him wait.",
+            "intro": "I’m Maria. I keep Olivia’s household in order in Twelfth Night. Mostly. Give me a pen, a little sealing wax, and a very conceited steward, and I can make quite a mess.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "female, young adult, british accent",
+                    "seed": 1624,
+                    "reference": "Now sir, thought is free. I pray you, bring your hand to the buttery bar and let it drink."
+                }
+            },
+            "headshot": "Maria_TN.jpg",
+            "audio": "Maria_TN-56669cdf7d098b23.mp3",
+            "audioEngine": "VoiceStudio",
+            "sample": "Maria_TN-sample.wav"
+        },
+        "AndrewAguecheek_TN": {
+            "name": "Sir Andrew Aguecheek",
+            "works": [
+                "12night"
+            ],
+            "look": {
+                "hair": "Slicked Back",
+                "color": "Silver",
+                "tone": 115,
+                "outfit": "Open Suit",
+                "beard": "Full Beard 1",
+                "shoes": "Leather Dress Shoe",
+                "body": {
+                    "height": 193,
+                    "build": -55,
+                    "muscle": 12,
+                    "shoulders": -23,
+                    "waist": -18,
+                    "belly": -15,
+                    "cheeks": -38
+                },
+                "age": 40,
+                "tint": "882d23"
+            },
+            "direction": "Take the invitation literally. Keep smiling one beat too long.",
+            "intro": "Sir Andrew Aguecheek, at your service. You’ll find me in Twelfth Night. I dance, I fence, and I speak excellent French. Just give me a moment to remember some.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1631,
+                    "reference": "Fair lady, do you think you have fools in hand? Marry, but you shall have, and here is my hand."
+                }
+            },
+            "headshot": "AndrewAguecheek_TN.jpg",
+            "audio": "AndrewAguecheek_TN-79669757cf8ee9f8.mp3",
+            "audioEngine": "VoiceStudio",
+            "body": "AndrewAguecheek_TN-body.jpg",
+            "sample": "AndrewAguecheek_TN-sample.wav"
+        },
+        "Viola_TN": {
+            "name": "Viola Cesario",
+            "works": [
+                "12night"
+            ],
+            "look": {
+                "age": 24,
+                "hair": "Curls High Top Fade",
+                "outfit": "Pirate",
+                "tint": "994528"
+            },
+            "direction": "Cesario stands square until left alone. The ring breaks that composure.",
+            "intro": "I’m Viola, from Twelfth Night. I dress as Cesario to work for a duke. He sends me to woo Olivia. She falls for me. I fall for him. How was your morning?",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "female, young adult, british accent",
+                    "seed": 1602,
+                    "reference": "I left no ring with her. What means this lady? Fortune forbid my outside have not charmed her!"
+                }
+            },
+            "headshot": "Viola_TN.jpg",
+            "audio": "Viola_TN-49510d796c0bed77.mp3",
+            "audioEngine": "VoiceStudio",
+            "sample": "Viola_TN-sample.wav"
+        },
+        "Malvolio_TN": {
+            "name": "Malvolio",
+            "works": [
+                "12night"
+            ],
+            "look": {
+                "age": 52,
+                "hair": "Thin Slicked Back",
+                "outfit": "Pirate",
+                "tint": "262130"
+            },
+            "direction": "Keep the chin high. Offer the ring as though serving a summons.",
+            "intro": "I’m Malvolio, steward to Lady Olivia in Twelfth Night. I have a letter here that promises me a great future. The instructions about the stockings are unusually precise.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, middle-aged, low pitch, british accent",
+                    "seed": 1610,
+                    "reference": "She returns this ring to you, sir. You might have saved me my pains to have taken it away yourself."
+                }
+            },
+            "headshot": "Malvolio_TN.jpg",
+            "audio": "Malvolio_TN-4c3466b1fe4dcea1.mp3",
+            "audioEngine": "VoiceStudio",
+            "sample": "Malvolio_TN-sample.wav"
+        },
+        "Ophelia_Ham": {
+            "name": "Ophelia",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 24,
+                "hair": "Medium Center Part",
+                "outfit": "Dress",
+                "tint": "728a93"
+            },
+            "direction": "Listen intently. Check who else might be listening.",
+            "intro": "I’m Ophelia, from Hamlet. My father has advice for me. My brother has advice for me. How lovely of you to ask what I think.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "female, young adult, british accent",
+                    "seed": 1835
+                }
+            },
+            "headshot": "Ophelia_Ham.jpg",
+            "audio": "Ophelia_Ham-bec206d076f8001f.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Claudius_Ham": {
+            "name": "King Claudius",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 55,
+                "hair": "Slicked Back",
+                "outfit": "Suit N Tie",
+                "tint": "282130"
+            },
+            "direction": "Perform warmth in public. Let the smile go in private.",
+            "intro": "I’m Claudius, King of Denmark in Hamlet. A wedding, a coronation, and a funeral in such quick succession. At least we saved on the catering.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, middle-aged, british accent",
+                    "seed": 1836
+                }
+            },
+            "headshot": "Claudius_Ham.jpg",
+            "audio": "Claudius_Ham-4fbdc55e46f4a914.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Gertrude_Ham": {
+            "name": "Queen Gertrude",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 54,
+                "hair": "Bun",
+                "outfit": "Dress",
+                "tint": "76293d"
+            },
+            "direction": "Keep the court together with an unbroken gaze.",
+            "intro": "I’m Gertrude, Queen of Denmark. My son Hamlet has arranged a play for us tonight. I wish he’d stop watching the audience.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "female, middle-aged, british accent",
+                    "seed": 1837
+                }
+            },
+            "headshot": "Gertrude_Ham.jpg",
+            "audio": "Gertrude_Ham-87eeb5d2598a85ab.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Ghost_Ham": {
+            "name": "The Ghost",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 59,
+                "hair": "Slicked Back",
+                "outfit": "Suit N Tie",
+                "tint": "242830"
+            },
+            "direction": "Match the family profile. No restless movement.",
+            "intro": "I’m the ghost of Hamlet’s father. I walk the battlements at midnight. I’d gladly come earlier, but the hours are set in stone.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, middle-aged, british accent",
+                    "seed": 1838
+                }
+            },
+            "headshot": "Ghost_Ham.jpg",
+            "audio": "Ghost_Ham-88006538590f7d20.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Polonius_Ham": {
+            "name": "Polonius",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 65,
+                "hair": "Bald Top",
+                "outfit": "Stock Exchange",
+                "tint": "49362b"
+            },
+            "direction": "Make counsel sound rehearsed. Wait for applause.",
+            "intro": "I’m Polonius, adviser to the king in Hamlet. My subject today is brevity. I shall begin with a short history of the subject.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, elderly, british accent",
+                    "seed": 1839
+                }
+            },
+            "headshot": "Polonius_Ham.jpg",
+            "audio": "Polonius_Ham-dadadfbc374552d3.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Laertes_Ham": {
+            "name": "Laertes",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 27,
+                "hair": "Slicked Back Side Part",
+                "outfit": "New Intern",
+                "tint": "553428"
+            },
+            "direction": "Move before deciding what to say.",
+            "intro": "I’m Laertes, Ophelia’s brother in Hamlet. Give me a fencing foil and a clear target. Hamlet can do the thinking.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1840
+                }
+            },
+            "headshot": "Laertes_Ham.jpg",
+            "audio": "Laertes_Ham-8ed0708880b1f890.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "Horatio_Ham": {
+            "name": "Horatio",
+            "works": [
+                "hamlet"
+            ],
+            "look": {
+                "age": 30,
+                "hair": "Curls High Top Fade",
+                "outfit": "Relaxed Dresscode",
+                "tint": "304052"
+            },
+            "direction": "Track Hamlet without mirroring him.",
+            "intro": "I’m Horatio. I came to Denmark for a funeral and stayed to tell Hamlet’s story. I do wish I’d taken notes.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1841
+                }
+            },
+            "headshot": "Horatio_Ham.jpg",
+            "audio": "Horatio_Ham-d28c944fb0e89d87.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "DromioOfEphesus_Err": {
+            "name": "Dromio of Ephesus",
+            "works": [
+                "comedyerrors"
+            ],
+            "look": {
+                "age": 27,
+                "hair": "Pixie Messy",
+                "outfit": "Pirate",
+                "tint": "4d4840"
+            },
+            "direction": "Empty hands. Urgent about dinner and bewildered about money.",
+            "intro": "I’m Dromio of Ephesus. Dinner’s ready, my master’s late, and apparently I’ve just been somewhere I’ve never been. Welcome to The Comedy of Errors.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1842
+                }
+            },
+            "headshot": "DromioOfEphesus_Err.jpg",
+            "audio": "DromioOfEphesus_Err-9693673dc01e726e.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "DromioOfSyracuse_Err": {
+            "name": "Dromio of Syracuse",
+            "works": [
+                "comedyerrors"
+            ],
+            "look": {
+                "age": 27,
+                "hair": "Pixie Messy",
+                "outfit": "Pirate",
+                "tint": "28485e"
+            },
+            "direction": "Weight of the purse pulls the right shoulder down.",
+            "intro": "I’m Dromio of Syracuse. In The Comedy of Errors, I visit a town for the first time and discover I already have a job here. And a sweetheart.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1843
+                }
+            },
+            "headshot": "DromioOfSyracuse_Err.jpg",
+            "audio": "DromioOfSyracuse_Err-68b69639f8a32999.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "AntipholusOfEphesus_Err": {
+            "name": "Antipholus of Ephesus",
+            "works": [
+                "comedyerrors"
+            ],
+            "look": {
+                "age": 34,
+                "hair": "Curls High Top Fade",
+                "outfit": "Pirate",
+                "tint": "662d3b"
+            },
+            "direction": "A householder accustomed to being recognized.",
+            "intro": "I’m Antipholus of Ephesus. In The Comedy of Errors, I come home for dinner to find I’m already inside. You try explaining that to the neighbours.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1844
+                }
+            },
+            "headshot": "AntipholusOfEphesus_Err.jpg",
+            "audio": "AntipholusOfEphesus_Err-1b1f12fae75a0091.mp3",
+            "audioEngine": "VoiceStudio"
+        },
+        "AntipholusOfSyracuse_Err": {
+            "name": "Antipholus of Syracuse",
+            "works": [
+                "comedyerrors"
+            ],
+            "look": {
+                "age": 34,
+                "hair": "Curls High Top Fade",
+                "outfit": "Pirate",
+                "tint": "713021"
+            },
+            "direction": "Travel fatigue turns to suspicion.",
+            "intro": "I’m Antipholus of Syracuse. I came looking for my twin in The Comedy of Errors. So far, everyone seems to have found him except me.",
+            "voice": {
+                "engine": "voicestudio",
+                "voicestudio": {
+                    "model": "omnivoice",
+                    "design": "male, young adult, british accent",
+                    "seed": 1845
+                }
+            },
+            "headshot": "AntipholusOfSyracuse_Err.jpg",
+            "audio": "AntipholusOfSyracuse_Err-ec2bb282344e810b.mp3",
+            "audioEngine": "VoiceStudio"
+        }
+    }
+}

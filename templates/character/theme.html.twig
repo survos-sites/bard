@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ theme.name }} · Bardado{% endblock %}
+{% block body %}
+<main class="container-xl py-4">
+    <a href="{{ path('character_index') }}">← All characters</a>
+    <div class="subheader mt-4">Default theme · {{ theme.roles|length }} roles</div>
+    <h1>{{ theme.name }}</h1>
+    <p>{{ theme.description }}</p>
+    <div class="row g-3">
+    {% for id, role in theme.roles %}
+        <article class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="card h-100">
+                <a href="{{ path('character_profile',{id}) }}"><img loading="lazy" src="{{ path('character_media',{name:role.headshot}) }}" class="card-img-top" style="aspect-ratio:8/9;object-fit:cover" alt="{{ role.name }}"></a>
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h3"><a href="{{ path('character_profile',{id}) }}">{{ role.name }}</a></h2>
+                    <p>{{ role.intro }}</p>
+                    <small class="mt-auto text-secondary mb-1">Introduction · {{ role.audioEngine }}</small>
+                    <audio class="w-100" style="height:38px" aria-label="{{ role.name }} introduction" controls preload="metadata" src="{{ path('character_media',{name:role.audio}) }}"></audio>
+                    {% if role.sample is defined %}
+                        <small class="mt-2 text-secondary mb-1">VoiceStudio · default voice</small>
+                        <audio class="w-100" style="height:38px" aria-label="{{ role.name }} default voice" controls preload="none" src="{{ path('character_media',{name:role.sample}) }}"></audio>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+    </div>
+</main>
+{% endblock %}
