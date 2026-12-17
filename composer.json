@@ -30,6 +30,7 @@
         "survos/search-bundle": "^2.45.10",
         "survos/slugline": "^2.47.19",
         "survos/tabler-bundle": "dev-main",
+        "survos/tei": "dev-main",
         "symfony/ai-bundle": "^1.0.0-beta1",
         "symfony/ai-ollama-platform": "^1.0.0-beta1",
         "symfony/ai-open-ai-platform": "^1.0.0-beta1",

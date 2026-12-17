@@ -19,6 +19,6 @@
                     <div class="small text-secondary">{{ w.words|number_format }} words · {{ w.lines|number_format }} lines · {{ w.speeches }} {{ w.speeches == 1 ? 'speech' : 'speeches' }}</div></div>
                 {% else %}No matching work in this edition{% endfor %}
                 {% for n in hit.observations %}<div class="mt-2"><strong>{{ n.trait }}</strong> · {{ n.note }}
-                    <a href="{{ path('work_show',{workId:n.work_id}) }}#p{{ n.paragraph_id }}">{{ n.speaker }}, {{ n.section }}.{{ n.scene }}</a></div>{% endfor %}
+                    <a href="{{ path('work_edition',{workId:n.work_id}) }}#{{ n.paragraph_id }}">{{ n.speaker }}, {{ n.location }}</a></div>{% endfor %}
             </div></div></div>
         </article>

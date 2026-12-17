@@ -33,6 +33,7 @@ final class CharacterSearch extends AbstractSearch implements \Survos\SearchBund
         }
         $mappings = [
             'id' => ['type' => 'keyword'], 'workIds' => ['type' => 'keyword'], 'qid' => ['type' => 'keyword'],
+            'aliases' => ['type' => 'text'], 'wikidata' => ['type' => 'object', 'enabled' => false],
             'name' => ['type' => 'text'], 'description' => ['type' => 'text'],
             'illustrated' => ['type' => 'integer'], 'works' => ['type' => 'object', 'enabled' => false],
             'image' => ['type' => 'object', 'enabled' => false], 'observations' => ['type' => 'object', 'enabled' => false],
@@ -44,7 +45,7 @@ final class CharacterSearch extends AbstractSearch implements \Survos\SearchBund
             'index' => 'characters', 'documentProvider' => $this->documents,
             'documentMapper' => static fn (array $row): array => $row,
             'mappings' => $mappings, 'sourceFields' => array_keys($mappings),
-            'searchFields' => ['name^6', 'id^3', 'description'],
+            'searchFields' => ['name^6', 'aliases^4', 'id^3', 'description'],
             'facetFields' => array_combine(array_keys($facets), array_keys($facets)) + ['workIds' => 'workIds'],
             'sortFields' => ['illustrated' => 'illustrated', 'id' => 'id', 'words' => 'words', 'lines' => 'lines', 'speeches' => 'speeches'],
         ]);

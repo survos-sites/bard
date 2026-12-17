@@ -10,14 +10,14 @@
                 <h1>{{ work.longTitle }}</h1>
             </div>
             <div class="ms-auto d-flex gap-2 flex-wrap align-items-center">
-                <a href="{{ work.ossUrl }}">Open Source Shakespeare</a>
+
                 {% if work.play %}
                     <a href="{{ path('character_index', {titles:work.title}) }}">Characters</a>
                     <a href="{{ path('work_edition', work.rp) }}">Folger edition</a>
                     {% if bard_chat_enabled %}<a class="btn btn-primary" href="{{ path('work_chat', work.rp) }}">Ask Bardado Chat</a>{% endif %}
+                    <a class="btn btn-primary" href="{{ path('work_lantern', work.rp) }}">Folger Lantern XML</a>
+                    <a class="btn btn-outline-primary" href="{{ path('work_cast', work.rp) }}">Cast XML</a>
                 {% endif %}
-                <a class="btn btn-primary" href="{{ path('work_lantern', work.rp) }}">Lantern XML</a>
-                <a class="btn btn-outline-primary" href="{{ path('work_cast', work.rp) }}">Cast XML</a>
                 {% if app.environment == 'dev' and work.play %}
                     <a class="btn btn-outline-primary" href="https://127.0.0.1:8131/studio/lantern?bard={{ work.id|url_encode }}">Open in Scriptado</a>
                 {% endif %}
@@ -29,18 +29,16 @@
             {% for chapter in work.chapters %}
                 <section class="card mb-4">
                     <div class="card-header">
-                        <h2 class="card-title">Act {{ chapter.section }}, Scene {{ chapter.scene }} — {{ chapter.description }}</h2>
-                        {% if work.play %}<a class="ms-auto" href="https://www.opensourceshakespeare.org/views/plays/play_view.php?{{ {WorkID: work.id, Act: chapter.section, Scene: chapter.scene, Scope: 'scene'}|url_encode }}">Scene at OSS</a>{% endif %}
+                        <h2 class="card-title">{{ chapter.description }}</h2>
+
                     </div>
                     <div class="card-body">
                         {% for paragraph in chapter.paragraphs %}
                             <div class="mb-3" id="p{{ paragraph.id }}">
-                                {% if paragraph.speakerCode and paragraph.speakerCode|lower != 'xxx' %}
-                                    {% if work.play and paragraph.character %}
-                                        <a class="fw-bold" href="https://www.opensourceshakespeare.org/views/plays/characters/charlines.php?{{ {WorkID: work.id, CharID: paragraph.character.id}|url_encode }}">{{ paragraph.character.name }}</a>
-                                    {% else %}<strong>{{ paragraph.character.name|default(paragraph.speakerCode) }}</strong>{% endif %}
+                                {% if paragraph.speakerCode %}
+                                    <strong>{{ paragraph.character.name|default(paragraph.speakerCode) }}</strong>
                                 {% endif %}
-                                <div class="text-body">{{ paragraph.text|replace({'[p]': "\n"})|nl2br }}</div>
+                                <div class="text-body">{{ paragraph.text|nl2br }}</div>
                             </div>
                         {% endfor %}
                     </div>

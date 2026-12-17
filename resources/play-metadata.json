@@ -1,0 +1,150 @@
+{
+    "12night": {
+        "year": 1599,
+        "genre": "c"
+    },
+    "allswell": {
+        "year": 1602,
+        "genre": "c"
+    },
+    "antonycleo": {
+        "year": 1606,
+        "genre": "t"
+    },
+    "asyoulikeit": {
+        "year": 1599,
+        "genre": "c"
+    },
+    "comedyerrors": {
+        "year": 1589,
+        "genre": "c"
+    },
+    "coriolanus": {
+        "year": 1607,
+        "genre": "t"
+    },
+    "cymbeline": {
+        "year": 1609,
+        "genre": "h"
+    },
+    "hamlet": {
+        "year": 1600,
+        "genre": "t"
+    },
+    "henry4p1": {
+        "year": 1597,
+        "genre": "h"
+    },
+    "henry4p2": {
+        "year": 1597,
+        "genre": "h"
+    },
+    "henry5": {
+        "year": 1598,
+        "genre": "h"
+    },
+    "henry6p1": {
+        "year": 1591,
+        "genre": "h"
+    },
+    "henry6p2": {
+        "year": 1590,
+        "genre": "h"
+    },
+    "henry6p3": {
+        "year": 1590,
+        "genre": "h"
+    },
+    "henry8": {
+        "year": 1612,
+        "genre": "h"
+    },
+    "juliuscaesar": {
+        "year": 1599,
+        "genre": "t"
+    },
+    "kingjohn": {
+        "year": 1596,
+        "genre": "h"
+    },
+    "kinglear": {
+        "year": 1605,
+        "genre": "t"
+    },
+    "loveslabours": {
+        "year": 1594,
+        "genre": "c"
+    },
+    "macbeth": {
+        "year": 1605,
+        "genre": "t"
+    },
+    "measure": {
+        "year": 1604,
+        "genre": "c"
+    },
+    "merchantvenice": {
+        "year": 1596,
+        "genre": "c"
+    },
+    "merrywives": {
+        "year": 1600,
+        "genre": "c"
+    },
+    "midsummer": {
+        "year": 1595,
+        "genre": "c"
+    },
+    "muchado": {
+        "year": 1598,
+        "genre": "c"
+    },
+    "othello": {
+        "year": 1604,
+        "genre": "t"
+    },
+    "pericles": {
+        "year": 1608,
+        "genre": "h"
+    },
+    "richard2": {
+        "year": 1595,
+        "genre": "h"
+    },
+    "richard3": {
+        "year": 1592,
+        "genre": "h"
+    },
+    "romeojuliet": {
+        "year": 1594,
+        "genre": "t"
+    },
+    "tamingshrew": {
+        "year": 1593,
+        "genre": "c"
+    },
+    "tempest": {
+        "year": 1611,
+        "genre": "c"
+    },
+    "timonathens": {
+        "year": 1607,
+        "genre": "t"
+    },
+    "titus": {
+        "year": 1593,
+        "genre": "t"
+    },
+    "troilus": {
+        "year": 1601,
+        "genre": "t"
+    },
+    "twogents": {
+        "year": 1594,
+        "genre": "c"
+    },
+    "winterstale": {
+        "year": 1610,
+        "genre": "c"
+    }
+}

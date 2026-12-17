@@ -1,18 +1,21 @@
-# PLAN.md — survos-sites/bard
+# Bardado workplan
 
-Current and near-term work. Append decision records as work progresses.
+## Current workflow
 
-## Status
+Bardado owns the corpus and MCP service. [Import](docs/import.md) the pinned Folger texts via ShakeDraCor and `survos/tei` into PostgreSQL. Persist character counts and speaking statistics at import, then rebuild the work and character indexes through the shared Elasticsearch search bundle. Poetry is outside the current 37-play corpus.
 
-December 2026: BardChat ships as a per-play reader with Folger TEI evidence, Wikipedia introductions, and an optional DuckDB passage index. See the README. The parked Scholar proposal below records the earlier Postgres experiment.
+Build Lantern script and cast XML directly with `survos/slugline`. Scriptado fetches those documents and verifies their hashes against MCP `get_staging`. Scriptado owns casting, editorial changes, audio and rendering. Fountain has no role in the exchange.
 
-Corpus loads itself (`app:load` fetches `oss-textdb.zip` and reads it in place via `zip://`).
-Scene-level vectorization is wired but unrun — `app:vectorize` needs `OPENAI_API_KEY`.
+## Next checks
 
-**Ask the Scholar is parked** (2026-08-31). The design below stands; the corpus doesn't.
-See the decision record before picking it back up.
+1. After publishing the TEI inline spacing fix, update the locked reader and regenerate script and staging together. In the local comparison, 36 of 37 scripts changed only in whitespace. All 10,450 events survived and cast XML was unchanged. Verify the script hash from MCP against the HTTP download. Keep existing Scriptado productions intact.
+2. Follow the [release checklist](docs/deploy.md) against an isolated database and index prefix. Verify character identities, counts and staging before changing the live corpus.
+3. Use `comedyerrors` for the cross-app check. Compare cue order, stable IDs, cast references and provenance after import into a fresh Scriptado production.
+4. Track advanced filtering in the shared search bundle. Dialogue vectors remain deferred. Treat reader research as design background only.
 
----
+## Historical proposals and decisions
+
+The following notes predate the Folger migration. Old corpus sizes, dump instructions and experimental search designs are historical.
 
 ## Decision: bard is not the corpus to prove RAG on (2026-08-31)
 

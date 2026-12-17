@@ -184,10 +184,7 @@ function snapshot(): void
 {
     io()->section('Loading the corpus into ' . SNAPSHOT);
 
-    // Downloaded once, by app:load here or there
-    if (is_file(__DIR__ . '/data/oss-textdb.zip')) {
-        fs()->copy(__DIR__ . '/data/oss-textdb.zip', WASM_APP . '/data/oss-textdb.zip');
-    }
+    fs()->mirror(__DIR__.'/resources', WASM_APP.'/resources');
 
     $context = wasm_context()->withEnvironment([
         'DATABASE_URL' => 'sqlite:///%kernel.project_dir%/' . SNAPSHOT,

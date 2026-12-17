@@ -1,5 +1,5 @@
 survos_elastic:
-    # Both search indexes are rebuilt explicitly after the complete OSS import.
+    # Both search indexes are rebuilt explicitly after the complete Folger import.
     spool_enabled: false
 
 when@prod:

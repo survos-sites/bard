@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a644e3f7fdd0300f52891ed342efdea4",
+    "content-hash": "f3e87c2c34dd079df8926d74fc537667",
     "packages": [
         {
             "name": "composer/semver",
@@ -4220,6 +4220,54 @@
             ],
             "time": "2026-12-03T11:38:25+00:00",
             "published-time": "2026-12-03T11:38:31+00:00"
+        },
+        {
+            "name": "survos/tei",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/survos/tei.git",
+                "reference": "3a051b811a9daad1a81439dc8bd309b12337c692"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/survos/tei/zipball/3a051b811a9daad1a81439dc8bd309b12337c692",
+                "reference": "3a051b811a9daad1a81439dc8bd309b12337c692",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": "^8.4",
+                "survos/slugline": "^2.47.19"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.0"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Survos\\Tei\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Typed TEI drama and interview transcript readers with ordered speech, line and stage cues.",
+            "support": {
+                "issues": "https://github.com/survos/tei/issues",
+                "source": "https://github.com/survos/tei/tree/main"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/kbond",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-17T11:29:38+00:00",
+            "published-time": "2026-12-17T11:29:43+00:00"
         },
         {
             "name": "symfony/ai-agent",
@@ -14891,6 +14939,7 @@
     "minimum-stability": "beta",
     "stability-flags": {
         "survos/tabler-bundle": 20,
+        "survos/tei": 20,
         "symfony/ai-bundle": 10,
         "symfony/ai-ollama-platform": 10,
         "symfony/ai-open-ai-platform": 10,

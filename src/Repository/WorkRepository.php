@@ -35,8 +35,7 @@ final class WorkRepository extends ServiceEntityRepository
             ->leftJoin('paragraph.character', 'character')
             ->andWhere('work.id = :id')
             ->setParameter('id', $id)
-            ->orderBy('chapter.section', 'ASC')
-            ->addOrderBy('chapter.scene', 'ASC')
+            ->orderBy('chapter.id', 'ASC')
             ->addOrderBy('paragraph.ordinal', 'ASC')
             ->getQuery()
             ->getOneOrNullResult();

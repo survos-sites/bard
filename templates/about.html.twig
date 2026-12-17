@@ -4,7 +4,7 @@
 <main class="container-xl py-4" style="max-width: 58rem">
     <div class="subheader">Editions and sources</div>
     <h1>About Bardado</h1>
-    <p class="lead">Browse Shakespeare’s works, compare editions and explore the size of each role before casting a scene.</p>
+    <p class="lead">Browse Shakespeare’s works, read the Folger edition and explore the size of each role before casting a scene.</p>
     <div class="card mb-3"><div class="card-body">
         <h2>Which text am I reading?</h2>
         <p>For close reading, choose <strong>Folger edition</strong> on a play. Bardado uses 37 plays from
@@ -12,21 +12,19 @@
         based on the <a href="https://www.folger.edu/explore/shakespeares-works/download/">Folger Shakespeare Library editions</a>
         edited by Barbara A. Mowat and Paul Werstine. The XML identifies speeches and stage directions, so a Bardado Chat citation can take you to a specific passage.
         <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>.</p>
-        <p>The main reader, cast lists, counts and Lantern exports use Eric M. Johnson’s
-        <a href="https://www.opensourceshakespeare.org/downloads/">Open Source Shakespeare</a> at George Mason University.
-        Its tables connect characters across works. The database and metadata are
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.
-        Wording, names and line breaks can differ between editions.</p>
+        <p>The reader, staging, role counts and Lantern exports use this same edition. Approximate years and genre labels retain
+        the original <a href="https://www.opensourceshakespeare.org/">Open Source Shakespeare</a> catalog metadata
+        (George Mason University, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>).</p>
         <h2>What counts as a line?</h2>
-        <p>One speech is one OSS paragraph assigned to a character. Each nonempty segment separated by an OSS <code>[p]</code> marker counts as one line.
-        These counts depend on the edition. They do not refer to printed Folger line numbers. Role word totals use OSS paragraph counts.
-        Cast size includes listed roles without speeches and excludes stage directions.</p>
+        <p>Each Folger speech counts once for each named participant. We count unique spoken line identifiers per speech,
+        including prose line breaks. Directions add no words. Cast lists include silent roles and groups.
+        Shared speeches therefore contribute to multiple roles.</p>
         <a href="{{ path('work_show',{workId:'hamlet'}) }}">Read Hamlet</a> ·
-        <a href="{{ path('work_edition',{workId:'hamlet'}) }}">Compare Folger</a>
+        <a href="{{ path('work_edition',{workId:'hamlet'}) }}">View source citations</a>
     </div></div>
     <div class="card"><div class="card-body">
         <h2>Characters and context</h2>
-        <p>Character records retain OSS identifiers. Bardado matches names within each play to ShakeDraCor and uses
+        <p>Bardado connects roles across plays by their full ShakeDraCor identifiers and uses
         <a href="https://www.wikidata.org/">Wikidata</a> for linked identities and English Wikipedia articles.
         The gender filter uses the TEI sex field where available, then Wikidata. Age labels come from role descriptions or cited dialogue.
         Selected appearance and temperament notes reflect what another character says. Unspecified means the directory has no supported value.</p>

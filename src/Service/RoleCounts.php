@@ -11,9 +11,9 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 final readonly class RoleCounts
 {
-    public function __construct(private Connection $db, private CharacterSources $sources) {}
+    public function __construct(private Connection $db, private CharacterSources $sources, private FolgerPlay $plays) {}
 
-    #[AsCommand('bard:counts', 'Rebuild persisted role counts from imported paragraphs and OSS cast lists')]
+    #[AsCommand('bard:counts', 'Rebuild persisted counts from Folger speeches and line identifiers')]
     public function rebuild(SymfonyStyle $io): int
     {
         $roles = [];
@@ -21,20 +21,20 @@ final readonly class RoleCounts
         foreach ($this->sources->all() as $id => $source) {
             foreach ($source['works'] as $work) {
                 if (isset($works[$work])) {
-                    $roles[$work][$id] = new RoleCount($work, (string) $id);
+                    $roles[$work][$id] = new RoleCount($work, $id);
                 }
             }
         }
-        $rows = $this->db->iterateAssociative("SELECT work_id, character_id, text, word_count FROM bard_paragraph
-            WHERE character_id IS NOT NULL AND lower(character_id) <> 'xxx'");
-        foreach ($rows as $row) {
-            $work = $row['work_id'];
-            $id = $row['character_id'];
-            $roles[$work][$id] ??= new RoleCount($work, $id);
-            $roles[$work][$id]->addSpeech($row['text'], (int) $row['word_count']);
+        if (!$roles || !$this->db->fetchOne("SELECT COUNT(*) FROM bard_work WHERE source='Folger / ShakeDraCor'")) {
+            throw new \RuntimeException('Load the Folger corpus first.');
         }
-        if (!$roles || !$works) {
-            throw new \RuntimeException('Load the OSS corpus first.');
+        foreach (array_keys($roles) as $work) {
+            foreach ($this->plays->read($work)['counts'] as $id => $counts) {
+                if (!isset($roles[$work][$id])) {
+                    throw new \RuntimeException("Refresh the character index for $work / $id.");
+                }
+                $roles[$work][$id] = new RoleCount($work, $id, ...$counts);
+            }
         }
         $this->db->transactional(function (Connection $db) use ($roles): void {
             $db->executeStatement('DELETE FROM bard_role_count');
@@ -44,6 +44,7 @@ final readonly class RoleCounts
                     $db->executeStatement($insert, [$role->workId, $role->characterId, $role->words, $role->lines, $role->speeches]);
                 }
             }
+            $db->executeStatement('UPDATE bard_character SET speech_count = COALESCE((SELECT SUM(speeches) FROM bard_role_count WHERE character_id = bard_character.id), 0)');
         });
         $io->success(sprintf('Stored counts for %d roles.', array_sum(array_map('count', $roles))));
         return 0;
@@ -63,7 +64,7 @@ final readonly class RoleCounts
         foreach ($this->db->iterateAssociative($sql." ORDER BY r.work_id, r.$sort DESC, r.character_id", null === $workId ? [] : [$workId]) as $row) {
             $id = $row['character_id'];
             $casts[$row['work_id']][] = ['id' => $id, 'name' => $row['name'], 'words' => (int) $row['words'],
-                'lines' => (int) $row['lines'], 'speeches' => (int) $row['speeches'], 'image' => $sources[$id]['image'] ?? null];
+                'lines' => (int) $row['lines'], 'speeches' => (int) $row['speeches'], 'qid' => $sources[$id]['qid'] ?? null, 'image' => $sources[$id]['image'] ?? null];
         }
         return $casts;
     }

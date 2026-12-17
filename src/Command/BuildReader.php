@@ -13,7 +13,7 @@ use Doctrine\DBAL\Connection;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-#[AsCommand('bard:build', 'Publish a read-only DuckDB reader from the OSS archive and bundled play sources')]
+#[AsCommand('bard:build', 'Publish a read-only DuckDB reader from the Folger database and bundled play sources')]
 final readonly class BuildReader
 {
     public function __construct(#[Autowire('%kernel.project_dir%')] private string $root,
@@ -130,7 +130,7 @@ final readonly class BuildReader
         if (count($wiki) !== count($manifest['plays']) || $db->query("SELECT count(*) FROM plays FULL JOIN
             (SELECT id FROM bard_work WHERE genre IN ('c','h','t')) w ON work_id = id
             WHERE id IS NULL OR work_id IS NULL")->fetchColumn()) {
-            throw new \RuntimeException('OSS, Wikipedia and TEI play coverage differs.');
+            throw new \RuntimeException('Database, Wikipedia and TEI play coverage differs.');
         }
     }
 }

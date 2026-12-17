@@ -10,10 +10,20 @@ use Mcp\Server\Capability\Attribute\McpTool;
 
 final readonly class BardTools
 {
-    public function __construct(private WorkRepository $works, private PlayEdition $edition,
+    public function __construct(private \App\Service\LanternService $lantern, private WorkRepository $works, private PlayEdition $edition,
         private \App\Service\CharacterDirectory $directory, private \App\Service\RoleCounts $counts) {}
 
-    #[McpTool(name: 'rank_cast', description: 'List the cast in a work by descending words, lines or speeches. Lines use OSS [p] breaks. Includes silent roles.')]
+    #[McpTool(name: 'get_staging', description: 'Folger cues in document order with TEI identifiers, Lantern shot IDs, targets and onStage after each direction. Optional scene is a Lantern scene id such as 01. Roles map Lantern cues to TEI IDs.')]
+    public function staging(string $workId, string $scene = ''): array
+    {
+        $data = $this->lantern->documents($workId)['staging'];
+        if ('' !== $scene) {
+            $data['events'] = array_values(array_filter($data['events'], static fn ($e) => $e['scene'] === $scene));
+        }
+        return $data;
+    }
+
+    #[McpTool(name: 'rank_cast', description: 'List the cast in a work by descending words, lines or speeches. Lines use Folger line identifiers. Includes silent roles.')]
     public function rankCast(string $workId, string $sort = 'words', int $limit = 100): array
     {
         $roles = $this->counts->ranked($sort, $workId)[$workId] ?? throw new \InvalidArgumentException('Unknown work.');
@@ -21,7 +31,7 @@ final readonly class BardTools
             'roles' => array_slice($roles, 0, max(1, min(100, $limit)))];
     }
 
-    #[McpTool(name: 'search_characters', description: 'Search OSS names and descriptions, optionally by workId. Returns all associated works, speech counts and selected sourced observations. Pages start at 1, 40 characters per page.')]
+    #[McpTool(name: 'search_characters', description: 'Search Folger names, Wikidata aliases and descriptions, optionally by workId. Returns all associated works, speech counts and selected sourced observations. Pages start at 1, 40 characters per page.')]
     public function characters(string $query = '', string $workId = '', int $page = 1): array
     {
         return $this->directory->search($query, $workId, $page);
@@ -49,6 +59,6 @@ final readonly class BardTools
     {
         $sources = $this->edition->sources($workId) ?? throw new \InvalidArgumentException('Unknown play.');
         return ['workId' => $workId, 'script' => "/works/$workId.lantern.xml",
-            'cast' => "/works/$workId.cast.lantern.xml", 'sources' => $sources];
+            'cast' => "/works/$workId.cast.lantern.xml", 'edition' => 'folger', 'stagingTool' => 'get_staging', 'sources' => $sources];
     }
 }

@@ -1,11 +1,8 @@
 """Refresh the small, revision-linked play corpus in batches using the MediaWiki API."""
-import csv
-import io
 import json
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 # OSS titles are often shortened. Historical titles must resolve to the play, not the monarch.
@@ -25,9 +22,9 @@ TITLES = {
 
 
 def fetch():
-    with ZipFile(ROOT / 'data/oss-textdb.zip') as archive:
-        works = csv.DictReader(io.StringIO(archive.read('Works.txt').decode()), quotechar='~')
-        plays = [(w['WorkID'], TITLES.get(w['WorkID'], w['Title'])) for w in works if w['GenreType'] in ('c', 'h', 't')]
+    manifest = json.loads((ROOT / 'resources/dracor/index.json').read_text())
+    plays = [(key, TITLES.get(key, play['slug'].replace('-', ' ').title()))
+             for key, play in manifest['plays'].items()]
     result = {}
     for start in range(0, len(plays), 10):
         batch = plays[start:start + 10]

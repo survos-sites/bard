@@ -17,15 +17,4 @@ final class RoleCount
         #[ORM\Column] public int $lines = 0,
         #[ORM\Column] public int $speeches = 0,
     ) {}
-
-    public function addSpeech(string $text, int $words): void
-    {
-        ++$this->speeches;
-        $this->words += $words;
-        foreach (explode('[p]', $text) as $line) {
-            if ('' !== trim($line)) {
-                ++$this->lines;
-            }
-        }
-    }
 }

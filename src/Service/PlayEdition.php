@@ -27,13 +27,26 @@ final class PlayEdition
         ];
     }
 
-    /** The caller has already resolved the work against the manifest. */
-    public function passages(string $workId): array
+    public function works(): array
     {
+        return array_keys(json_decode(file_get_contents($this->resources.'/dracor/index.json'), true, flags: JSON_THROW_ON_ERROR)['plays']);
+    }
+
+    public function tei(string $workId): \DOMXPath
+    {
+        if (!in_array($workId, $this->works(), true)) {
+            throw new \InvalidArgumentException("Unknown Folger play $workId");
+        }
         $xml = new \DOMDocument();
         $xml->loadXML(gzdecode(file_get_contents($this->resources.'/dracor/'.$workId.'.xml.gz')), LIBXML_NONET);
         $xpath = new \DOMXPath($xml);
         $xpath->registerNamespace('t', 'http://www.tei-c.org/ns/1.0');
+        return $xpath;
+    }
+
+    public function passages(string $workId): array
+    {
+        $xpath = $this->tei($workId);
         $rows = [];
         $location = '';
         foreach ($xpath->query('//t:body//t:head | //t:body//t:sp | //t:body//t:stage[not(ancestor::t:sp)]') as $node) {
