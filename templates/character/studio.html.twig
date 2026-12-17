@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ character.name }} · A Dry Jest · Bardado{% endblock %}
+{% block body %}
+<main class="container-xl py-4" style="max-width:980px">
+    <nav class="d-flex justify-content-between mb-3">
+        <a href="{{ path('character_index') }}">← All characters</a>
+        <a href="{{ path('character_studio', {id: other}) }}">{{ other == 'MARIA' ? 'Maria' : 'Sir Andrew Aguecheek' }} →</a>
+    </nav>
+    <div class="subheader">Twelfth Night · A Dry Jest</div>
+    <h1 class="mb-1">{{ character.name }}</h1>
+    <p class="text-secondary">{{ character.description }}</p>
+    <iframe title="{{ character.name }} portrait studio" class="rounded-3 w-100 border-0" src="{{ studio }}" style="height:725px"></iframe>
+    <style>@media(max-width:755px){main iframe[title]{height:1050px!important}}</style>
+</main>
+{% endblock %}
