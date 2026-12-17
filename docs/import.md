@@ -32,7 +32,7 @@ Five other shared QIDs remain under review in reviewQids. They may describe hist
 
 ## Staging and Scriptado
 
-[survos/tei](https://github.com/survos/tei) maps the TEI body through Slugline’s Sabre XML mapper. The same package reads interview transcripts for Harvest. Header and cast metadata use namespace-aware XPath. Bardado owns the conversion to Lantern, counts and identity corrections.
+[survos/tei](https://github.com/survos/tei) maps the TEI body through [survos/xml-mapper](https://github.com/survos/xml-mapper). Harvest uses the TEI transcript reader independently. Slugline uses the same mapper for Lantern. Header and cast metadata use namespace-aware XPath. Bardado owns the conversion to Lantern, counts and identity corrections.
 
 The script and catalog endpoints use the same work ID as MCP get_staging. Omit scene for the whole play or pass a two-digit Lantern scene such as 01. Each event carries the TEI direction ID, Lantern scene and shot, cue type, participants, text and resulting explicit stage presence. A mixed direction can yield multiple events on the same shot. A direction within dialogue splits the Lantern line at the cue. This does not increase the speech count. “Within” maps to offscreen speech. Presence is reconstructed from explicit entrances and exits. It is not a camera or movement plan.
 

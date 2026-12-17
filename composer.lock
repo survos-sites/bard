@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f3e87c2c34dd079df8926d74fc537667",
+    "content-hash": "99e514e03364160eb64ce3907cd8249b",
     "packages": [
         {
             "name": "composer/semver",
@@ -4058,16 +4058,16 @@
         },
         {
             "name": "survos/slugline",
-            "version": "2.47.19",
+            "version": "2.47.29",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/slugline.git",
-                "reference": "20bd1731339e09738d203dc923498e6b6259323f"
+                "reference": "83dbcfb35bd755e9d0e6f654deed1df1eacbc04b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/slugline/zipball/20bd1731339e09738d203dc923498e6b6259323f",
-                "reference": "20bd1731339e09738d203dc923498e6b6259323f",
+                "url": "https://api.github.com/repos/survos/slugline/zipball/83dbcfb35bd755e9d0e6f654deed1df1eacbc04b",
+                "reference": "83dbcfb35bd755e9d0e6f654deed1df1eacbc04b",
                 "shasum": ""
             },
             "require": {
@@ -4075,7 +4075,7 @@
                 "ext-libxml": "*",
                 "ext-xmlreader": "*",
                 "php": "^8.4",
-                "sabre/xml": "^4.0",
+                "survos/xml-mapper": "^2.47.29",
                 "symfony/yaml": "^7.4 || ^8.0"
             },
             "require-dev": {
@@ -4094,16 +4094,19 @@
             "license": [
                 "MIT"
             ],
-            "description": "Annotated Fountain screenplays: parse, write and lint [[key=value]] notes against a versioned vocabulary.",
+            "description": "Read, write and validate Lantern XML scripts, catalogs and site manifests. Import, parse and lint annotated Fountain screenplays.",
             "keywords": [
                 "annotations",
                 "fountain",
+                "lantern",
+                "relax-ng",
                 "screenplay",
-                "script"
+                "script",
+                "xml"
             ],
             "support": {
                 "issues": "https://github.com/survos/slugline/issues",
-                "source": "https://github.com/survos/slugline/tree/2.47.19"
+                "source": "https://github.com/survos/slugline/tree/2.47.29"
             },
             "funding": [
                 {
@@ -4111,8 +4114,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-12T13:59:09+00:00",
-            "published-time": "2026-12-14T02:58:50+00:00"
+            "time": "2026-12-17T12:00:32+00:00",
+            "published-time": "2026-12-17T12:01:12+00:00"
         },
         {
             "name": "survos/tabler-bundle",
@@ -4223,28 +4226,27 @@
         },
         {
             "name": "survos/tei",
-            "version": "dev-main",
+            "version": "2.47.29",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/tei.git",
-                "reference": "3a051b811a9daad1a81439dc8bd309b12337c692"
+                "reference": "3279463cd39c15a55bd8957edf0cb2a15d7abf2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/tei/zipball/3a051b811a9daad1a81439dc8bd309b12337c692",
-                "reference": "3a051b811a9daad1a81439dc8bd309b12337c692",
+                "url": "https://api.github.com/repos/survos/tei/zipball/3279463cd39c15a55bd8957edf0cb2a15d7abf2d",
+                "reference": "3279463cd39c15a55bd8957edf0cb2a15d7abf2d",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-libxml": "*",
                 "php": "^8.4",
-                "survos/slugline": "^2.47.19"
+                "survos/xml-mapper": "^2.47.29"
             },
             "require-dev": {
                 "phpunit/phpunit": "^13.0"
             },
-            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -4255,10 +4257,10 @@
             "license": [
                 "MIT"
             ],
-            "description": "Typed TEI drama and interview transcript readers with ordered speech, line and stage cues.",
+            "description": "Read Text Encoding Initiative (TEI) XML into typed PHP objects with ordered mixed content.",
             "support": {
                 "issues": "https://github.com/survos/tei/issues",
-                "source": "https://github.com/survos/tei/tree/main"
+                "source": "https://github.com/survos/tei/tree/2.47.29"
             },
             "funding": [
                 {
@@ -4266,8 +4268,55 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T11:29:38+00:00",
-            "published-time": "2026-12-17T11:29:43+00:00"
+            "time": "2026-12-17T12:00:31+00:00",
+            "published-time": "2026-12-17T12:01:11+00:00"
+        },
+        {
+            "name": "survos/xml-mapper",
+            "version": "2.47.29",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/survos/xml-mapper.git",
+                "reference": "54209bad598e675be88ca736d00f25a3d9d937fe"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/survos/xml-mapper/zipball/54209bad598e675be88ca736d00f25a3d9d937fe",
+                "reference": "54209bad598e675be88ca736d00f25a3d9d937fe",
+                "shasum": ""
+            },
+            "require": {
+                "ext-xmlreader": "*",
+                "ext-xmlwriter": "*",
+                "php": "^8.4",
+                "sabre/xml": "^4.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^13.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Survos\\XmlMapper\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Map XML to typed PHP objects with attributes, ordered mixed content and generated Relax NG schemas.",
+            "support": {
+                "issues": "https://github.com/survos/xml-mapper/issues",
+                "source": "https://github.com/survos/xml-mapper/tree/2.47.29"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/kbond",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-17T12:00:43+00:00",
+            "published-time": "2026-12-17T12:01:16+00:00"
         },
         {
             "name": "symfony/ai-agent",
@@ -14939,7 +14988,6 @@
     "minimum-stability": "beta",
     "stability-flags": {
         "survos/tabler-bundle": 20,
-        "survos/tei": 20,
         "symfony/ai-bundle": 10,
         "symfony/ai-ollama-platform": 10,
         "symfony/ai-open-ai-platform": 10,

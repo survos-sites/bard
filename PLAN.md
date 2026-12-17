@@ -8,7 +8,7 @@ Build Lantern script and cast XML directly with `survos/slugline`. Scriptado fet
 
 ## Next checks
 
-1. After publishing the TEI inline spacing fix, update the locked reader and regenerate script and staging together. In the local comparison, 36 of 37 scripts changed only in whitespace. All 10,450 events survived and cast XML was unchanged. Verify the script hash from MCP against the HTTP download. Keep existing Scriptado productions intact.
+1. The published 2.47.29 reader includes the TEI spacing fix. Regenerate script and staging together at release. In the local comparison, 36 of 37 scripts changed only in whitespace. All 10,450 events survived and cast XML was unchanged. Verify the script hash from MCP against the HTTP download. Keep existing Scriptado productions intact.
 2. Follow the [release checklist](docs/deploy.md) against an isolated database and index prefix. Verify character identities, counts and staging before changing the live corpus.
 3. Use `comedyerrors` for the cross-app check. Compare cue order, stable IDs, cast references and provenance after import into a fresh Scriptado production.
 4. Track advanced filtering in the shared search bundle. Dialogue vectors remain deferred. Treat reader research as design background only.
