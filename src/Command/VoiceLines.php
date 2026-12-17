@@ -18,13 +18,10 @@ final readonly class VoiceLines
 
     public function __invoke(SymfonyStyle $io): int
     {
-        $theme = $this->theme->manifest(true);
+        $theme = $this->theme->manifest();
         $works = $voices = $rows = [];
         foreach ($theme['roles'] as $id => $role) {
-            $voices[$id] = $role['voice']['voicestudio'];
-            if (isset($role['sample'], $voices[$id]['reference'])) {
-                $voices[$id]['sample'] = $theme['files'][$role['sample']];
-            }
+            $voices[$id] = self::voice($id, $role['voice']['voicestudio'] ?? []);
             foreach ($role['works'] as $work) {
                 $works[$work][$id] = true;
             }
@@ -58,6 +55,29 @@ final readonly class VoiceLines
             json_encode($manifest, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
         $io->success(sprintf('%d parts, %d unique recordings, %d roles', count($rows), count(array_unique(array_column($rows, 8))), count($voices)));
         return 0;
+    }
+
+    /** Overrides select another complete identity, never a variation on the default design. */
+    public static function voice(string $id, array $default, ?array $override = null): array
+    {
+        foreach ([$default, $override] as $profile) {
+            if ($profile === null) {
+                continue;
+            }
+            foreach (['profile', 'name'] as $key) {
+                if (!is_string($profile[$key] ?? null) || trim($profile[$key]) === '') {
+                    throw new \DomainException("Missing VoiceStudio profile for $id.");
+                }
+            }
+        }
+        if ($override !== null && ($override['profile'] === $default['profile']
+            || array_diff_key($override, array_flip(['profile', 'name'])))) {
+            throw new \DomainException("A voice override for $id needs its own VoiceStudio profile.");
+        }
+        $identity = $override ?? $default;
+
+        return ['model' => $default['model'], 'profile' => $identity['profile'], 'name' => $identity['name'],
+            'seed' => $default['seed']] + array_intersect_key($default, array_flip(['speed', 'language']));
     }
 
     public static function parts(string $text): array

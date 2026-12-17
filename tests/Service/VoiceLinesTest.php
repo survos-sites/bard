@@ -10,6 +10,27 @@ use PHPUnit\Framework\TestCase;
 
 final class VoiceLinesTest extends TestCase
 {
+    public function testDefaultAndOverrideUseSeparateProfiles(): void
+    {
+        $roles = json_decode(file_get_contents(dirname(__DIR__, 2).'/resources/themes/default/theme.json'), true, flags: JSON_THROW_ON_ERROR)['roles'];
+        foreach ($roles as $id => $role) {
+            $voice = VoiceLines::voice($id, $role['voice']['voicestudio']);
+            self::assertNotEmpty($voice['profile']);
+            self::assertArrayNotHasKey('design', $voice);
+        }
+        $default = $roles['Polonius_Ham']['voice']['voicestudio'];
+        $override = ['name' => 'Polonius_American_Accent', 'profile' => 'alternate'];
+        self::assertSame('alternate', VoiceLines::voice('Polonius_Ham', $default, $override)['profile']);
+        $this->expectException(\DomainException::class);
+        VoiceLines::voice('Polonius_Ham', $default, ['name' => 'American', 'profile' => $default['profile']]);
+    }
+
+    public function testMissingIdentityBlocksRendering(): void
+    {
+        $this->expectException(\DomainException::class);
+        VoiceLines::voice('Polonius_Ham', ['design' => 'elderly']);
+    }
+
     public function testEverySpokenLineIsPreservedInOrder(): void
     {
         $root = dirname(__DIR__, 2).'/resources';

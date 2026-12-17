@@ -37,7 +37,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1830
+                    "seed": 1830,
+                    "profile": "3f1366f6",
+                    "name": "Hamlet_Ham_Bard"
                 }
             },
             "headshot": "Hamlet_Ham.jpg",
@@ -65,7 +67,9 @@
                     "model": "omnivoice",
                     "design": "female, young adult, british accent",
                     "seed": 1624,
-                    "reference": "Now sir, thought is free. I pray you, bring your hand to the buttery bar and let it drink."
+                    "reference": "Now sir, thought is free. I pray you, bring your hand to the buttery bar and let it drink.",
+                    "profile": "7996c1c7",
+                    "name": "Maria_TN_Bard"
                 }
             },
             "headshot": "Maria_TN.jpg",
@@ -105,7 +109,9 @@
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
                     "seed": 1631,
-                    "reference": "Fair lady, do you think you have fools in hand? Marry, but you shall have, and here is my hand."
+                    "reference": "Fair lady, do you think you have fools in hand? Marry, but you shall have, and here is my hand.",
+                    "profile": "c1934276",
+                    "name": "AndrewAguecheek_TN_Bard"
                 }
             },
             "headshot": "AndrewAguecheek_TN.jpg",
@@ -133,7 +139,9 @@
                     "model": "omnivoice",
                     "design": "female, young adult, british accent",
                     "seed": 1602,
-                    "reference": "I left no ring with her. What means this lady? Fortune forbid my outside have not charmed her!"
+                    "reference": "I left no ring with her. What means this lady? Fortune forbid my outside have not charmed her!",
+                    "profile": "2d2f95f1",
+                    "name": "Viola_TN_Bard"
                 }
             },
             "headshot": "Viola_TN.jpg",
@@ -160,7 +168,9 @@
                     "model": "omnivoice",
                     "design": "male, middle-aged, low pitch, british accent",
                     "seed": 1610,
-                    "reference": "She returns this ring to you, sir. You might have saved me my pains to have taken it away yourself."
+                    "reference": "She returns this ring to you, sir. You might have saved me my pains to have taken it away yourself.",
+                    "profile": "23e2feef",
+                    "name": "Malvolio_TN_Bard"
                 }
             },
             "headshot": "Malvolio_TN.jpg",
@@ -186,7 +196,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "female, young adult, british accent",
-                    "seed": 1835
+                    "seed": 1835,
+                    "profile": "004e3bfa",
+                    "name": "Ophelia_Ham_Bard"
                 }
             },
             "headshot": "Ophelia_Ham.jpg",
@@ -211,7 +223,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, middle-aged, british accent",
-                    "seed": 1836
+                    "seed": 1836,
+                    "profile": "25856124",
+                    "name": "Claudius_Ham_Bard"
                 }
             },
             "headshot": "Claudius_Ham.jpg",
@@ -236,7 +250,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "female, middle-aged, british accent",
-                    "seed": 1837
+                    "seed": 1837,
+                    "profile": "7cdcff3d",
+                    "name": "Gertrude_Ham_Bard"
                 }
             },
             "headshot": "Gertrude_Ham.jpg",
@@ -261,7 +277,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, middle-aged, british accent",
-                    "seed": 1838
+                    "seed": 1838,
+                    "profile": "dfb53258",
+                    "name": "Ghost_Ham_Bard"
                 }
             },
             "headshot": "Ghost_Ham.jpg",
@@ -286,7 +304,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, elderly, british accent",
-                    "seed": 1839
+                    "seed": 1839,
+                    "profile": "ab57e3c3",
+                    "name": "Polonius_Ham_Bard"
                 }
             },
             "headshot": "Polonius_Ham.jpg",
@@ -311,7 +331,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1840
+                    "seed": 1840,
+                    "profile": "08d8353c",
+                    "name": "Laertes_Ham_Bard"
                 }
             },
             "headshot": "Laertes_Ham.jpg",
@@ -336,7 +358,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1841
+                    "seed": 1841,
+                    "profile": "d3d8be6c",
+                    "name": "Horatio_Ham_Bard"
                 }
             },
             "headshot": "Horatio_Ham.jpg",
@@ -361,7 +385,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1842
+                    "seed": 1842,
+                    "profile": "32c71c77",
+                    "name": "DromioOfEphesus_Err_Bard"
                 }
             },
             "headshot": "DromioOfEphesus_Err.jpg",
@@ -386,7 +412,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1843
+                    "seed": 1843,
+                    "profile": "0462efeb",
+                    "name": "DromioOfSyracuse_Err_Bard"
                 }
             },
             "headshot": "DromioOfSyracuse_Err.jpg",
@@ -411,7 +439,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1844
+                    "seed": 1844,
+                    "profile": "45f4595e",
+                    "name": "AntipholusOfEphesus_Err_Bard"
                 }
             },
             "headshot": "AntipholusOfEphesus_Err.jpg",
@@ -436,7 +466,9 @@
                 "voicestudio": {
                     "model": "omnivoice",
                     "design": "male, young adult, british accent",
-                    "seed": 1845
+                    "seed": 1845,
+                    "profile": "f79ed725",
+                    "name": "AntipholusOfSyracuse_Err_Bard"
                 }
             },
             "headshot": "AntipholusOfSyracuse_Err.jpg",
