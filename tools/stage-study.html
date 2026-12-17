@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bardado • Stage study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:4vw 20px;background:#f7f3eb;color:#232736;font:16px system-ui}small,footer{font:13px/1.6 system-ui;color:#655f56}header,nav,#actors{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,nav{justify-content:space-between}h1{font:clamp(30px,5vw,52px) Georgia;margin:.3em 0}b{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.15em;color:#953926}section{margin:22px 0;background:#18263a;border-radius:12px;color:#fffbef;padding:25px}#actors{justify-content:center;min-height:155px;padding:20px 0}span,button,select{border-radius:6px;padding:10px;font:inherit;border:1px solid #c7bda9;background:transparent;color:inherit;max-width:100%}span{font-size:14px;border-color:#73839b}span.active{background:#ffd180;color:#18263a;border-color:#ffd180}span.focus{border-color:#ffd180;color:#ffd180}button{cursor:pointer}button:hover{background:#efe4cf}#type{color:#ffd180}article{border-top:1px solid #4a5667;padding-top:20px}p{font:24px/1.4 Georgia;min-height:3em;margin:.6em 0}input{width:100%;margin:22px 0;accent-color:#953926}#note{color:#ffceab}a{color:inherit}footer{margin-top:28px}
+</style>
+<b>Bardado &nbsp; / &nbsp; Stage study</b>
+<header><h1 id="title"></h1><select id="scene" aria-label="Scene"></select></header>
+<small>On stage after each cue · Gold fill marks speakers · Gold outline marks direction targets</small>
+<section><div id="actors"></div><article><b id="type"></b><p id="text"></p><div id="note"></div></article></section>
+<nav><div><button id="prev">← Back</button> <button id="next">Next →</button></div><small id="position"></small><button id="move">Next entrance or exit</button><button id="review">Next flag</button></nav>
+<input id="cursor" type="range" min="0" aria-label="Cue">
+<footer>Speech previews only. Presence follows explicit entrances and exits across scenes. Flags indicate a speaker without a matching presence at speech start. Use ← and → to step through cues.<br>
+William Shakespeare · Folger Shakespeare Library, ed. Barbara A. Mowat and Paul Werstine, via <a id="source">DraCor</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> · Inspired by <a href="https://github.com/SU-LOSP/folgerhs">FolgerHS</a></footer>
+<script>
+const {title,slug,events}=/*DATA*/;
+const el=id=>document.getElementById(id);
+const nameOf=id=>id.replace(/_[^_]+$/,'').replace(/([a-z])([A-Z])/g,'$1 $2');
+el('title').textContent=title;
+el('source').href='https://dracor.org/shake/'+slug;
+el('cursor').max=events.length-1;
+let i=0, sceneStart=0;
+events.forEach((e,j)=>{
+ if(e.scene!==events[j-1]?.scene){sceneStart=j;el('scene').add(new Option(e.scene,j))}
+ e.start=sceneStart;
+});
+function show(index){
+ i=Number(index);
+ const e=events[i], speech=e.type==='speech';
+ el('cursor').value=i;
+ el('scene').value=e.start;
+ el('prev').disabled=i===0;
+ el('next').disabled=i===events.length-1;
+ el('position').textContent=(i+1)+' / '+events.length+'  ·  '+e.ref;
+ el('type').textContent=[e.type,...e.who.map(nameOf)].join(' · ');
+ el('text').textContent=e.text;
+ el('note').textContent=e.missing.length?'Check presence — '+e.missing.map(nameOf).join(', '):speech&&!e.who.length?'No speaker ID':'';
+ if(e.location)el('note').textContent+=(el('note').textContent?' · ':'')+'Location cue in speech — '+e.location;
+ el('actors').replaceChildren(...e.cast.map(id=>{
+   const actor=document.createElement('span');
+   actor.textContent=nameOf(id);actor.title=id;
+   if(e.who.includes(id))actor.className=speech?'active':'focus';
+   return actor;
+ }));
+ if(!e.cast.length)el('actors').textContent='Empty stage';
+}
+el('scene').onchange=el('cursor').oninput=e=>show(e.target.value);
+el('prev').onclick=()=>show(i-1);
+el('next').onclick=()=>show(i+1);
+for(const [id,test] of Object.entries({
+ move:e=>['entrance','exit'].includes(e.type),
+ review:e=>e.type==='speech'&&(!e.who.length||e.missing.length)
+})){
+ const first=events.findIndex(test);
+ el(id).disabled=first<0;
+ el(id).onclick=()=>{const j=events.findIndex((e,k)=>k>i&&test(e));show(j<0?first:j)};
+}
+document.onkeydown=e=>{
+ if(e.target.matches('input,select'))return;
+ if(e.key==='ArrowRight')el('next').click();
+ if(e.key==='ArrowLeft')el('prev').click();
+};
+show(0);
+</script>
