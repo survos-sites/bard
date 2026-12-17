@@ -1,0 +1,11 @@
+mcp:
+    servers:
+        default:
+            name: 'Bard Shakespeare Library'
+            registry: ['App\Mcp\']
+            transports:
+                http: true
+                stdio: true
+            http:
+                path: /mcp
+                allowed_hosts: ['localhost', '127.0.0.1', 'bard.wip']

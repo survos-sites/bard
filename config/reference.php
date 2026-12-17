@@ -159,7 +159,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     default_doctrine_dbal_provider?: scalar|Param|null, // Default: "database_connection"
  *     default_pdo_provider?: scalar|Param|null, // Default: null
  *     default_mongodb_provider?: scalar|Param|null, // Default: "mongodb://localhost/app"
- *     pools?: array<string, array{ // Default: []
+ *     pools?: array<array{ // Default: []
  *         adapters?: Param|string|list<scalar|Param|null>,
  *         tags?: scalar|Param|null, // Resolved at compile time // Default: null
  *         public?: bool|Param, // Resolved at compile time // Default: false
@@ -179,7 +179,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     json_manifest_path?: scalar|Param|null, // Default: null
  *     base_path?: scalar|Param|null, // Default: ""
  *     base_urls?: Param|string|list<scalar|Param|null>,
- *     packages?: array<string, array{ // Default: []
+ *     packages?: array<array{ // Default: []
  *         strict_mode?: bool|Param, // Throw an exception if an entry is missing from the manifest.json. // Resolved at compile time // Default: false
  *         version_strategy?: scalar|Param|null, // Resolved at compile time // Default: null
  *         version?: scalar|Param|null,
@@ -198,10 +198,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     mapping?: array{
  *         paths?: list<scalar|Param|null>,
  *     },
- *     default_context?: array<string, mixed>,
- *     named_serializers?: array<string, array{ // Default: []
+ *     default_context?: array<mixed>,
+ *     named_serializers?: array<array{ // Default: []
  *         name_converter?: scalar|Param|null, // Resolved at compile time
- *         default_context?: array<string, mixed>,
+ *         default_context?: array<mixed>,
  *         include_built_in_normalizers?: bool|Param, // Whether to include the built-in normalizers // Resolved at compile time // Default: true
  *         include_built_in_encoders?: bool|Param, // Whether to include the built-in encoders // Resolved at compile time // Default: true
  *     }>,
@@ -221,7 +221,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     disable_translation?: bool|Param, // Resolved at compile time // Default: false
  *     property_metadata_existence_check?: bool|Param, // When enabled, validateProperty() and validatePropertyValue() throw an exception if no metadata is found for the given property. // Resolved at compile time // Default: false
- *     auto_mapping?: array<string, array{ // Default: []
+ *     auto_mapping?: array<array{ // Default: []
  *         services?: list<scalar|Param|null>,
  *     }>,
  * }
@@ -241,34 +241,39 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         parse_html?: bool|Param, // Default: false
  *         localizable_html_attributes?: list<scalar|Param|null>,
  *     },
- *     providers?: array<string, array{ // Default: []
+ *     providers?: array<array{ // Default: []
  *         dsn?: scalar|Param|null,
- *         domains?: array<string, scalar|Param|null>,
+ *         domains?: array<scalar|Param|null>,
  *         locales?: list<scalar|Param|null>,
  *     }>,
- *     globals?: array<string, Param|string|array{ // Default: []
+ *     globals?: array<Param|int|string|array{ // Default: []
  *         value?: mixed,
  *         message?: string|Param,
- *         parameters?: array<string, scalar|Param|null>,
+ *         parameters?: array<scalar|Param|null>,
  *         domain?: string|Param,
+ *         ...<string, mixed>
  *     }>,
  * }
  * @psalm-type WebLinkConfig = bool|array{ // Web links configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  * }
+ * @psalm-type LockConfig = Param|bool|string|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     resources?: Param|string|array<Param|string|list<mixed>>,
+ * }
  * @psalm-type MessengerConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
- *     routing?: array<string, Param|string|list<scalar|Param|null>>,
+ *     routing?: array<Param|string|list<scalar|Param|null>>,
  *     serializer?: array{
  *         default_serializer?: scalar|Param|null, // Service id to use as the default serializer for the transports. // Resolved at compile time // Default: "messenger.transport.native_php_serializer"
  *         signing_secret?: Param|string|list<scalar|Param|null>,
  *         symfony_serializer?: array{
  *             service?: scalar|Param|null, // Service id of the Symfony serializer behind the messenger.transport.symfony_serializer service, e.g. "serializer.api" for the named serializer "api". // Resolved at compile time // Default: null
  *             format?: scalar|Param|null, // Serialization format for the messenger.transport.symfony_serializer service (which is not the serializer used by default). // Default: "json"
- *             context?: array<string, mixed>,
+ *             context?: array<mixed>,
  *         },
  *     },
- *     transports?: array<string, Param|string|array{ // Default: []
+ *     transports?: array<Param|string|array{ // Default: []
  *         dsn?: scalar|Param|null,
  *         serializer?: scalar|Param|null, // Service id of a custom serializer to use. // Resolved at compile time // Default: null
  *         sign?: bool|Param, // Whether to sign every message sent to this transport with its trust level, and to refuse any message received from it that is unsigned, or signed as unverified when this is not a failure transport. Handlers with the "sign" option require it on the transports their messages come from. // Resolved at compile time // Default: false
@@ -276,7 +281,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cache_pool?: scalar|Param|null, // Service id of the dedicated cache pool used to store claims. Pools declared under "framework.cache.pools" must define a "default_lifetime". // Resolved at compile time
  *             max_size?: int|Param, // Maximum encoded message size in bytes before using a claim check.
  *         },
- *         options?: array<string, mixed>,
+ *         options?: array<mixed>,
  *         failure_transport?: scalar|Param|null, // Transport name to send failed messages to (after all retries have failed). // Resolved at compile time // Default: null
  *         outbox?: scalar|Param|null, // Name or DSN of the transport that stores the messages inside the current database transaction; consume that transport to forward them to this one. A value that is not the name of a configured transport is a DSN, used to create the "orders.outbox" transport for an "orders" transport. // Default: null
  *         inbox?: bool|array{ // Records the handled messages in a database table, in the transaction of their handlers, so that a redelivered message is not handled twice. Needs the "identity_stamps" option and a middleware that runs the handlers in a transaction.
@@ -313,7 +318,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     identity_stamps?: bool|Param, // Adds a message id and a causation id to dispatched messages, and a correlation id at the start of each flow. // Resolved at compile time // Default: false
  *     default_bus?: scalar|Param|null, // Resolved at compile time // Default: null
- *     buses?: array<string, array{ // Default: {"messenger.bus.default":{"default_middleware":{"enabled":true,"allow_no_handlers":false,"allow_no_senders":true},"middleware":[],"messages":[],"unwrap_exceptions":false}}
+ *     buses?: array<array{ // Default: {"messenger.bus.default":{"default_middleware":{"enabled":true,"allow_no_handlers":false,"allow_no_senders":true},"middleware":[],"messages":[],"unwrap_exceptions":false}}
  *         default_middleware?: Param|bool|string|array{
  *             enabled?: bool|Param, // Resolved at compile time // Default: true
  *             allow_no_handlers?: bool|Param, // Default: false
@@ -329,7 +334,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type TypeInfoConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
- *     aliases?: array<string, scalar|Param|null>,
+ *     aliases?: array<scalar|Param|null>,
  * }
  * @psalm-type PropertyAccessConfig = bool|array{ // Property access configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
@@ -355,18 +360,18 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type AssetMapperConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
- *     paths?: Param|string|array<string, scalar|Param|null>,
+ *     paths?: Param|string|array<scalar|Param|null>,
  *     excluded_patterns?: list<scalar|Param|null>,
  *     exclude_dotfiles?: bool|Param, // If true, any files starting with "." will be excluded from the asset mapper. // Default: true
  *     server?: bool|Param, // If true, a "dev server" will return the assets from the public directory (true in "debug" mode only by default). // Resolved at compile time // Default: "%kernel.debug%"
  *     public_prefix?: scalar|Param|null, // The public path where the assets will be written to (and served from when "server" is true). // Resolved at compile time // Default: "/assets/"
  *     metadata_dir?: scalar|Param|null, // The directory where "asset-map:compile" writes manifest.json, importmap.json and entrypoint.*.json. These files are read by PHP only, so they do not need to be exposed to the browser. // Default: null
  *     missing_import_mode?: "strict"|"warn"|"ignore"|Param|null, // Behavior if an asset cannot be found when imported from JavaScript or CSS files - e.g. "import './non-existent.js'". "strict" means an exception is thrown, "warn" means a warning is logged, "ignore" means the import is left as-is. Defaults to "strict" in debug mode and to "warn" otherwise. // Default: null
- *     extensions?: array<string, scalar|Param|null>,
+ *     extensions?: array<scalar|Param|null>,
  *     importmap_path?: scalar|Param|null, // The path of the importmap.php file. // Default: "%kernel.project_dir%/importmap.php"
  *     importmap_polyfill?: scalar|Param|null, // The importmap name that will be used to load the polyfill. Set to false to disable. // Default: "es-module-shims"
  *     importmap_entries?: "all"|"reachable"|Param, // Which entries end up in the rendered importmap: "all" of them, or only the ones "reachable" from the rendered entrypoints (their eager and lazy import chains) plus the polyfill. // Default: "all"
- *     importmap_script_attributes?: array<string, scalar|Param|null>,
+ *     importmap_script_attributes?: array<scalar|Param|null>,
  *     importmap_integrity_algorithms?: list<"sha256"|"sha384"|"sha512"|Param>,
  *     vendor_dir?: scalar|Param|null, // The directory to store JavaScript vendors. // Default: "%kernel.project_dir%/assets/vendor"
  *     minimum_release_age?: int|Param, // Minimum age in seconds a package version must have to be considered when checking for updates (0 disables the check). Enabling it makes update checks download the full npm metadata document, which is larger than the abbreviated one. // Default: 0
@@ -386,11 +391,11 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         redact_except?: list<scalar|Param|null>,
  *     },
  *     default_options?: array{
- *         vars?: array<string, mixed>,
- *         headers?: array<string, mixed>,
+ *         vars?: array<mixed>,
+ *         headers?: array<mixed>,
  *         max_redirects?: int|Param, // The maximum number of redirects to follow.
  *         http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
- *         resolve?: array<string, scalar|Param|null>,
+ *         resolve?: array<scalar|Param|null>,
  *         proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
  *         no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
  *         timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
@@ -411,7 +416,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             md5?: mixed,
  *         },
  *         crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
- *         extra?: array<string, mixed>,
+ *         extra?: array<mixed>,
  *         rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Resolved at compile time // Default: null
  *         caching?: bool|array{ // Caching configuration.
  *             enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -423,7 +428,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             enabled?: bool|Param, // Resolved at compile time // Default: false
  *             base_uris?: Param|string|list<string|Param>,
  *             retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Resolved at compile time // Default: null
- *             http_codes?: Param|int|string|array<string, array{ // Default: []
+ *             http_codes?: Param|int|string|array<array{ // Default: []
  *                 code?: int|Param,
  *                 methods?: Param|string|list<string|Param>,
  *             }>,
@@ -435,18 +440,18 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *     },
  *     mock_response_factory?: scalar|Param|null, // `true` to always return empty 200 responses, or the id of the service to use to generate mock responses - which should be either an invokable or an iterable. // Resolved at compile time
- *     scoped_clients?: array<string, Param|string|array{ // Default: []
+ *     scoped_clients?: array<Param|string|array{ // Default: []
  *         scope?: scalar|Param|null, // The regular expression that the request URL must match before adding the other options. When none is provided, the base URI is used instead. The regular expression should end with a "/", for example "https://api\.github\.com/", so that it doesn't match other hosts.
  *         base_uri?: scalar|Param|null, // The URI to resolve relative URLs, following rules in RFC 3985, section 2.
  *         auth_basic?: scalar|Param|null, // An HTTP Basic authentication "username:password".
  *         auth_bearer?: scalar|Param|null, // A token enabling HTTP Bearer authorization.
  *         auth_ntlm?: scalar|Param|null, // A "username:password" pair to use Microsoft NTLM authentication (requires the cURL extension).
- *         query?: array<string, scalar|Param|null>,
+ *         query?: array<scalar|Param|null>,
  *         mock_response_factory?: scalar|Param|null, // `true` to always return empty 200 responses, `false` to disable mocking, or the id of the service to use to generate mock responses (invokable or iterable). // Resolved at compile time
- *         headers?: array<string, mixed>,
+ *         headers?: array<mixed>,
  *         max_redirects?: int|Param, // The maximum number of redirects to follow.
  *         http_version?: scalar|Param|null, // The default HTTP version, typically 1.1 or 2.0, leave to null for the best version.
- *         resolve?: array<string, scalar|Param|null>,
+ *         resolve?: array<scalar|Param|null>,
  *         proxy?: scalar|Param|null, // The URL of the proxy to pass requests through or null for automatic detection.
  *         no_proxy?: scalar|Param|null, // A comma separated list of hosts that do not require a proxy to be reached.
  *         timeout?: float|Param, // The idle timeout, defaults to the "default_socket_timeout" ini parameter.
@@ -467,7 +472,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             md5?: mixed,
  *         },
  *         crypto_method?: scalar|Param|null, // The minimum version of TLS to accept; must be one of STREAM_CRYPTO_METHOD_TLSv*_CLIENT constants.
- *         extra?: array<string, mixed>,
+ *         extra?: array<mixed>,
  *         rate_limiter?: scalar|Param|null, // Rate limiter name to use for throttling requests. // Resolved at compile time // Default: null
  *         caching?: bool|array{ // Caching configuration.
  *             enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -479,7 +484,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             enabled?: bool|Param, // Resolved at compile time // Default: false
  *             base_uris?: Param|string|list<string|Param>,
  *             retry_strategy?: scalar|Param|null, // service id to override the retry strategy. // Resolved at compile time // Default: null
- *             http_codes?: Param|int|string|array<string, array{ // Default: []
+ *             http_codes?: Param|int|string|array<array{ // Default: []
  *                 code?: int|Param,
  *                 methods?: Param|string|list<string|Param>,
  *             }>,
@@ -495,7 +500,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Resolved at compile time // Default: null
  *     dsn?: scalar|Param|null, // Default: null
- *     transports?: array<string, Param|string|array{ // Default: []
+ *     transports?: array<Param|string|array{ // Default: []
  *         dsn?: scalar|Param|null,
  *         rate_limiter?: scalar|Param|null, // Rate limiter name used to limit the number of messages sent through this transport; when the limit is exceeded, sending fails with a RateLimitExceededException. // Resolved at compile time // Default: null
  *     }>,
@@ -504,7 +509,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         recipients?: Param|string|list<scalar|Param|null>,
  *         allowed_recipients?: Param|string|list<scalar|Param|null>,
  *     },
- *     headers?: array<string, Param|string|array{ // Default: []
+ *     headers?: array<Param|string|array{ // Default: []
  *         value?: mixed,
  *     }>,
  *     tracking?: array{ // Default open/click tracking for every message that does not carry an explicit "X-Track" header; null keeps each provider's default. An "X-Track" entry in the "headers" option wins over this one.
@@ -517,7 +522,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         domain?: scalar|Param|null, // Default: ""
  *         select?: scalar|Param|null, // Default: ""
  *         passphrase?: scalar|Param|null, // The private key passphrase // Default: ""
- *         options?: array<string, mixed>,
+ *         options?: array<mixed>,
  *     },
  *     smime_signer?: bool|array{ // S/MIME signer configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -525,15 +530,15 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         certificate?: scalar|Param|null, // Path to certificate (in PEM format without the `file://` prefix) // Default: ""
  *         passphrase?: scalar|Param|null, // The private key passphrase // Default: null
  *         extra_certificates?: scalar|Param|null, // Default: null
- *         sign_options?: int|Param, // Default: null
+ *         sign_options?: int|Param|null, // Default: null
  *     },
  *     smime_encrypter?: bool|array{ // S/MIME encrypter configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *         repository?: scalar|Param|null, // S/MIME certificate repository service. This service shall implement the `Symfony\Component\Mailer\EventListener\SmimeCertificateRepositoryInterface`. // Resolved at compile time // Default: ""
- *         certificates?: array<string, scalar|Param|null>,
+ *         certificates?: array<scalar|Param|null>,
  *         on_missing_certificate?: "send_unencrypted"|"fail"|"encrypt"|"skip"|Param, // Default behavior when a recipient has no S/MIME certificate: "send_unencrypted" (send the message unencrypted, deprecated since 8.2), "fail" (throw an exception), "encrypt" (encrypt for the recipients that have a certificate, the others receive an unreadable message), "skip" (encrypt for the recipients that have a certificate and drop the others from the envelope; note that "mailer.envelope.recipients" is applied afterwards and overrides that list). Can be overridden per message by setting the "X-SMime-Encrypt" header to one of these values. // Default: "send_unencrypted"
  *         encrypt_for_sender?: bool|Param, // Also encrypt for the sender, when a certificate is available for its address, so that the sender can read the messages it sent. // Default: false
- *         cipher?: int|Param, // A set of algorithms used to encrypt the message // Default: null
+ *         cipher?: int|Param|null, // A set of algorithms used to encrypt the message // Default: null
  *     },
  *     pgp_signer?: bool|array{ // PGP/MIME signer configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -546,7 +551,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     pgp_encrypter?: bool|array{ // PGP/MIME encrypter configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *         repository?: scalar|Param|null, // Service or class implementing `Symfony\Component\Mailer\EventListener\PgpPublicKeyRepositoryInterface` to provide recipient PGP public keys. // Resolved at compile time // Default: ""
- *         keys?: array<string, scalar|Param|null>,
+ *         keys?: array<scalar|Param|null>,
  *         binary?: scalar|Param|null, // Path to the GnuPG binary // Default: "gpg"
  *         cipher_algorithm?: "AES"|"AES192"|"AES256"|"TWOFISH"|"CAMELLIA128"|"CAMELLIA192"|"CAMELLIA256"|Param, // The cipher algorithm used to encrypt the message // Default: "AES256"
  *         timeout?: float|Param, // Timeout in seconds for the GPG process (null for no timeout) // Default: 60.0
@@ -558,10 +563,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type NotifierConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Resolved at compile time // Default: null
- *     chatter_transports?: array<string, scalar|Param|null>,
- *     texter_transports?: array<string, scalar|Param|null>,
+ *     chatter_transports?: array<scalar|Param|null>,
+ *     texter_transports?: array<scalar|Param|null>,
  *     notification_on_failed_messages?: bool|Param, // Resolved at compile time // Default: false
- *     channel_policy?: array<string, Param|string|list<scalar|Param|null>>,
+ *     channel_policy?: array<Param|string|list<scalar|Param|null>>,
  *     admin_recipients?: list<array{ // Default: []
  *         email?: scalar|Param|null,
  *         phone?: scalar|Param|null, // Default: ""
@@ -595,7 +600,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             enabled?: scalar|Param|null, // Resolved at compile time // Default: null
  *             token_id?: scalar|Param|null, // Default: null
  *             field_name?: scalar|Param|null, // Default: "_token"
- *             field_attr?: array<string, scalar|Param|null>,
+ *             field_attr?: array<scalar|Param|null>,
  *         },
  *     },
  *     http_cache?: bool|array{ // HTTP cache configuration
@@ -626,7 +631,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     uri_signer?: array{ // URI signer configuration
  *         secret?: Param|string|list<scalar|Param|null>,
- *         expiration?: int|Param, // Default expiration of signed URIs, in seconds. // Default: null
+ *         expiration?: int|Param|null, // Default expiration of signed URIs, in seconds. // Default: null
  *     },
  *     profiler?: bool|array{ // Profiler configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -635,7 +640,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         only_exceptions?: bool|Param, // Default: false
  *         only_main_requests?: bool|Param, // Default: false
  *         excluded_paths?: Param|string|list<scalar|Param|null>,
- *         excluded_http_codes?: Param|int|string|list<Param|string|list<scalar|Param|null>>,
+ *         excluded_http_codes?: Param|int|string|array<Param|bool|string|list<scalar|Param|null>>,
  *         dsn?: scalar|Param|null, // Resolved at compile time // Default: "file:%kernel.cache_dir%/profiler"
  *         collect_serializer_data?: true|Param, // Deprecated: Setting the "framework.profiler.collect_serializer_data.collect_serializer_data" configuration option is deprecated. It will be removed in version 9.0. // Default: true
  *     },
@@ -651,7 +656,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     property_info?: PropertyInfoConfig,
  *     cache?: CacheConfig,
  *     web_link?: WebLinkConfig,
- *     lock?: mixed,
+ *     lock?: LockConfig,
  *     semaphore?: mixed,
  *     messenger?: MessengerConfig,
  *     scheduler?: mixed,
@@ -685,7 +690,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     request?: bool|array{ // Request configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
- *         formats?: array<string, Param|string|list<scalar|Param|null>>,
+ *         formats?: array<Param|string|list<scalar|Param|null>>,
  *         serializer?: scalar|Param|null, // Service id of the serializer that maps request payloads and query strings to controller arguments with #[MapRequestPayload] and #[MapQueryString], e.g. "serializer.api" for the named serializer "api". // Resolved at compile time // Default: null
  *     },
  *     response?: array{ // Response configuration
@@ -695,7 +700,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         log?: mixed, // Use the application logger instead of the PHP logger for logging PHP errors. // Resolved at compile time // Default: true
  *         throw?: bool|Param|null, // Throw PHP errors as \ErrorException instances. Enabled by default when debug is enabled. // Resolved at compile time // Default: null
  *     },
- *     exceptions?: array<string, array{ // Default: []
+ *     exceptions?: array<array{ // Default: []
  *         log_level?: scalar|Param|null, // The level of log message. Null to let Symfony decide. // Default: null
  *         status_code?: scalar|Param|null, // The status code of the response. Null or 0 to let Symfony decide. // Default: null
  *         log_channel?: scalar|Param|null, // The channel of log message. Null to let Symfony decide. // Resolved at compile time // Default: null
@@ -711,11 +716,11 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type DoctrineConfig = array{
  *     dbal?: array{
  *         default_connection?: scalar|Param|null,
- *         types?: array<string, Param|string|array{ // Default: []
+ *         types?: array<Param|string|array{ // Default: []
  *             class?: scalar|Param|null,
  *         }>,
- *         driver_schemes?: array<string, scalar|Param|null>,
- *         connections?: array<string, array{ // Default: []
+ *         driver_schemes?: array<scalar|Param|null>,
+ *         connections?: array<array{ // Default: []
  *             url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
  *             dbname?: scalar|Param|null,
  *             host?: scalar|Param|null, // Defaults to "localhost" at runtime.
@@ -756,12 +761,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             driver_class?: scalar|Param|null,
  *             wrapper_class?: scalar|Param|null,
  *             keep_replica?: bool|Param,
- *             options?: array<string, mixed>,
- *             mapping_types?: array<string, scalar|Param|null>,
- *             default_table_options?: array<string, scalar|Param|null>,
+ *             options?: array<mixed>,
+ *             mapping_types?: array<scalar|Param|null>,
+ *             default_table_options?: array<scalar|Param|null>,
  *             schema_manager_factory?: scalar|Param|null, // Default: "doctrine.dbal.default_schema_manager_factory"
  *             result_cache?: scalar|Param|null,
- *             replicas?: array<string, array{ // Default: []
+ *             replicas?: array<array{ // Default: []
  *                 url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
  *                 dbname?: scalar|Param|null,
  *                 host?: scalar|Param|null, // Defaults to "localhost" at runtime.
@@ -796,10 +801,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         }>,
  *     }|array{
  *         default_connection?: scalar|Param|null,
- *         types?: array<string, Param|string|array{ // Default: []
+ *         types?: array<Param|string|array{ // Default: []
  *             class?: scalar|Param|null,
  *         }>,
- *         driver_schemes?: array<string, scalar|Param|null>,
+ *         driver_schemes?: array<scalar|Param|null>,
  *         url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
  *         dbname?: scalar|Param|null,
  *         host?: scalar|Param|null, // Defaults to "localhost" at runtime.
@@ -840,12 +845,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         driver_class?: scalar|Param|null,
  *         wrapper_class?: scalar|Param|null,
  *         keep_replica?: bool|Param,
- *         options?: array<string, mixed>,
- *         mapping_types?: array<string, scalar|Param|null>,
- *         default_table_options?: array<string, scalar|Param|null>,
+ *         options?: array<mixed>,
+ *         mapping_types?: array<scalar|Param|null>,
+ *         default_table_options?: array<scalar|Param|null>,
  *         schema_manager_factory?: scalar|Param|null, // Default: "doctrine.dbal.default_schema_manager_factory"
  *         result_cache?: scalar|Param|null,
- *         replicas?: array<string, array{ // Default: []
+ *         replicas?: array<array{ // Default: []
  *             url?: scalar|Param|null, // A URL with connection information; any parameter value parsed from this string will override explicitly set parameters
  *             dbname?: scalar|Param|null,
  *             host?: scalar|Param|null, // Defaults to "localhost" at runtime.
@@ -885,7 +890,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             auto_mapping?: bool|Param, // Deprecated: The "doctrine.orm.controller_resolver.auto_mapping.auto_mapping" option is deprecated and will be removed in DoctrineBundle 4.0, as it only accepts `false` since 3.0. // Set to true to enable using route placeholders as lookup criteria when the primary key doesn't match the argument name // Default: false
  *             evict_cache?: bool|Param, // Set to true to fetch the entity from the database instead of using the cache, if any // Default: false
  *         },
- *         entity_managers?: array<string, array{ // Default: []
+ *         entity_managers?: array<array{ // Default: []
  *             query_cache_driver?: Param|string|array{
  *                 type?: scalar|Param|null, // Default: null
  *                 id?: scalar|Param|null,
@@ -902,8 +907,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 pool?: scalar|Param|null,
  *             },
  *             entity_listeners?: array{
- *                 entities?: array<string, array{ // Default: []
- *                     listeners?: array<string, array{ // Default: []
+ *                 entities?: array<array{ // Default: []
+ *                     listeners?: array<array{ // Default: []
  *                         events?: list<array{ // Default: []
  *                             type?: scalar|Param|null,
  *                             method?: scalar|Param|null, // Default: null
@@ -937,7 +942,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 region_lifetime?: scalar|Param|null, // Default: 3600
  *                 enabled?: bool|Param, // Default: true
  *                 factory?: scalar|Param|null,
- *                 regions?: array<string, array{ // Default: []
+ *                 regions?: array<array{ // Default: []
  *                     cache_driver?: Param|string|array{
  *                         type?: scalar|Param|null, // Default: null
  *                         id?: scalar|Param|null,
@@ -950,13 +955,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                     service?: scalar|Param|null,
  *                     name?: scalar|Param|null,
  *                 }>,
- *                 loggers?: array<string, array{ // Default: []
+ *                 loggers?: array<array{ // Default: []
  *                     name?: scalar|Param|null,
  *                     service?: scalar|Param|null,
  *                 }>,
  *             },
- *             hydrators?: array<string, scalar|Param|null>,
- *             mappings?: array<string, Param|bool|string|array{ // Default: []
+ *             hydrators?: array<scalar|Param|null>,
+ *             mappings?: array<Param|bool|string|array{ // Default: []
  *                 mapping?: scalar|Param|null, // Default: true
  *                 type?: scalar|Param|null,
  *                 dir?: scalar|Param|null,
@@ -965,19 +970,19 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 is_bundle?: bool|Param,
  *             }>,
  *             dql?: array{
- *                 string_functions?: array<string, scalar|Param|null>,
- *                 numeric_functions?: array<string, scalar|Param|null>,
- *                 datetime_functions?: array<string, scalar|Param|null>,
+ *                 string_functions?: array<scalar|Param|null>,
+ *                 numeric_functions?: array<scalar|Param|null>,
+ *                 datetime_functions?: array<scalar|Param|null>,
  *             },
- *             filters?: array<string, Param|string|array{ // Default: []
+ *             filters?: array<Param|string|array{ // Default: []
  *                 class?: scalar|Param|null,
  *                 enabled?: bool|Param, // Default: false
- *                 parameters?: array<string, mixed>,
+ *                 parameters?: array<mixed>,
  *                 ...<string, mixed>
  *             }>,
- *             identity_generation_preferences?: array<string, scalar|Param|null>,
+ *             identity_generation_preferences?: array<scalar|Param|null>,
  *         }>,
- *         resolve_target_entities?: array<string, scalar|Param|null>,
+ *         resolve_target_entities?: array<scalar|Param|null>,
  *     }|array{
  *         default_entity_manager?: scalar|Param|null,
  *         enable_native_lazy_objects?: bool|Param, // Deprecated: The "enable_native_lazy_objects" option is deprecated and will be removed in DoctrineBundle 4.0, as native lazy objects are now always enabled. // Default: true
@@ -986,7 +991,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             auto_mapping?: bool|Param, // Deprecated: The "doctrine.orm.controller_resolver.auto_mapping.auto_mapping" option is deprecated and will be removed in DoctrineBundle 4.0, as it only accepts `false` since 3.0. // Set to true to enable using route placeholders as lookup criteria when the primary key doesn't match the argument name // Default: false
  *             evict_cache?: bool|Param, // Set to true to fetch the entity from the database instead of using the cache, if any // Default: false
  *         },
- *         resolve_target_entities?: array<string, scalar|Param|null>,
+ *         resolve_target_entities?: array<scalar|Param|null>,
  *         query_cache_driver?: Param|string|array{
  *             type?: scalar|Param|null, // Default: null
  *             id?: scalar|Param|null,
@@ -1003,8 +1008,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             pool?: scalar|Param|null,
  *         },
  *         entity_listeners?: array{
- *             entities?: array<string, array{ // Default: []
- *                 listeners?: array<string, array{ // Default: []
+ *             entities?: array<array{ // Default: []
+ *                 listeners?: array<array{ // Default: []
  *                     events?: list<array{ // Default: []
  *                         type?: scalar|Param|null,
  *                         method?: scalar|Param|null, // Default: null
@@ -1038,7 +1043,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             region_lifetime?: scalar|Param|null, // Default: 3600
  *             enabled?: bool|Param, // Default: true
  *             factory?: scalar|Param|null,
- *             regions?: array<string, array{ // Default: []
+ *             regions?: array<array{ // Default: []
  *                 cache_driver?: Param|string|array{
  *                     type?: scalar|Param|null, // Default: null
  *                     id?: scalar|Param|null,
@@ -1051,13 +1056,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 service?: scalar|Param|null,
  *                 name?: scalar|Param|null,
  *             }>,
- *             loggers?: array<string, array{ // Default: []
+ *             loggers?: array<array{ // Default: []
  *                 name?: scalar|Param|null,
  *                 service?: scalar|Param|null,
  *             }>,
  *         },
- *         hydrators?: array<string, scalar|Param|null>,
- *         mappings?: array<string, Param|bool|string|array{ // Default: []
+ *         hydrators?: array<scalar|Param|null>,
+ *         mappings?: array<Param|bool|string|array{ // Default: []
  *             mapping?: scalar|Param|null, // Default: true
  *             type?: scalar|Param|null,
  *             dir?: scalar|Param|null,
@@ -1066,24 +1071,24 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             is_bundle?: bool|Param,
  *         }>,
  *         dql?: array{
- *             string_functions?: array<string, scalar|Param|null>,
- *             numeric_functions?: array<string, scalar|Param|null>,
- *             datetime_functions?: array<string, scalar|Param|null>,
+ *             string_functions?: array<scalar|Param|null>,
+ *             numeric_functions?: array<scalar|Param|null>,
+ *             datetime_functions?: array<scalar|Param|null>,
  *         },
- *         filters?: array<string, Param|string|array{ // Default: []
+ *         filters?: array<Param|string|array{ // Default: []
  *             class?: scalar|Param|null,
  *             enabled?: bool|Param, // Default: false
- *             parameters?: array<string, mixed>,
+ *             parameters?: array<mixed>,
  *             ...<string, mixed>
  *         }>,
- *         identity_generation_preferences?: array<string, scalar|Param|null>,
+ *         identity_generation_preferences?: array<scalar|Param|null>,
  *     },
  * }
  * @psalm-type DoctrineMigrationsConfig = array{
  *     enable_service_migrations?: bool|Param, // Whether to enable fetching migrations from the service container. // Default: false
- *     migrations_paths?: array<string, scalar|Param|null>,
- *     services?: array<string, scalar|Param|null>,
- *     factories?: array<string, scalar|Param|null>,
+ *     migrations_paths?: array<scalar|Param|null>,
+ *     services?: array<scalar|Param|null>,
+ *     factories?: array<scalar|Param|null>,
  *     storage?: array{ // Storage to use for migration status metadata.
  *         table_storage?: array{ // The default metadata storage, implemented as a table in the database.
  *             table_name?: scalar|Param|null, // Default: null
@@ -1112,7 +1117,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type TwigConfig = array{
  *     form_themes?: list<scalar|Param|null>,
- *     globals?: array<string, array{ // Default: []
+ *     globals?: array<array{ // Default: []
  *         id?: scalar|Param|null, // Resolved at compile time
  *         type?: scalar|Param|null, // Resolved at compile time
  *         value?: mixed,
@@ -1128,7 +1133,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     optimizations?: int|Param,
  *     default_path?: scalar|Param|null, // The default path used to load templates. // Resolved at compile time // Default: "%kernel.project_dir%/templates"
  *     file_name_pattern?: Param|string|list<scalar|Param|null>,
- *     paths?: array<string, mixed>,
+ *     paths?: array<mixed>,
  *     date?: array{ // The default format options used by the date filter.
  *         format?: scalar|Param|null, // Default: "F j, Y H:i"
  *         interval_format?: scalar|Param|null, // Default: "%d days"
@@ -1229,7 +1234,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         allow_if_all_abstain?: bool|Param, // Resolved at compile time // Default: false
  *         allow_if_equal_granted_denied?: bool|Param, // Resolved at compile time // Default: true
  *     },
- *     password_hashers?: array<string, Param|string|array{ // Default: []
+ *     password_hashers?: array<Param|string|array{ // Default: []
  *         algorithm?: scalar|Param|null, // Resolved at compile time
  *         migrate_from?: Param|string|list<scalar|Param|null>,
  *         hash_algorithm?: scalar|Param|null, // Name of hashing algorithm for PBKDF2 (i.e. sha256, sha512, etc..) See hash_algos() for a list of supported algorithms. // Default: "sha512"
@@ -1237,12 +1242,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         ignore_case?: bool|Param, // Default: false
  *         encode_as_base64?: bool|Param, // Default: true
  *         iterations?: scalar|Param|null, // Default: 5000
- *         cost?: int|Param, // Defaults to the lowest value bcrypt accepts when "framework.test" is enabled. // Default: null
+ *         cost?: int|Param|null, // Defaults to the lowest value bcrypt accepts when "framework.test" is enabled. // Default: null
  *         memory_cost?: scalar|Param|null, // Defaults to the lowest value argon2 accepts when "framework.test" is enabled. // Resolved at compile time // Default: null
  *         time_cost?: scalar|Param|null, // Defaults to the lowest value argon2 accepts when "framework.test" is enabled. // Default: null
  *         id?: scalar|Param|null, // Resolved at compile time
  *     }>,
- *     providers?: array<string, array{ // Default: []
+ *     providers?: array<array{ // Default: []
  *         id?: scalar|Param|null, // Resolved at compile time
  *         chain?: array{
  *             providers?: Param|string|list<scalar|Param|null>,
@@ -1253,7 +1258,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             manager_name?: scalar|Param|null, // Default: null
  *         },
  *         memory?: array{
- *             users?: array<string, array{ // Default: []
+ *             users?: array<array{ // Default: []
  *                 password?: scalar|Param|null, // Default: null
  *                 roles?: Param|string|list<scalar|Param|null>,
  *             }>,
@@ -1275,7 +1280,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             ...<string, mixed>
  *         },
  *     }>,
- *     firewalls?: array<string, array{ // Default: []
+ *     firewalls?: array<array{ // Default: []
  *         pattern?: scalar|Param|null, // Resolved at compile time
  *         host?: scalar|Param|null,
  *         methods?: Param|string|list<scalar|Param|null>,
@@ -1301,7 +1306,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             target?: scalar|Param|null, // Default: "/"
  *             invalidate_session?: bool|Param, // Resolved at compile time // Default: true
  *             clear_site_data?: Param|string|list<"*"|"cache"|"cookies"|"storage"|"clientHints"|"executionContexts"|"prefetchCache"|"prerenderCache"|Param>,
- *             delete_cookies?: Param|string|array<string, array{ // Default: []
+ *             delete_cookies?: Param|string|array<array{ // Default: []
  *                 path?: scalar|Param|null, // Default: null
  *                 domain?: scalar|Param|null, // Default: null
  *                 secure?: scalar|Param|null, // Default: false
@@ -1328,7 +1333,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             interval?: scalar|Param|null, // Default: "1 minute"
  *             lock_factory?: scalar|Param|null, // The service ID of the lock factory used by the login rate limiter ("auto" to use the default one when the Lock component is configured, or null to disable locking). // Resolved at compile time // Default: "auto"
  *             cache_pool?: string|Param, // The cache pool to use for storing the limiter state // Resolved at compile time // Default: "cache.rate_limiter"
- *             storage_service?: string|Param, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Resolved at compile time // Default: null
+ *             storage_service?: string|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Resolved at compile time // Default: null
  *         },
  *         x509?: array{
  *             provider?: scalar|Param|null, // Resolved at compile time
@@ -1345,7 +1350,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             check_post_only?: scalar|Param|null, // If true, only HTTP POST requests to "check_route" will be handled by the authenticator. // Default: false
  *             signature_properties?: list<scalar|Param|null>,
  *             lifetime?: int|Param, // The lifetime of the login link in seconds. // Default: 600
- *             max_uses?: int|Param, // Max number of times a login link can be used - null means unlimited within lifetime. // Default: null
+ *             max_uses?: int|Param|null, // Max number of times a login link can be used - null means unlimited within lifetime. // Default: null
  *             used_link_cache?: scalar|Param|null, // Cache service id used to expired links of max_uses is set. // Resolved at compile time
  *             success_handler?: scalar|Param|null, // A service id that implements Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerInterface. // Resolved at compile time
  *             failure_handler?: scalar|Param|null, // A service id that implements Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface. // Resolved at compile time
@@ -1424,7 +1429,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 method?: "S256"|"plain"|Param, // The PKCE code challenge method. RFC 7636, Section 4.2 mandates "S256" for every client able to compute it, so only ever pick "plain" for a provider that supports nothing else. // Default: "S256"
  *             },
  *             max_age?: int|Param, // Maximum elapsed seconds since the end-user authentication, sent as the "max_age" authorization parameter; the ID token must then carry an "auth_time" claim, which is checked against this value, "allowed_time_drift" included.
- *             authorization_params?: array<string, scalar|Param|null>,
+ *             authorization_params?: array<scalar|Param|null>,
  *             refresh_access_token?: bool|array{ // Renew the access token with the refresh token grant of RFC 6749, Section 6, so that it stays usable to call an API on behalf of the logged-in user. The provider only issues a refresh token when it was asked for one, e.g. with the "offline_access" scope, and the renewal needs the "expires_in" it is optional for the provider to report. Whether this is enabled or not, the tokens are held as the "oauth2_refresh_token", "oauth2_access_token" and "oauth2_access_token_expires_at" attributes of the security token, and the "security.authenticator.oidc_login.token_refresher.<firewall>" service renews them on demand. A provider rotating refresh tokens expects the previous one never to be replayed, which a session handler locking the session guarantees, and the default one does.
  *                 enabled?: bool|Param, // Resolved at compile time // Default: false
  *                 leeway?: int|Param, // How many seconds before its expiry the access token is renewed, so that one handed to a call in flight does not expire on the way. // Default: 30
@@ -1544,7 +1549,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                             id?: scalar|Param|null, // Cache service id to use to cache the OIDC discovery configuration. // Resolved at compile time // Default: "cache.security.discovery"
  *                         },
  *                         enforce_key_usage_verification?: bool|Param, // When enabled (default), only keys explicitly designated for signature (via "use":"sig" or a "key_ops" entry containing "sign"/"verify") are accepted. When disabled, keys without any usage designation are also accepted; keys explicitly restricted to encryption are still rejected. // Default: true
- *                         check_issuer?: bool|null|array<string, string|Param>,
+ *                         check_issuer?: bool|null|array<string|Param>,
  *                     },
  *                     claim?: scalar|Param|null, // Claim which contains the user identifier (e.g.: sub, email..). // Default: "sub"
  *                     audience?: Param|string|list<scalar|Param|null>,
@@ -1652,21 +1657,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         requires_channel?: scalar|Param|null, // Default: null
  *         path?: scalar|Param|null, // Use the urldecoded format. // Default: null
  *         host?: scalar|Param|null, // Default: null
- *         port?: int|Param, // Resolved at compile time // Default: null
+ *         port?: int|Param|null, // Resolved at compile time // Default: null
  *         ips?: Param|string|list<scalar|Param|null>,
- *         attributes?: array<string, scalar|Param|null>,
+ *         attributes?: array<scalar|Param|null>,
  *         route?: scalar|Param|null, // Default: null
  *         methods?: Param|string|list<scalar|Param|null>,
  *         allow_if?: scalar|Param|null, // Default: null
  *         roles?: Param|string|list<scalar|Param|null>,
  *     }>,
- *     role_hierarchy?: array<string, Param|string|list<scalar|Param|null>>,
+ *     role_hierarchy?: array<Param|string|list<scalar|Param|null>>,
  * }
  * @psalm-type MonologConfig = array{
  *     use_microseconds?: scalar|Param|null, // Default: true
- *     timezone?: string|Param, // The timezone used for the timestamp of every log record (e.g. "UTC" or "Europe/Paris"). Defaults to the PHP default timezone. // Default: null
+ *     timezone?: string|Param|null, // The timezone used for the timestamp of every log record (e.g. "UTC" or "Europe/Paris"). Defaults to the PHP default timezone. // Default: null
  *     channels?: list<scalar|Param|null>,
- *     handlers?: array<string, array{ // Default: []
+ *     handlers?: array<array{ // Default: []
  *         type?: scalar|Param|null,
  *         id?: scalar|Param|null,
  *         enabled?: bool|Param, // Default: true
@@ -1742,7 +1747,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         disable_notification?: bool|Param|null, // Default: null
  *         split_long_messages?: bool|Param, // Default: false
  *         delay_between_messages?: bool|Param, // Default: false
- *         topic?: int|Param, // Default: null
+ *         topic?: int|Param|null, // Default: null
  *         factor?: int|Param, // Default: 1
  *         tags?: Param|string|list<scalar|Param|null>,
  *         console_formatter_options?: mixed, // Default: []
@@ -1818,7 +1823,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     generate_final_entities?: bool|Param, // Default: false
  * }
  * @psalm-type TwigComponentConfig = array{
- *     defaults?: array<string, Param|string|array{ // Default: []
+ *     defaults?: array<Param|string|array{ // Default: []
  *         template_directory?: scalar|Param|null, // Default: "components"
  *         name_prefix?: scalar|Param|null, // Default: ""
  *     }>,
@@ -1830,16 +1835,16 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * }
  * @psalm-type UxIconsConfig = array{
  *     icon_dir?: scalar|Param|null, // The local directory where icons are stored. // Default: "%kernel.project_dir%/assets/icons"
- *     default_icon_attributes?: array<string, scalar|Param|null>,
- *     icon_sets?: array<string, array{ // the icon set prefix (e.g. "acme") // Default: []
+ *     default_icon_attributes?: array<scalar|Param|null>,
+ *     icon_sets?: array<array{ // the icon set prefix (e.g. "acme") // Default: []
  *         path?: scalar|Param|null, // The local icon set directory path. (cannot be used with 'alias')
  *         alias?: scalar|Param|null, // The remote icon set identifier. (cannot be used with 'path')
- *         icon_attributes?: array<string, scalar|Param|null>,
- *         suffixes?: array<string, array{ // The suffix name (e.g. "solid", "20-solid") // Default: []
- *             icon_attributes?: array<string, scalar|Param|null>,
+ *         icon_attributes?: array<scalar|Param|null>,
+ *         suffixes?: array<array{ // The suffix name (e.g. "solid", "20-solid") // Default: []
+ *             icon_attributes?: array<scalar|Param|null>,
  *         }>,
  *     }>,
- *     aliases?: array<string, string|Param>,
+ *     aliases?: array<string|Param>,
  *     iconify?: bool|array{ // Configuration for the remote icon service.
  *         enabled?: bool|Param, // Resolved at compile time // Default: true
  *         on_demand?: bool|Param, // Whether to download icons "on demand". // Default: true
@@ -1872,8 +1877,8 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type SurvosTablerConfig = array{
  *     icons?: array{
  *         prefix?: scalar|Param|null, // Default: "tabler"
- *         aliases?: array<string, scalar|Param|null>,
- *         presets?: array<string, array{ // Default: []
+ *         aliases?: array<scalar|Param|null>,
+ *         presets?: array<array{ // Default: []
  *             icon?: scalar|Param|null,
  *             class?: scalar|Param|null, // Default: ""
  *         }>,
@@ -1896,7 +1901,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             site?: scalar|Param|null, // Default: null
  *             contact?: scalar|Param|null, // Default: null
  *         },
- *         social?: array<string, scalar|Param|null>,
+ *         social?: array<scalar|Param|null>,
  *         meta?: array{
  *             og_image?: scalar|Param|null, // Default: null
  *             twitter_site?: scalar|Param|null, // Default: null
@@ -1947,9 +1952,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     auto_breadcrumbs?: bool|Param, // Build the BREADCRUMB slot from the page's entities: each object option whose class has a #[RouteMeta(entity:, purpose: Show)] route becomes a crumb. See BreadcrumbMenuSubscriber. // Default: false
  *     menu_renderer?: "knp"|"survos"|Param, // How tabler_menu() draws menus. knp: KnpMenu templates (@SurvosTabler/menu/*). survos: survos/menu-bundle themes (@SurvosTabler/menu_theme/*); register SurvosMenuBundle first. Same listeners either way. // Default: "knp"
- *     menu_themes?: array<string, scalar|Param|null>,
- *     menu_options?: array<string, scalar|Param|null>,
- *     impersonate?: array<string, scalar|Param|null>,
+ *     menu_themes?: array<scalar|Param|null>,
+ *     menu_options?: array<scalar|Param|null>,
+ *     impersonate?: array<scalar|Param|null>,
  *     routes_enabled?: bool|Param, // Set false to manage this bundle's routes manually in your app. Bundles exposing sensitive routes (e.g. running console commands) should default this off. // Default: true
  *     route_prefix?: scalar|Param|null, // URL prefix applied to all routes from this bundle. // Default: ""
  *     locale_prefix?: bool|Param, // Prepend {_locale} (constrained to kernel.enabled_locales) to this bundle's route prefix, e.g. /{_locale}/f instead of /f -- for bundles whose routes are meant to be shared/bookmarked, so the URL itself carries the locale instead of a query param. // Default: false
@@ -1968,7 +1973,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -1985,7 +1990,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -1998,12 +2003,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *         anthropic?: array{
  *             api_key?: string|Param,
- *             version?: string|Param, // Default: null
+ *             version?: string|Param|null, // Default: null
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             cache_retention?: "none"|"short"|"long"|Param, // Prompt cache retention policy for Anthropic models // Default: "short"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2014,7 +2019,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         },
- *         azure?: array<string, array{ // Default: []
+ *         azure?: array<array{ // Default: []
  *             api_key?: string|Param,
  *             base_url?: string|Param,
  *             deployment?: string|Param,
@@ -2022,7 +2027,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2033,9 +2038,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         }>,
- *         bedrock?: array<string, array{ // Default: []
+ *         bedrock?: array<array{ // Default: []
  *             api?: "invoke_model"|"completions"|"responses"|"messages"|Param, // Inference engine and protocol: the SDK-based InvokeModel API, or one of the Bedrock Mantle routes // Default: "invoke_model"
- *             bedrock_runtime_client?: string|Param, // Service ID of the Bedrock runtime client to use; only valid with "api: invoke_model" // Default: null
+ *             bedrock_runtime_client?: string|Param|null, // Service ID of the Bedrock runtime client to use; only valid with "api: invoke_model" // Default: null
  *             api_key?: string|Param, // Bedrock API key; when omitted, requests are signed with AWS SigV4. Mantle only
  *             region?: string|Param, // AWS region the Mantle base URL is derived from, defaults to "us-west-2". Mantle only
  *             credential_provider?: string|Param, // Service ID of the AsyncAws credential provider used for SigV4 signing. Mantle only
@@ -2045,7 +2050,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             workspace?: string|Param, // Bedrock Mantle workspace ID sent with Anthropic Messages requests; only valid with "api: messages"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2056,7 +2061,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         }>,
- *         cache?: array<string, array{ // Default: []
+ *         cache?: array<array{ // Default: []
  *             platform?: string|Param,
  *             service?: string|Param, // The cache service id as defined under the "cache" configuration key // Default: "cache.app"
  *             cache_key?: string|Param, // Key used to store platform results, if not set, the current platform name will be used, the "prompt_cache_key" can be set during platform call to override this value
@@ -2068,7 +2073,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2084,7 +2089,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2100,7 +2105,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2117,7 +2122,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2134,7 +2139,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2150,7 +2155,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2166,7 +2171,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2183,7 +2188,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
  *                 api?: bool|Param, // Fetch the models from the provider API instead of using the bundled list // Default: false
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2200,7 +2205,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2211,7 +2216,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         },
- *         failover?: array<string, array{ // Default: []
+ *         failover?: array<array{ // Default: []
  *             platforms?: list<scalar|Param|null>,
  *             rate_limiter?: string|Param,
  *         }>,
@@ -2220,7 +2225,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2236,7 +2241,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2247,13 +2252,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         },
- *         generic?: array<string, array{ // Default: []
+ *         generic?: array<array{ // Default: []
  *             base_url?: string|Param,
  *             api_key?: string|Param,
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2275,7 +2280,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2288,12 +2293,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *         huggingface?: array{
  *             api_key?: string|Param,
- *             provider?: string|Param, // Inference provider for chat completion, Hugging Face picks one when null // Default: null
+ *             provider?: string|Param|null, // Inference provider for chat completion, Hugging Face picks one when null // Default: null
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
  *                 api?: bool|Param, // Fetch the models from the provider API instead of using the bundled list // Default: false
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2309,7 +2314,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2326,7 +2331,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2342,7 +2347,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2359,7 +2364,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use. When "endpoint" is null, this client must be pre-configured (e.g. with a base_uri). // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2376,7 +2381,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2387,13 +2392,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *                 },
  *             },
  *         },
- *         openresponses?: array<string, array{ // Default: []
+ *         openresponses?: array<array{ // Default: []
  *             base_url?: string|Param,
  *             api_key?: string|Param,
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2411,7 +2416,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
  *                 api?: bool|Param, // Fetch the models from the provider API instead of using the bundled list // Default: false
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2427,7 +2432,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2443,7 +2448,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2459,7 +2464,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2476,7 +2481,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2490,7 +2495,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         transformersphp?: array{
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2506,7 +2511,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2523,7 +2528,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2535,13 +2540,13 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             },
  *         },
  *         vertexai?: array{
- *             location?: string|Param, // Required for the project-scoped endpoint. Must be set together with "project_id". // Default: null
- *             project_id?: string|Param, // Required for the project-scoped endpoint. Must be set together with "location". // Default: null
- *             api_key?: string|Param, // When set without "location" and "project_id", uses the global endpoint. Note: API keys only identify the project for billing and do not provide identity-based access control. For production use with IAM, audit logging, or data residency, prefer the project-scoped endpoint with service account authentication. // Default: null
+ *             location?: string|Param|null, // Required for the project-scoped endpoint. Must be set together with "project_id". // Default: null
+ *             project_id?: string|Param|null, // Required for the project-scoped endpoint. Must be set together with "location". // Default: null
+ *             api_key?: string|Param|null, // When set without "location" and "project_id", uses the global endpoint. Note: API keys only identify the project for billing and do not provide identity-based access control. For production use with IAM, audit logging, or data residency, prefer the project-scoped endpoint with service account authentication. // Default: null
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2557,7 +2562,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Service ID of the HTTP client to use // Default: "http_client"
  *             model_catalog?: Param|string|array{ // Model catalog of the platform, a string is short for the "service" option
  *                 service?: string|Param, // Service ID of a custom model catalog to use instead of the bridge one
- *                 models?: array<string, array{ // Default: []
+ *                 models?: array<array{ // Default: []
  *                     class?: string|Param, // The fully qualified class name of the model (must extend Symfony\AI\Platform\Model) // Default: "Symfony\\AI\\Platform\\Model"
  *                     capabilities?: list<value-of<\Symfony\AI\Platform\Capability>|\Symfony\AI\Platform\Capability|Param>,
  *                 }>,
@@ -2569,7 +2574,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             },
  *         },
  *     },
- *     agent?: array<string, array{ // Default: []
+ *     agent?: array<array{ // Default: []
  *         platform?: string|Param, // Service name of platform // Default: "Symfony\\AI\\Platform\\PlatformInterface"
  *         model?: mixed,
  *         memory?: mixed, // Memory configuration: string for static memory, or array with "service" key for service reference // Default: null
@@ -2578,7 +2583,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             file?: string|Param, // Path to file containing the system prompt
  *             include_tools?: bool|Param, // Include tool definitions at the end of the system prompt // Default: false
  *             enable_translation?: bool|Param, // Enable translation for the system prompt // Default: false
- *             translation_domain?: string|Param, // The translation domain for the system prompt // Default: null
+ *             translation_domain?: string|Param|null, // The translation domain for the system prompt // Default: null
  *         },
  *         tools?: bool|array{ // Tools are opt-in: set to true to inject all services tagged with "ai.tool", or configure an explicit list of tools. When the option is omitted (or set to null or false), no tools are registered.
  *             enabled?: bool|Param, // Default: false
@@ -2594,26 +2599,26 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             }>,
  *         },
  *         include_sources?: bool|Param, // Include sources exposed by tools as part of the tool result metadata // Default: false
- *         message_store?: string|Param, // Service name of the message store continuing and saving the conversations of the agent by their ID // Default: null
+ *         message_store?: string|Param|null, // Service name of the message store continuing and saving the conversations of the agent by their ID // Default: null
  *         max_tool_calls?: scalar|Param|null, // Maximum number of tool calls per agent call, null to disable // Default: 50
  *         fault_tolerant_toolbox?: bool|Param, // Continue the agent run even if a tool call fails // Default: true
  *         speech?: bool|array{ // Speech (TTS/STT) decorator configuration
  *             enabled?: bool|Param, // Default: true
- *             text_to_speech_platform?: string|Param, // Service name of the TTS platform (e.g. ai.platform.elevenlabs). // Default: null
- *             speech_to_text_platform?: string|Param, // Service name of the STT platform (e.g. ai.platform.openai). // Default: null
- *             tts_model?: string|Param, // Text-to-speech model name // Default: null
+ *             text_to_speech_platform?: string|Param|null, // Service name of the TTS platform (e.g. ai.platform.elevenlabs). // Default: null
+ *             speech_to_text_platform?: string|Param|null, // Service name of the STT platform (e.g. ai.platform.openai). // Default: null
+ *             tts_model?: string|Param|null, // Text-to-speech model name // Default: null
  *             tts_options?: mixed, // Provider-specific TTS options // Default: []
- *             stt_model?: string|Param, // Speech-to-text model name // Default: null
+ *             stt_model?: string|Param|null, // Speech-to-text model name // Default: null
  *             stt_options?: mixed, // Provider-specific STT options // Default: []
  *         },
  *     }>,
- *     multi_agent?: array<string, array{ // Default: []
+ *     multi_agent?: array<array{ // Default: []
  *         orchestrator?: string|Param, // Service ID of the orchestrator agent
- *         handoffs?: array<string, list<scalar|Param|null>>,
+ *         handoffs?: array<list<scalar|Param|null>>,
  *         fallback?: string|Param, // Service ID of the fallback agent for unmatched requests
  *     }>,
  *     store?: array{
- *         azuresearch?: array<string, array{ // Default: []
+ *         azuresearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             api_version?: string|Param,
@@ -2621,23 +2626,23 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             http_client?: string|Param, // Default: "http_client"
  *             vector_field?: string|Param, // Default: "vector"
  *         }>,
- *         cache?: array<string, array{ // Default: []
+ *         cache?: array<array{ // Default: []
  *             service?: string|Param, // Default: "cache.app"
  *             cache_key?: string|Param, // The name of the store will be used if the key is not set.
  *             strategy?: string|Param, // Default: "cosine"
  *         }>,
- *         chromadb?: array<string, array{ // Default: []
+ *         chromadb?: array<array{ // Default: []
  *             client?: string|Param, // Default: "Codewithkyrian\\ChromaDB\\Client"
  *             collection?: string|Param,
  *             embedding_function?: string|Param, // Service id of a Codewithkyrian\ChromaDB\Embeddings\EmbeddingFunction, required to query the store with a TextQuery.
  *         }>,
- *         clickhouse?: array<string, array{ // Default: []
+ *         clickhouse?: array<array{ // Default: []
  *             dsn?: string|Param,
  *             http_client?: string|Param,
  *             database?: string|Param,
  *             table?: string|Param,
  *         }>,
- *         cloudflare?: array<string, array{ // Default: []
+ *         cloudflare?: array<array{ // Default: []
  *             account_id?: string|Param,
  *             api_key?: string|Param,
  *             index_name?: string|Param,
@@ -2646,14 +2651,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: string|Param, // Default: "cosine"
  *             endpoint?: string|Param,
  *         }>,
- *         doctrine?: array<string, array{ // Default: []
+ *         doctrine?: array<array{ // Default: []
  *             entity?: string|Param, // FQCN of the entity with #[Embedding] on a field, or on the class when it is mirrored.
  *             metric?: "cosine"|"euclidean"|"inner_product"|Param, // Metric to use for vector similarity search. // Default: "cosine"
  *             entity_manager?: string|Param, // Service id of the entity manager owning the entity. // Default: "doctrine.orm.entity_manager"
- *             vectorizer?: string|Param, // Service id of the vectorizer embedding the entities on flush and through "ai:store:index". // Default: null
- *             mirror_to?: string|Param, // Service id of the store to mirror the entity into, needs a "vectorizer" and #[Embedding] on the entity class. // Default: null
+ *             vectorizer?: string|Param|null, // Service id of the vectorizer embedding the entities on flush and through "ai:store:index". // Default: null
+ *             mirror_to?: string|Param|null, // Service id of the store to mirror the entity into, needs a "vectorizer" and #[Embedding] on the entity class. // Default: null
  *         }>,
- *         elasticsearch?: array<string, array{ // Default: []
+ *         elasticsearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             index_name?: string|Param,
  *             vectors_field?: string|Param, // Default: "_vectors"
@@ -2661,7 +2666,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: string|Param, // Default: "cosine"
  *             http_client?: string|Param,
  *         }>,
- *         manticoresearch?: array<string, array{ // Default: []
+ *         manticoresearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             table?: string|Param,
  *             field?: string|Param, // Default: "_vectors"
@@ -2671,7 +2676,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             quantization?: string|Param,
  *             http_client?: string|Param,
  *         }>,
- *         mariadb?: array<string, array{ // Default: []
+ *         mariadb?: array<array{ // Default: []
  *             connection?: string|Param,
  *             table_name?: string|Param,
  *             index_name?: string|Param,
@@ -2679,7 +2684,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             dimensions?: int|Param, // Number of dimensions of the vector column created by "ai:store:setup"
  *             metric?: "cosine"|"euclidean"|"distance"|Param, // Distance metric to use for vector similarity search // Default: "euclidean"
  *         }>,
- *         meilisearch?: array<string, array{ // Default: []
+ *         meilisearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             index_name?: string|Param,
@@ -2689,10 +2694,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             dimensions?: int|Param, // Default: 1536
  *             semantic_ratio?: float|Param, // The ratio between semantic (vector) and full-text search (0.0 to 1.0). Default: 1.0 (100% semantic) // Default: 1.0
  *         }>,
- *         memory?: array<string, array{ // Default: []
+ *         memory?: array<array{ // Default: []
  *             strategy?: string|Param,
  *         }>,
- *         milvus?: array<string, array{ // Default: []
+ *         milvus?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             database?: string|Param,
@@ -2702,7 +2707,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: string|Param, // Default: "COSINE"
  *             http_client?: string|Param,
  *         }>,
- *         mongodb?: array<string, array{ // Default: []
+ *         mongodb?: array<array{ // Default: []
  *             client?: string|Param, // Default: "MongoDB\\Client"
  *             database?: string|Param,
  *             collection?: string|Param,
@@ -2713,7 +2718,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: "euclidean"|"cosine"|"dotProduct"|Param, // Distance function of the vector index created by "ai:store:setup"
  *             index_fields?: mixed, // Extra fields of the vector index created by "ai:store:setup", like filter fields
  *         }>,
- *         neo4j?: array<string, array{ // Default: []
+ *         neo4j?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             username?: string|Param,
  *             password?: string|Param,
@@ -2726,7 +2731,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             quantization?: bool|Param,
  *             http_client?: string|Param,
  *         }>,
- *         opensearch?: array<string, array{ // Default: []
+ *         opensearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             index_name?: string|Param,
  *             vectors_field?: string|Param, // Default: "_vectors"
@@ -2734,7 +2739,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: string|Param, // Default: "l2"
  *             http_client?: string|Param,
  *         }>,
- *         pinecone?: array<string, array{ // Default: []
+ *         pinecone?: array<array{ // Default: []
  *             client?: string|Param, // Default: "Probots\\Pinecone\\Client"
  *             index_name?: string|Param,
  *             namespace?: string|Param,
@@ -2745,7 +2750,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cloud?: string|Param, // Cloud of the serverless index created by "ai:store:setup"
  *             region?: string|Param, // Region of the serverless index created by "ai:store:setup"
  *         }>,
- *         postgres?: array<string, array{ // Default: []
+ *         postgres?: array<array{ // Default: []
  *             dsn?: string|Param,
  *             username?: string|Param,
  *             password?: string|Param,
@@ -2759,7 +2764,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             index_method?: string|Param, // The pgvector index method, "hnsw" by default.
  *             index_opclass?: string|Param, // The operator class of the index, the one of the distance by default (e.g. "vector_l2_ops").
  *         }>,
- *         qdrant?: array<string, array{ // Default: []
+ *         qdrant?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             collection_name?: string|Param, // The name of the store will be used if the "collection_name" is not set
@@ -2768,7 +2773,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: string|Param, // Default: "Cosine"
  *             async?: bool|Param, // Default: false
  *         }>,
- *         redis?: array<string, array{ // Default: []
+ *         redis?: array<array{ // Default: []
  *             connection_parameters?: mixed, // see https://github.com/phpredis/phpredis?tab=readme-ov-file#example-1
  *             client?: string|Param, // a service id of a Redis client
  *             index_name?: string|Param,
@@ -2776,7 +2781,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: "COSINE"|"L2"|"IP"|Param, // Distance metric to use for vector similarity search // Default: "COSINE"
  *             dimensions?: int|Param, // Number of dimensions of the index created by "ai:store:setup"
  *         }>,
- *         s3vectors?: array<string, array{ // Default: []
+ *         s3vectors?: array<array{ // Default: []
  *             client?: string|Param, // Service reference to an existing S3VectorsClient
  *             configuration?: list<scalar|Param|null>,
  *             vector_bucket_name?: string|Param,
@@ -2786,7 +2791,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: "cosine"|"euclidean"|Param, // Distance metric of the index created by "ai:store:setup"
  *             top_k?: int|Param, // Default number of results to return // Default: 3
  *         }>,
- *         sqlite?: array<string, array{ // Default: []
+ *         sqlite?: array<array{ // Default: []
  *             dsn?: string|Param,
  *             connection?: string|Param,
  *             table_name?: string|Param,
@@ -2795,7 +2800,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             metric?: "cosine"|"L2"|Param, // Default: "cosine"
  *             dimensions?: int|Param, // Default: 1536
  *         }>,
- *         supabase?: array<string, array{ // Default: []
+ *         supabase?: array<array{ // Default: []
  *             http_client?: string|Param, // Service ID of the HTTP client to use
  *             url?: string|Param,
  *             api_key?: string|Param,
@@ -2804,7 +2809,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             dimensions?: int|Param, // Default: 1536
  *             function_name?: string|Param, // Default: "match_documents"
  *         }>,
- *         surrealdb?: array<string, array{ // Default: []
+ *         surrealdb?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             username?: string|Param,
  *             password?: string|Param,
@@ -2817,7 +2822,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             dimensions?: int|Param, // Default: 1536
  *             namespaced_user?: bool|Param,
  *         }>,
- *         typesense?: array<string, array{ // Default: []
+ *         typesense?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             collection?: string|Param,
@@ -2825,62 +2830,62 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             vector_field?: string|Param, // Default: "_vectors"
  *             dimensions?: int|Param, // Default: 1536
  *         }>,
- *         weaviate?: array<string, array{ // Default: []
+ *         weaviate?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             http_client?: string|Param, // Default: "http_client"
  *             collection?: string|Param, // The name of the store will be used if the "collection" is not set
  *         }>,
- *         vektor?: array<string, array{ // Default: []
+ *         vektor?: array<array{ // Default: []
  *             storage_path?: string|Param, // Default: "%kernel.project_dir%/var/share"
  *             dimensions?: int|Param, // Default: 1536
  *         }>,
  *     },
  *     message_store?: array{
- *         cache?: array<string, array{ // Default: []
+ *         cache?: array<array{ // Default: []
  *             service?: string|Param, // Default: "cache.app"
  *             key?: string|Param, // The name of the message store will be used if the key is not set
  *             ttl?: int|Param,
  *         }>,
- *         cloudflare?: array<string, array{ // Default: []
+ *         cloudflare?: array<array{ // Default: []
  *             account_id?: string|Param,
  *             api_key?: string|Param,
  *             namespace?: string|Param,
  *             endpoint_url?: string|Param, // If the version of the Cloudflare API is updated, use this key to support it.
  *         }>,
  *         doctrine?: array{
- *             dbal?: array<string, array{ // Default: []
+ *             dbal?: array<array{ // Default: []
  *                 connection?: string|Param,
  *                 table_name?: string|Param, // The name of the message store will be used if the table_name is not set
  *             }>,
  *         },
- *         meilisearch?: array<string, array{ // Default: []
+ *         meilisearch?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             api_key?: string|Param,
  *             index_name?: string|Param,
  *         }>,
- *         memory?: array<string, array{ // Default: []
+ *         memory?: array<array{ // Default: []
  *         }>,
- *         mongodb?: array<string, array{ // Default: []
+ *         mongodb?: array<array{ // Default: []
  *             client?: string|Param, // Default: "MongoDB\\Client"
  *             database?: string|Param,
  *             collection?: string|Param,
  *         }>,
- *         pogocache?: array<string, array{ // Default: []
+ *         pogocache?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             password?: string|Param,
  *             key?: string|Param,
  *         }>,
- *         redis?: array<string, array{ // Default: []
+ *         redis?: array<array{ // Default: []
  *             connection_parameters?: mixed, // see https://github.com/phpredis/phpredis?tab=readme-ov-file#example-1
  *             client?: string|Param, // a service id of a Redis client
  *             endpoint?: string|Param,
  *             index_name?: string|Param,
  *         }>,
- *         session?: array<string, array{ // Default: []
+ *         session?: array<array{ // Default: []
  *             identifier?: string|Param,
  *         }>,
- *         surrealdb?: array<string, array{ // Default: []
+ *         surrealdb?: array<array{ // Default: []
  *             endpoint?: string|Param,
  *             username?: string|Param,
  *             password?: string|Param,
@@ -2890,19 +2895,19 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             namespaced_user?: bool|Param, // Using a namespaced user is a good practice to prevent any undesired access to a specific table, see https://surrealdb.com/docs/surrealdb/reference-guide/security-best-practices
  *         }>,
  *     },
- *     vectorizer?: array<string, array{ // Default: []
+ *     vectorizer?: array<array{ // Default: []
  *         platform?: string|Param, // Service name of platform // Default: "Symfony\\AI\\Platform\\PlatformInterface"
  *         model?: mixed,
  *     }>,
- *     indexer?: array<string, array{ // Default: []
- *         loader?: string|Param, // Service name of loader // Default: null
+ *     indexer?: array<array{ // Default: []
+ *         loader?: string|Param|null, // Service name of loader // Default: null
  *         source?: mixed, // Source identifier (file path, URL, etc.) or array of sources // Default: null
  *         transformers?: list<scalar|Param|null>,
  *         filters?: list<scalar|Param|null>,
  *         vectorizer?: scalar|Param|null, // Service name of vectorizer // Default: "Symfony\\AI\\Store\\Document\\VectorizerInterface"
  *         store?: string|Param, // Service name of store // Default: "Symfony\\AI\\Store\\StoreInterface"
  *     }>,
- *     retriever?: array<string, array{ // Default: []
+ *     retriever?: array<array{ // Default: []
  *         vectorizer?: scalar|Param|null, // Service name of vectorizer // Default: "Symfony\\AI\\Store\\Document\\VectorizerInterface"
  *         store?: string|Param, // Service name of store // Default: "Symfony\\AI\\Store\\StoreInterface"
  *     }>,
@@ -2912,6 +2917,153 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     route_prefix?: scalar|Param|null, // URL prefix applied to all routes from this bundle. // Default: ""
  *     locale_prefix?: bool|Param, // Prepend {_locale} (constrained to kernel.enabled_locales) to this bundle's route prefix, e.g. /{_locale}/f instead of /f -- for bundles whose routes are meant to be shared/bookmarked, so the URL itself carries the locale instead of a query param. // Default: false
  *     connect?: mixed, // Variables of @SurvosAiChat/mcp_connect.html.twig for the page at /ask/connect: name (required), server, lead, prompt, ... (see the README). // Default: []
+ * }
+ * @psalm-type McpConfig = array{
+ *     servers?: list<array{ // Default: []
+ *         name?: string|Param|null, // Name advertised to clients. Defaults to the configuration key. // Default: null
+ *         version?: string|Param, // Default: "0.0.1"
+ *         description?: string|Param|null, // Default: null
+ *         icons?: list<array{ // Default: []
+ *             src?: string|Param,
+ *             mime_type?: string|Param|null, // Default: null
+ *             sizes?: list<scalar|Param|null>,
+ *         }>,
+ *         website_url?: string|Param|null, // Default: null
+ *         pagination_limit?: int|Param, // Default: 50
+ *         instructions?: string|Param|null, // Default: null
+ *         transports?: array{
+ *             stdio?: bool|Param, // Expose the server over STDIO via the "mcp:server" command. // Default: false
+ *             http?: bool|Param, // Expose the server over HTTP via a controller and route. // Default: true
+ *         },
+ *         http?: array{
+ *             path?: string|Param|null, // HTTP endpoint path. Defaults to "/mcp/<name>". // Default: null
+ *             max_body_bytes?: int|Param|null, // Maximum HTTP request body size in bytes, larger requests are answered with a 413. Leave unset to use the SDK default value. // Default: null
+ *             allowed_hosts?: mixed, // DNS rebinding protection hosts (without port). Leave unset to keep the SDK default (localhost only), set an array of hostnames to expose a public MCP server, or false to disable the protection entirely. // Default: null
+ *             allowed_origins?: list<scalar|Param|null>,
+ *         },
+ *         protocol_versions?: Param|string|list<"2024-11-05"|"2025-03-26"|"2025-06-18"|"2025-11-25"|"2026-07-28"|Param>,
+ *         request_state?: array{ // Signs the state a multi-round-trip answer carries through the client, which has no session to keep progress in. Required for a modern-era server whose handlers return an InputRequiredResult, and for one whose handlers call ClientGateway::elicit() more than once: the second ask has to carry the first answer to the next round.
+ *             key?: string|Param|null, // HMAC key, at least 32 bytes. The same value must reach every process that might serve the retry. // Default: null
+ *             ttl?: int|Param, // Seconds a minted state stays valid. // Default: 600
+ *         },
+ *         cache?: array{ // Cache hints the modern-era leg puts on its answers. The spec requires them on server/discover, the list methods and resources/read.
+ *             ttl_ms?: int|Param, // Default freshness in milliseconds. 0 refuses caching. // Default: 0
+ *             scope?: "private"|"public"|Param, // Default: "private"
+ *             methods?: array<array{ // Default: []
+ *                 ttl_ms?: int|Param,
+ *                 scope?: "private"|"public"|Param, // Default: "private"
+ *             }>,
+ *         },
+ *         subscriptions?: array{ // Delivery for "subscriptions/listen" streams, which replace the HTTP GET stream in 2026-07-28.
+ *             bus?: "none"|"memory"|"cache"|Param, // Default: "none"
+ *             cache_pool?: string|Param, // PSR-6 or PSR-16 service for the "cache" bus. Under PHP-FPM the publisher and the stream are different workers, so "memory" cannot reach them. // Default: "cache.mcp.notifications"
+ *             lifetime?: float|Param, // Seconds a stream is held before the server closes it gracefully. 0 means until the client or the runtime ends it. // Default: 30.0
+ *         },
+ *         session?: array{ // Session storage. Every server needs its own store: session ids are not namespaced by server, so a shared store makes a session minted on one server valid on the others.
+ *             store?: "file"|"memory"|"cache"|"framework"|"none"|Param, // With "none", handshake-era HTTP clients are served without sessions, so requests to the client, resource subscriptions and logging are not available to them. // Default: "file"
+ *             directory?: string|Param|null, // Directory for the "file" store. Defaults to "%kernel.cache_dir%/mcp-sessions/<name>". // Default: null
+ *             cache_pool?: string|Param, // PSR-6 or PSR-16 cache service for the "cache" store. // Default: "cache.mcp.sessions"
+ *             prefix?: string|Param|null, // Key prefix for the "cache" and "framework" stores and a "session.lock.factory" lock. Defaults to "mcp-<name>-". // Default: null
+ *             ttl?: int|Param, // Default: 3600
+ *             lock?: bool|array{ // Serializes the concurrent requests of one session, so none of them overwrites what another saved.
+ *                 enabled?: bool|Param, // Resolved at compile time // Default: false
+ *                 factory?: string|Param|null, // Service id of a Symfony\Component\Lock\LockFactory, for a store shared across machines. Unset, the "file" store locks with flock() next to its session files. // Default: null
+ *                 timeout?: float|Param, // Seconds to wait for a lock held by another request of the same session. // Default: 30.0
+ *                 ttl?: float|Param, // Seconds a "factory" lock lives before its store expires it; must exceed the longest handler run. Ignored by the file lock. // Default: 300.0
+ *             },
+ *         },
+ *         registry?: array{ // The elements this server exposes, either as one list covering every kind or as a map narrowing each kind.
+ *             tools?: Param|string|list<scalar|Param|null>,
+ *             prompts?: Param|string|list<scalar|Param|null>,
+ *             resources?: Param|string|list<scalar|Param|null>,
+ *             resource_templates?: Param|string|list<scalar|Param|null>,
+ *             apps?: Param|string|list<scalar|Param|null>,
+ *             ...<string, mixed>
+ *         },
+ *     }>,
+ *     clients?: list<array{ // Default: []
+ *         client_info?: array{ // Identity advertised to every remote server of this client during the initialize handshake.
+ *             name?: string|Param|null, // Defaults to the configuration key. // Default: null
+ *             version?: string|Param, // Default: "0.0.1"
+ *             description?: string|Param|null, // Default: null
+ *         },
+ *         protocol_version?: "2024-11-05"|"2025-03-26"|"2025-06-18"|"2025-11-25"|"2026-07-28"|Param, // MCP protocol version to negotiate. Leave unset to keep the SDK default. // Default: null
+ *         capabilities?: array{ // Client capabilities advertised during the handshake. "roots", "sampling" and "elicitation" are derived from the handlers configured below.
+ *             roots_list_changed?: bool|Param, // Default: false
+ *         },
+ *         roots?: string|Param|null, // Service id implementing Mcp\Client\Handler\Request\RootsCallbackInterface. Answers the server's "roots/list" requests. // Default: null
+ *         sampling?: string|Param|null, // Service id implementing Mcp\Client\Handler\Request\SamplingCallbackInterface. Enables the "sampling" capability. // Default: null
+ *         elicitation?: string|Param|null, // Service id implementing Mcp\Client\Handler\Request\ElicitationCallbackInterface. Enables the "elicitation" capability. // Default: null
+ *         forward_server_logs?: bool|Param, // Forward logging notifications received from the remote servers to the "mcp" logger channel. // Default: true
+ *         init_timeout?: int|Param, // Default: 30
+ *         request_timeout?: int|Param, // Default: 120
+ *         max_retries?: int|Param, // Default: 3
+ *         servers?: list<array{ // Default: []
+ *             transport?: "stdio"|"http"|Param, // How the server is reached: as a child process (stdio) or over a remote HTTP endpoint (http).
+ *             command?: list<scalar|Param|null>,
+ *             cwd?: string|Param|null, // Working directory of the stdio child process. // Default: null
+ *             env?: list<scalar|Param|null>,
+ *             inherit_env?: bool|Param, // Merge "env" on top of the current process environment instead of replacing it. // Default: true
+ *             max_buffer_size?: int|Param|null, // Maximum bytes buffered while waiting for a newline. Defaults to the SDK value. // Default: null
+ *             url?: string|Param|null, // Endpoint URL of the remote MCP server. // Default: null
+ *             headers?: list<scalar|Param|null>,
+ *             http_client?: string|Param|null, // Service id of a PSR-18 HTTP client. Defaults to "psr18.http_client" when available. // Default: null
+ *             max_sse_buffer_bytes?: int|Param|null, // Maximum bytes buffered per SSE event. Defaults to the SDK value. // Default: null
+ *             init_timeout?: int|Param|null, // Overrides the client-level value. // Default: null
+ *             request_timeout?: int|Param|null, // Overrides the client-level value. // Default: null
+ *             max_retries?: int|Param|null, // Overrides the client-level value. // Default: null
+ *         }>,
+ *     }>,
+ * }
+ * @psalm-type UxRouterConfig = array{
+ *     dump_directory?: scalar|Param|null, // The directory where routes and TypeScript types are dumped. // Default: "%kernel.project_dir%/var/routes"
+ *     dump_typescript?: bool|Param, // Control whether TypeScript types are dumped alongside routes. Disable this if you do not use TypeScript (e.g. in production when using AssetMapper). // Default: true
+ *     routes?: Param|string|list<scalar|Param|null>,
+ * }
+ * @psalm-type LiveComponentConfig = array{
+ *     secret?: scalar|Param|null, // The secret used to compute fingerprints and checksums // Default: "%kernel.secret%"
+ *     fetch_credentials?: "same-origin"|"include"|"omit"|Param, // The default fetch credentials mode for all Live Components ('same-origin', 'include', 'omit') // Default: "same-origin"
+ * }
+ * @psalm-type SurvosSearchConfig = array{
+ *     routes_enabled?: bool|Param, // Set false to manage this bundle's routes manually in your app. Bundles exposing sensitive routes (e.g. running console commands) should default this off. // Default: true
+ *     route_prefix?: scalar|Param|null, // URL prefix applied to all routes from this bundle. // Default: ""
+ *     locale_prefix?: bool|Param, // Prepend {_locale} (constrained to kernel.enabled_locales) to this bundle's route prefix, e.g. /{_locale}/f instead of /f -- for bundles whose routes are meant to be shared/bookmarked, so the URL itself carries the locale instead of a query param. // Default: false
+ *     default_adapter?: scalar|Param|null, // Default: "default"
+ *     public_searches?: list<scalar|Param|null>,
+ *     entity_adapters?: array<scalar|Param|null>,
+ *     index_prefix?: scalar|Param|null, // Prefix applied to every Elasticsearch index name, once, by ElasticIndexNameResolver. Reuses MEILI_PREFIX so one app has one index namespace across both engines. Leaving it unset is an error the first time a name is resolved: bare index names share a flat cluster namespace with every other app on the node. Set it to an empty string to share deliberately. // Default: "%env(default::MEILI_PREFIX)%"
+ *     adapters?: array<Param|string|array{ // Default: {"default":{"dsn":"doctrine://default"}}
+ *         dsn?: scalar|Param|null,
+ *     }>,
+ *     default_hits_per_page?: int|Param, // Default: 24
+ *     default_hits_per_page_choices?: list<int|Param>,
+ * }
+ * @psalm-type SurvosJsonlConfig = array{
+ *     compression_level?: int|Param, // Default: 1
+ * }
+ * @psalm-type SurvosElasticConfig = array{
+ *     spool_dir?: scalar|Param|null, // Where postFlush writes the ids awaiting reindex. // Default: "%kernel.project_dir%/var/elastic-spool"
+ *     spool_enabled?: bool|Param, // Turn the Doctrine listener off for bulk imports that reindex explicitly afterwards. // Default: true
+ *     async?: bool|Param, // Dispatch reindex work through Messenger. With this off (or with no bus installed) the listener writes a JSONL spool for elastic:spool:flush instead -- the right mode for bulk imports. // Default: true
+ *     batch_size?: int|Param, // Ids per message. One huge flush becomes several bounded jobs. // Default: 500
+ *     handler_batch_size?: int|Param, // ReindexDocuments messages the worker collects before reconciling them in one query and bulk request per class. // Default: 50
+ *     handler_idle_timeout?: int|Param, // Seconds of worker idleness after which a partial batch is reconciled. 0 waits for a full batch. // Default: 1
+ *     analysis?: array{ // Text analysis. Without it every text field uses the "standard" analyzer, which does no stemming and no accent folding -- searches work but are markedly worse, and any comparison against Meilisearch is unfair. index.analysis is a STATIC setting, so changing this needs elastic:index:rebuild.
+ *         language?: scalar|Param|null, // Elasticsearch stemmer language: english, hungarian, spanish, german, french, ... Null leaves the default analyzer in place. // Default: null
+ *         ascii_folding?: bool|Param, // Fold accents so "Kovacs" matches "Kovács". Applies only when a language is set. // Default: true
+ *     },
+ *     index_pattern?: scalar|Param|null, // Which cluster indices the admin page considers this app's, e.g. "kpa_*". The cluster index namespace is flat and shared by every app pointed at the node, so this is how the page finds indices this app owns but never declared -- a leftover from a rename, a locale variant. Defaults to survos_search.index_prefix + "*", so it tracks exactly what this app writes; set it only to widen or narrow that deliberately. // Default: null
+ *     elasticvue_url?: scalar|Param|null, // Elasticvue (https://elasticvue.com) — the closest equivalent to the riccox Meilisearch UI. Point this at a self-hosted instance (docker run -p 8080:8080 cars10/elasticvue) or https://app.elasticvue.com. Null hides the menu link. Note that Elasticvue talks to Elasticsearch from the browser, so the node needs http.cors.enabled unless it is proxied. // Default: null
+ *     kibana_url?: scalar|Param|null, // Browser-facing Kibana base URL (including any space/base path). In debug, null defaults to localhost:5601 only when all ES connections are loopback; otherwise the link is hidden. // Default: null
+ *     transport_dsn?: scalar|Param|null, // Declare the "elastic" Messenger transport that ReindexDocuments and RemoveDocuments are routed to with this DSN. Null declares it as sync://: the messages are handled where they are dispatched. // Default: null
+ *     driver?: "doctrine"|"amqp"|"phpamqplib"|Param, // Options shape of the declared transport: a queue_name of the Doctrine table, one AMQP exchange and queue (amqp), or a jwage/phpamqplib-messenger DSN path segment (phpamqplib). Explicit because the DSN is usually an unresolved env placeholder. // Default: "doctrine"
+ *     queue_name?: scalar|Param|null, // Queue (and AMQP exchange) behind the "elastic" transport. Prefix it on a broker shared by several applications, e.g. "myapp.elastic". // Default: "elastic"
+ *     transport_options?: mixed, // Options added to the declared transport, e.g. prefetch_count. // Default: []
+ *     retry_strategy?: mixed, // Retry strategy of the declared transport; Messenger defaults when empty. // Default: []
+ *     server_url?: scalar|Param|null, // The Elasticsearch node itself, for a direct link in the admin menu. Null hides it. // Default: null
+ *     routes_enabled?: bool|Param, // Set false to manage this bundle's routes manually in your app. Bundles exposing sensitive routes (e.g. running console commands) should default this off. // Default: true
+ *     route_prefix?: scalar|Param|null, // URL prefix applied to all routes from this bundle. // Default: "/admin/elastic"
+ *     locale_prefix?: bool|Param, // Prepend {_locale} (constrained to kernel.enabled_locales) to this bundle's route prefix, e.g. /{_locale}/f instead of /f -- for bundles whose routes are meant to be shared/bookmarked, so the URL itself carries the locale instead of a query param. // Default: false
  * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
@@ -2924,6 +3076,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     validation?: ValidationConfig,
  *     translation?: TranslationConfig,
  *     web_link?: WebLinkConfig,
+ *     lock?: LockConfig,
  *     messenger?: MessengerConfig,
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
@@ -2951,6 +3104,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     survos_fetch?: SurvosFetchConfig,
  *     ai?: AiConfig,
  *     survos_ai_chat?: SurvosAiChatConfig,
+ *     mcp?: McpConfig,
+ *     ux_router?: UxRouterConfig,
+ *     live_component?: LiveComponentConfig,
+ *     survos_search?: SurvosSearchConfig,
+ *     survos_jsonl?: SurvosJsonlConfig,
+ *     survos_elastic?: SurvosElasticConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -2962,6 +3121,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -2993,6 +3153,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         survos_fetch?: SurvosFetchConfig,
  *         ai?: AiConfig,
  *         survos_ai_chat?: SurvosAiChatConfig,
+ *         mcp?: McpConfig,
+ *         ux_router?: UxRouterConfig,
+ *         live_component?: LiveComponentConfig,
+ *         survos_search?: SurvosSearchConfig,
+ *         survos_jsonl?: SurvosJsonlConfig,
+ *         survos_elastic?: SurvosElasticConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -3005,6 +3171,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -3032,6 +3199,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         survos_fetch?: SurvosFetchConfig,
  *         ai?: AiConfig,
  *         survos_ai_chat?: SurvosAiChatConfig,
+ *         mcp?: McpConfig,
+ *         ux_router?: UxRouterConfig,
+ *         live_component?: LiveComponentConfig,
+ *         survos_search?: SurvosSearchConfig,
+ *         survos_jsonl?: SurvosJsonlConfig,
+ *         survos_elastic?: SurvosElasticConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -3044,6 +3217,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         validation?: ValidationConfig,
  *         translation?: TranslationConfig,
  *         web_link?: WebLinkConfig,
+ *         lock?: LockConfig,
  *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
@@ -3073,6 +3247,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         survos_fetch?: SurvosFetchConfig,
  *         ai?: AiConfig,
  *         survos_ai_chat?: SurvosAiChatConfig,
+ *         mcp?: McpConfig,
+ *         ux_router?: UxRouterConfig,
+ *         live_component?: LiveComponentConfig,
+ *         survos_search?: SurvosSearchConfig,
+ *         survos_jsonl?: SurvosJsonlConfig,
+ *         survos_elastic?: SurvosElasticConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

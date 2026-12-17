@@ -6,16 +6,25 @@ namespace App\Controller;
 
 use App\Entity\Work;
 use App\Repository\WorkRepository;
-use App\Service\FountainFormatter;
+use App\Service\LanternService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class WorkController extends AbstractController
 {
-    #[Route('/', name: 'work_index')]
-    public function index(WorkRepository $works): Response
+    #[Route("/about", name: "bard_about", methods: ["GET"])]
+    public function about(): Response
     {
+        return $this->render("about.html.twig");
+    }
+
+    #[Route('/', name: 'work_index')]
+    public function index(WorkRepository $works, \Doctrine\DBAL\Connection $db): Response
+    {
+        if (!$db->getDatabasePlatform() instanceof \Doctrine\DBAL\Platforms\SQLitePlatform) {
+            return $this->render("work/search.html.twig");
+        }
         return $this->render('work/index.html.twig', ['works' => $works->findForIndex()]);
     }
 
@@ -27,14 +36,14 @@ final class WorkController extends AbstractController
         return $this->render('work/show.html.twig', ['work' => $work]);
     }
 
-    #[Route('/works/{workId}.fountain', name: 'work_fountain')]
-    public function fountain(Work $work, WorkRepository $works, FountainFormatter $formatter): Response
+    #[Route('/works/{workId}.cast.lantern.xml', name: 'work_cast', defaults: ['kind' => 'cast'], requirements: ['workId' => '[a-z0-9-]+'], methods: ['GET'])]
+    #[Route('/works/{workId}.lantern.xml', name: 'work_lantern', defaults: ['kind' => 'script'], requirements: ['workId' => '[a-z0-9-]+'], methods: ['GET'])]
+    public function lantern(string $workId, string $kind, WorkRepository $works, LanternService $lantern): Response
     {
-        $work = $works->findWithText($work->id) ?? throw $this->createNotFoundException();
-
-        return new Response($formatter->format($work), headers: [
-            'Content-Type' => 'text/plain; charset=UTF-8',
-            'Content-Disposition' => sprintf('attachment; filename="%s.fountain"', $work->id),
+        $work = $works->findWithText($workId) ?? throw $this->createNotFoundException();
+        return new Response($lantern->documents($work)[$kind], headers: [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+            'Content-Disposition' => sprintf('inline; filename="%s%s.lantern.xml"', $workId, 'cast' === $kind ? '.cast' : ''),
         ]);
     }
 }

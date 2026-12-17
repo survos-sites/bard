@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+{% block title %}The Works of Shakespeare{% endblock %}
+{% block body %}
+<main class="container-xl py-4">
+    <h1>The Works of Shakespeare</h1>
+    <p class="text-secondary">Search by title or character. Each cast is ranked by words spoken in that work.</p>
+    <twig:Survos:Search:Layout name="bard_works" :urlRewriting="true" />
+</main>
+{% endblock %}

@@ -25,3 +25,5 @@ canonical URL, Wikidata item and exact revision. Open
 `https://en.wikipedia.org/w/index.php?oldid=REVISION` for the cited version and its history.
 The export combines these collections with separate origins and terms. Retain the applicable
 attribution and license for each collection and its adaptations.
+
+Character references in resources/characters.json join OSS cast membership to ShakeDraCor person names within each work. Wikidata supplies linked identifiers and English Wikipedia sitelinks. The Commons imageinfo filter retains files marked public domain and records the file description link and artist when available. Each image is an interpretation and may depict a historical namesake. Consult the linked file page before reuse.

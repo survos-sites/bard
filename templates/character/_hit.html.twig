@@ -1,0 +1,24 @@
+        <article class="h-100">
+            <div class="card h-100"><div class="card-body d-flex gap-3">
+                <div class="flex-shrink-0" style="width: 94px">
+                    {% if hit.image %}
+                        <a href="{{ hit.image.source }}" title="{{ hit.image.artist }} · {{ hit.image.license }}">
+                            <img class="rounded" width="94" height="122" style="object-fit:cover;object-position:50% 25%" loading="lazy" src="{{ hit.image.url }}" alt="Historical depiction of {{ hit.name }}">
+                        </a>
+                        <a class="small text-secondary d-block mt-1" href="{{ hit.image.source }}">Commons ↗</a>
+                    {% else %}
+                        <div class="rounded bg-azure-lt d-flex justify-content-center align-items-center display-6" style="height:122px">{{ hit.name|first|upper }}</div>
+                    {% endif %}
+                </div>
+                <div><h2 class="h3 mb-1">{{ hit.name }}</h2>
+                {% if hit.qid %}<a class="small text-secondary" href="https://www.wikidata.org/wiki/{{ hit.qid }}">{{ hit.qid }} ↗</a>{% endif %}
+                {% if hit.wikipedia %}<a class="small" href="{{ hit.wikipedia }}">Wikipedia ↗</a>{% endif %}
+                <div class="mt-1">{% for value in [hit.gender,hit.age] %}{% if value != "Unspecified" %}<span class="badge bg-blue-lt me-1">{{ value }}</span>{% endif %}{% endfor %}</div>
+                {% if hit.description %}<p class="my-2">{{ hit.description }}</p>{% endif %}
+                {% for w in hit.works %}<div><a href="{{ path('work_show',{workId:w.id}) }}">{{ w.title }}</a>
+                    <div class="small text-secondary">{{ w.words|number_format }} words · {{ w.lines|number_format }} lines · {{ w.speeches }} {{ w.speeches == 1 ? 'speech' : 'speeches' }}</div></div>
+                {% else %}No matching work in this edition{% endfor %}
+                {% for n in hit.observations %}<div class="mt-2"><strong>{{ n.trait }}</strong> · {{ n.note }}
+                    <a href="{{ path('work_show',{workId:n.work_id}) }}#p{{ n.paragraph_id }}">{{ n.speaker }}, {{ n.section }}.{{ n.scene }}</a></div>{% endfor %}
+            </div></div></div>
+        </article>

@@ -1,0 +1,19 @@
+<article class="card h-100">
+    <div class="card-body">
+        <div class="subheader">{{ hit.genre }} · {{ hit.year }}</div>
+        <h2 class="card-title mt-1"><a href="{{ path('work_show',{workId:hit.id}) }}">{{ hit.title }}</a></h2>
+        <a href="{{ path('character_index',{titles:hit.title}) }}">{{ hit.characterCount }} {{ hit.characterCount == 1 ? 'character' : 'characters' }}</a>
+        <p class="text-secondary small">{{ hit.words|number_format }} words · {{ hit.lines|number_format }} lines · {{ hit.speeches|number_format }} speeches</p>
+        <div class="subheader mb-2">Most words</div>
+        {% for role in hit.leaders %}
+            <a class="d-flex align-items-center gap-2 py-1" href="{{ path('character_index',{titles:hit.title,query:role.name}) }}" title="{{ role.lines }} lines · {{ role.speeches }} speeches">
+                {% if role.image %}
+                    <img class="avatar avatar-sm rounded-circle" style="object-fit: cover" src="{{ role.image.url }}" alt="" loading="lazy">
+                {% else %}
+                    <span class="avatar avatar-sm rounded-circle bg-blue-lt">{{ role.name|first|upper }}</span>
+                {% endif %}
+                <span>{{ role.name }}</span><span class="ms-auto text-secondary small">{{ role.words|number_format }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</article>

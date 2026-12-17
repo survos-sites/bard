@@ -36,7 +36,7 @@ test('bard answers, with the corpus', async () => {
 
     const workId = /\/works\/([^"/.?]+)"/.exec(index.body)?.[1];
     assert.ok(workId, 'The index links to no work.');
-    for (const path of [`/works/${workId}`, `/works/${workId}.fountain`]) {
+    for (const path of [`/works/${workId}`, `/works/${workId}.lantern.xml`, `/works/${workId}.cast.lantern.xml`]) {
         const { status, body } = await get(path);
         assert.equal(status, 200, `${path} answers ${status}: ${body.slice(0, 500)}`);
     }

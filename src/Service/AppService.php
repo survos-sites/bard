@@ -24,6 +24,7 @@ final class AppService
         private readonly DelimitedTableReader $reader,
         private readonly TokenCounter $tokenCounter,
         private readonly OssArchive $archive,
+        private readonly RoleCounts $counts,
     ) {}
 
     #[AsCommand('app:load', 'load the Open Source Shakespeare corpus')]
@@ -53,6 +54,7 @@ final class AppService
         $this->loadCharacters();
         $chapterLocations = $this->loadChapters();
         [$paragraphCount, $tokenCount] = $this->loadParagraphs($chapterLocations, $io);
+        $this->counts->rebuild($io);
 
         $io->success(sprintf(
             'Loaded %d works, %d chapters, %d characters, and %d paragraphs (%s cl100k_base tokens).',

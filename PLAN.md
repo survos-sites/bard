@@ -215,3 +215,11 @@ subtitles. Bard's Folger TEI also needs verse lines, stage directions, speaker r
 citation anchors. Before extracting shared code, exercise one interview and one play against the
 same plain-PHP reader. Keep edition-specific adapters in their apps until that interface is clear.
 A Symfony bundle or a character-by-character Wikipedia ingestion queue can wait.
+
+## Future shared SearchBundle enhancement
+
+Compare [OSS advanced search](https://www.opensourceshakespeare.org/search/search-advanced.php) with the shared SearchBundle controls. Keep the implementation in the bundle. Bard should supply only index mappings, facet definitions and hit cards.
+
+* Existing Elasticsearch features include quoted phrases, prefix matching, highlights, filters, range facets, sorts and page size.
+* Explore a reusable query editor with six include/exclude phrase rows and explicit substring, exact, regex and phonetic modes. Gate operators by adapter capability, with safe complexity bounds and accessible validation.
+* Support user controls for showing text and highlighting. Exercise work, character, genre and year filters, work or speaker ordering, and 10/20/50/100 hits per page against a passage index. Do not imply that these controls or that index exist today.

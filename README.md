@@ -11,10 +11,22 @@ composer install
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 php bin/console app:load
+php bin/console elastic:index:rebuild bard_characters --keep-old
+php bin/console elastic:index:rebuild bard_works --keep-old
 symfony server:start -d
 ```
 
-Open the local URL printed by the Symfony CLI. Each work can be read in the browser or downloaded in Fountain screenplay format.
+Open the local URL printed by the Symfony CLI. SearchBundle uses Elasticsearch 9 at ELASTICSEARCH_DSN. The standard search layouts at / and /characters use the two indexes above. PostgreSQL holds the corpus and per-character, per-work counts. The optional SQLite browser build keeps the plain work list.
+
+## Sources and Scriptado
+
+See /about for edition and counting conventions. The PHP importer runs bard:counts automatically. For an existing database, migrate, run php bin/console bard:counts once and rebuild both indexes. The committed resources/characters.json carries OSS membership, matched TEI identifiers and public-domain Commons thumbnail references. Refresh with php bin/console bard:characters, then rerun the counts and rebuild both indexes. The command uses batched Wikidata and Commons requests. It requires no external services when reading the source file.
+
+The local read-only MCP endpoint at /mcp exposes list_plays, get_play, rank_cast and search_characters. Use rank_cast with workId=hamlet and sort=lines, words or speeches. A work's character count includes listed roles with no speeches.
+
+GET /works/hamlet.lantern.xml and /works/hamlet.cast.lantern.xml return a validated script and catalog. In Scriptado, run php bin/console bard:import hamlet to create a new production without replacing an existing draft. The studio link previews live Bard data. The production owns further character and action edits.
+
+For Jardinado, php bin/console bard:build --wikidata --embed exports the current database to data/reader.duckdb. Both flags are optional. The first verifies English sitelinks against the play IDs. The second embeds only play introductions with Ollama nomic-embed-text:v1.5. Link the file into Jardinado's var/duckdb directory as bard.duckdb. The older passage experiment below uses a separate file.
 
 ## BardChat and the two editions
 
@@ -25,7 +37,7 @@ or set `BARD_OLLAMA_URL` to a reachable instance. `BARD_CHAT_MODEL` selects the 
 and `BARD_CHAT_ENABLED=0` hides chat and disables its endpoint. The reader works independently.
 The last ten exchanges per play are kept in the reader’s server-side session.
 
-The original reader and Fountain download use **Open Source Shakespeare**. Play, scene and
+The main reader and Lantern export use **Open Source Shakespeare**. Play, scene and
 speaker links take readers directly to the corresponding OSS page. **Folger edition** opens
 the second text, directly from the original TEI. Its speech anchors link BardChat answers
 back to the passage. The 37 plays are matched by Wikidata ID, so spelling differences and
@@ -38,7 +50,7 @@ and `python3 tools/fetch-dracor.py`. The former uses four batched MediaWiki requ
 Reads and chat requests use the bundled files. [Folger downloads](https://www.folgerdigitaltexts.org/download/) ·
 [ShakeDraCor](https://dracor.org/shake) · [Data credits and licenses](DATA_LICENSE.md)
 
-## Portable semantic search
+## Earlier portable passage experiment
 
 Build a DuckDB snapshot with the same Nomic model and query prefix as the TMDB project:
 

@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+{% block title %}Shakespeare’s characters · Bard{% endblock %}
+{% block body %}
+<main class="container-xl py-4">
+    <h1>Shakespeare’s characters</h1>
+    <p class="text-secondary">Explore the cast lists of Open Source Shakespeare. Gender comes from ShakeDraCor and Wikidata. Age and appearance reflect descriptions in the text. Paintings show individual artists’ interpretations.</p>
+    <twig:Survos:Search:Layout name="bard_characters" :urlRewriting="true" :initialQuery="{sort: 'illustrated:desc'}" />
+</main>
+{% endblock %}

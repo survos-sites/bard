@@ -9,10 +9,10 @@ use App\Entity\Character;
 use App\Entity\Paragraph;
 use App\Entity\Work;
 use App\Enum\Genre;
-use App\Service\FountainFormatter;
+use App\Service\LanternService;
 use PHPUnit\Framework\TestCase;
 
-final class FountainFormatterTest extends TestCase
+final class LanternServiceTest extends TestCase
 {
     public function testFormatsSceneDirectionsAndDialogue(): void
     {
@@ -25,10 +25,13 @@ final class FountainFormatterTest extends TestCase
         $chapter->paragraphs->add($direction);
         $chapter->paragraphs->add($speech);
 
-        $fountain = (new FountainFormatter())->format($work);
-
-        self::assertStringContainsString('.Elsinore. A platform before the castle.', $fountain);
-        self::assertStringContainsString('[Enter HAMLET]', $fountain);
-        self::assertStringContainsString("HAMLET\nTo be,\nor not to be.", $fountain);
+        $service = new LanternService($this->createStub(\Doctrine\ORM\EntityManagerInterface::class),
+            new \App\Service\CharacterSources(__DIR__.'/../empty-cast.json'));
+        $docs = $service->documents($work);
+        self::assertStringContainsString('assets="bard-hamlet"', $docs['script']);
+        self::assertStringContainsString('[Enter HAMLET]', $docs['script']);
+        self::assertStringContainsString('<l>To be,</l>', $docs['script']);
+        self::assertStringContainsString('<l>or not to be.</l>', $docs['script']);
+        self::assertStringContainsString('key="HAMLET"', $docs['cast']);
     }
 }

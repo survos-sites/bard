@@ -3,6 +3,7 @@
 {% block body %}
 <main class="container-xl py-4" style="max-width:58rem">
     <h1>{{ work.title }}</h1>
+    <p><a href="https://en.wikipedia.org/w/index.php?oldid={{ sources.article.revision }}">Wikipedia introduction</a> · <a href="https://www.wikidata.org/wiki/{{ sources.article.wikidata }}">Wikidata</a></p>
     <p>Folger Shakespeare Library, edited by Barbara A. Mowat and Paul Werstine. TEI edition from
         <a href="{{ sources.dracor }}">ShakeDraCor</a> · <a href="{{ sources.tei }}">Source XML</a> ·
         <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>.</p>
