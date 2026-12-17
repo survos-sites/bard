@@ -1,8 +1,14 @@
 # Bardado release on fsn1
 
-The public name is Bardado. Keep the GitHub repository, Dokku app, database and Elasticsearch prefix as `bard`, `bard`, `bard-db` and `bard_`. The PHP buildpack serves `public/` through the existing Procfile and nginx.conf. Dokku runs migrations and compiles assets in predeploy.
+The GitHub repository and Dokku app are both `bard`. The public name is Bardado. The Folger release uses the shared PostgreSQL 19 database `bard_folger` and `BARD_INDEX_PREFIX=bard_folger_`. The original `bard_db` and `bard_` aliases belong to the previous corpus. Read the effective connection from the app before planning a migration. The historical Dokku service name alone is insufficient. The PHP buildpack serves `public/` through the existing Procfile and nginx.conf. Dokku runs migrations and compiles assets in predeploy.
 
-## Before the first search release
+## Corpus cutover
+
+The release includes compressed TEI and the character, genre, year and Wikipedia metadata. No S3 download or OSS archive is required. The tokenizer may fetch its encoding on the first run. Use an empty database and a unique Elasticsearch prefix under `bard_` for a new edition. Verify both targets before running `app:load`. The loader skips a populated database. Never use `--force` to switch editions.
+
+Run the [import commands](import.md) once in an isolated release environment on the production network, with the new database and prefix. Confirm both index counts using `elastic:index:status`. Set the database and prefix together for the new deployment, keeping the previous release, database connection and aliases available for rollback. The logical search names stay `bard_works` and `bard_characters`. If rollback is needed, restore both settings and the matching previous image.
+
+## Infrastructure checks
 
 1. Check the existing app and its effective PostgreSQL connection through Dokku. The previous database contains the OSS release. Preserve it and prepare a separate Folger database using [the migration notes](import.md).
 2. Attach the app's new containers to `survos-es-private` using Dokku's `attach-post-create` network property. Bind-mount `/opt/elasticsearch/certs/ca.crt` read-only at `/etc/ssl/survos-es/ca.crt`. Use the private proxy at `elasticsearch:9200` with TLS.

@@ -22,7 +22,7 @@ Open the local URL printed by the Symfony CLI. SearchBundle uses Elasticsearch 9
 
 ## Sources and Scriptado
 
-A fresh load reads the bundled XML and character metadata offline. Refresh character profiles with `php bin/console bard:characters` when the TEI or Wikidata changes. For an existing OSS database, follow the [migration notes](docs/import.md) before rebuilding search.
+A fresh load reads bundled XML and character metadata. The tokenizer may download its encoding on first use. Refresh character profiles with `php bin/console bard:characters` when the TEI or Wikidata changes. For an existing OSS database, follow the [migration notes](docs/import.md) before rebuilding search.
 
 The local read-only MCP endpoint at /mcp exposes list_plays, get_play, rank_cast, search_characters and get_staging. Use rank_cast with workId=hamlet and sort=lines, words or speeches. A work's character count includes listed roles with no speeches.
 

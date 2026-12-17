@@ -1,5 +1,5 @@
 survos_search:
     default_adapter: es
-    index_prefix: bard_
+    index_prefix: '%env(BARD_INDEX_PREFIX)%'
     adapters:
         es: '%env(ELASTICSEARCH_DSN)%'

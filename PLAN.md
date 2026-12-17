@@ -6,6 +6,14 @@ Bardado owns the corpus and MCP service. [Import](docs/import.md) the pinned Fol
 
 Build Lantern script and cast XML directly with `survos/slugline`. Scriptado fetches those documents and verifies their hashes against MCP `get_staging`. Scriptado owns casting, editorial changes, audio and rendering. Fountain has no role in the exchange.
 
+## Repository review
+
+Keep the existing repository, public work IDs and Scriptado contract. Production already reads TEI and generates Lantern XML directly. A new repository would still need the same ingestion, SearchBundle definitions, migrations, MCP contract and deployment setup.
+
+- Replace the OSS-derived year and genre fields only when there is a reviewed source for the dating convention and genre of each play. Work keys are also public URL and production identifiers. Preserve them even if the source of the metadata changes.
+- The optional `tools/build-vectors.py` still requires the old OSS zip. Treat that experiment separately from the Folger-only `bard:build` export for Jardinado. Review the unused scene indexer and the SQLite browser proof of concept independently before removing either.
+- Keep the PostgreSQL load and both search indexes reproducible from a tagged source snapshot. Consider object storage for larger or independently updated corpora.
+
 ## Next checks
 
 1. The published 2.47.29 reader includes the TEI spacing fix. Regenerate script and staging together at release. In the local comparison, 36 of 37 scripts changed only in whitespace. All 10,450 events survived and cast XML was unchanged. Verify the script hash from MCP against the HTTP download. Keep existing Scriptado productions intact.
