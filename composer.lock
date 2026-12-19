@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99e514e03364160eb64ce3907cd8249b",
+    "content-hash": "53f62d2930d0bc4eb40257d112148dc0",
     "packages": [
         {
             "name": "composer/semver",
@@ -1349,16 +1349,16 @@
         },
         {
             "name": "elasticsearch/elasticsearch",
-            "version": "v9.6.0",
+            "version": "v9.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/elastic/elasticsearch-php.git",
-                "reference": "1bef626b419d0a9b287697ef4fbeb0f194283df7"
+                "reference": "98c5781ddc9114bb7d3a3e91184791dd20bb4e69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/elastic/elasticsearch-php/zipball/1bef626b419d0a9b287697ef4fbeb0f194283df7",
-                "reference": "1bef626b419d0a9b287697ef4fbeb0f194283df7",
+                "url": "https://api.github.com/repos/elastic/elasticsearch-php/zipball/98c5781ddc9114bb7d3a3e91184791dd20bb4e69",
+                "reference": "98c5781ddc9114bb7d3a3e91184791dd20bb4e69",
                 "shasum": ""
             },
             "require": {
@@ -1401,10 +1401,10 @@
             ],
             "support": {
                 "issues": "https://github.com/elastic/elasticsearch-php/issues",
-                "source": "https://github.com/elastic/elasticsearch-php/tree/v9.6.0"
+                "source": "https://github.com/elastic/elasticsearch-php/tree/v9.6.1"
             },
-            "time": "2026-12-07T20:13:57+00:00",
-            "published-time": "2026-12-07T20:16:48+00:00"
+            "time": "2026-12-17T16:08:37+00:00",
+            "published-time": "2026-12-17T16:13:07+00:00"
         },
         {
             "name": "knplabs/knp-menu",
@@ -1829,16 +1829,16 @@
         },
         {
             "name": "open-telemetry/api",
-            "version": "1.13.0",
+            "version": "1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/api.git",
-                "reference": "2dace793114f43ce879c15cbbd34411add11272d"
+                "reference": "e42f595438fee20ab1a8db97982d399093a5bd21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/api/zipball/2dace793114f43ce879c15cbbd34411add11272d",
-                "reference": "2dace793114f43ce879c15cbbd34411add11272d",
+                "url": "https://api.github.com/repos/opentelemetry-php/api/zipball/e42f595438fee20ab1a8db97982d399093a5bd21",
+                "reference": "e42f595438fee20ab1a8db97982d399093a5bd21",
                 "shasum": ""
             },
             "require": {
@@ -1865,7 +1865,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.13.x-dev"
+                    "dev-main": "1.14.x-dev"
                 }
             },
             "autoload": {
@@ -1902,8 +1902,8 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-26T01:07:02+00:00",
-            "published-time": "2026-11-26T01:12:13+00:00"
+            "time": "2026-12-17T22:27:21+00:00",
+            "published-time": "2026-12-17T22:41:47+00:00"
         },
         {
             "name": "open-telemetry/context",
@@ -3521,16 +3521,16 @@
         },
         {
             "name": "survos/elastic-bundle",
-            "version": "2.47.22",
+            "version": "2.47.32",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/elastic-bundle.git",
-                "reference": "5a827e0fcc121dcf1a3c25b0debfd082efb18340"
+                "reference": "1f8e730d1ff85888ce6503c342bf43033fcad842"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/elastic-bundle/zipball/5a827e0fcc121dcf1a3c25b0debfd082efb18340",
-                "reference": "5a827e0fcc121dcf1a3c25b0debfd082efb18340",
+                "url": "https://api.github.com/repos/survos/elastic-bundle/zipball/1f8e730d1ff85888ce6503c342bf43033fcad842",
+                "reference": "1f8e730d1ff85888ce6503c342bf43033fcad842",
                 "shasum": ""
             },
             "require": {
@@ -3578,7 +3578,7 @@
             "description": "Elasticsearch index lifecycle for Symfony: create/populate/status, and Doctrine change spooling. The query and faceted-UI half lives in survos/search-bundle.",
             "support": {
                 "issues": "https://github.com/survos/elastic-bundle/issues",
-                "source": "https://github.com/survos/elastic-bundle/tree/2.47.22"
+                "source": "https://github.com/survos/elastic-bundle/tree/2.47.32"
             },
             "funding": [
                 {
@@ -3586,8 +3586,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T18:56:17+00:00",
-            "published-time": "2026-12-14T18:56:22+00:00"
+            "time": "2026-12-19T12:48:48+00:00",
+            "published-time": "2026-12-19T12:48:52+00:00"
         },
         {
             "name": "survos/fetch-bundle",
@@ -3955,16 +3955,16 @@
         },
         {
             "name": "survos/search-bundle",
-            "version": "2.47.22",
+            "version": "2.47.32",
             "source": {
                 "type": "git",
                 "url": "https://github.com/survos/search-bundle.git",
-                "reference": "683017ebdaf3df3bf38a1215e04362e198de9724"
+                "reference": "f0f7a952154c11826bfdf212d39c094aaaf32768"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/survos/search-bundle/zipball/683017ebdaf3df3bf38a1215e04362e198de9724",
-                "reference": "683017ebdaf3df3bf38a1215e04362e198de9724",
+                "url": "https://api.github.com/repos/survos/search-bundle/zipball/f0f7a952154c11826bfdf212d39c094aaaf32768",
+                "reference": "f0f7a952154c11826bfdf212d39c094aaaf32768",
                 "shasum": ""
             },
             "require": {
@@ -4045,7 +4045,7 @@
             ],
             "support": {
                 "issues": "https://github.com/survos/search-bundle/issues",
-                "source": "https://github.com/survos/search-bundle/tree/2.47.22"
+                "source": "https://github.com/survos/search-bundle/tree/2.47.32"
             },
             "funding": [
                 {
@@ -4053,8 +4053,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-14T18:55:52+00:00",
-            "published-time": "2026-12-14T18:56:22+00:00"
+            "time": "2026-12-19T11:58:25+00:00",
+            "published-time": "2026-12-19T12:48:59+00:00"
         },
         {
             "name": "survos/slugline",
@@ -7814,12 +7814,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mcp-bundle.git",
-                "reference": "2f54e8d34e135c26a5e87aa1560212740c964b4a"
+                "reference": "9295e262d2b352043f61deead16fb6725b9065d2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mcp-bundle/zipball/2f54e8d34e135c26a5e87aa1560212740c964b4a",
-                "reference": "2f54e8d34e135c26a5e87aa1560212740c964b4a",
+                "url": "https://api.github.com/repos/symfony/mcp-bundle/zipball/9295e262d2b352043f61deead16fb6725b9065d2",
+                "reference": "9295e262d2b352043f61deead16fb6725b9065d2",
                 "shasum": ""
             },
             "require": {
@@ -7905,8 +7905,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-14T00:47:18+00:00",
-            "published-time": "2026-12-14T00:47:48+00:00"
+            "time": "2026-12-17T18:05:39+00:00",
+            "published-time": "2026-12-18T20:34:39+00:00"
         },
         {
             "name": "symfony/messenger",
@@ -12720,16 +12720,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.6.3",
+            "version": "14.6.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf"
+                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf",
-                "reference": "f8799c29217d9f8c91fa0948e68dc8ec67b0e0bf",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
+                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
                 "shasum": ""
             },
             "require": {
@@ -12747,7 +12747,7 @@
                 "sebastian/version": "^7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.5.2"
+                "phpunit/phpunit": "^13.5.4"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -12785,7 +12785,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.3"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.4"
             },
             "funding": [
                 {
@@ -12801,8 +12801,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-16T08:50:00+00:00",
-            "published-time": "2026-12-16T08:50:46+00:00"
+            "time": "2026-12-17T15:01:45+00:00",
+            "published-time": "2026-12-17T15:02:40+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
