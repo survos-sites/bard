@@ -25,7 +25,7 @@ final class Work implements RouteParametersInterface
 
     /** @var Collection<int, Chapter> */
     #[ORM\OneToMany(targetEntity: Chapter::class, mappedBy: 'work', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     public Collection $chapters;
 
     public function isPlay(): bool

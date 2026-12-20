@@ -33,7 +33,7 @@ final class VectorService
      * machine and every run -- the store upserts instead of duplicating, and
      * re-embedding after a database purge is idempotent rather than additive.
      */
-    private const NAMESPACE = 'c549a663-c7ea-4e5d-85be-3c4cdb355c81';
+    private const UUID_NAMESPACE = 'c549a663-c7ea-4e5d-85be-3c4cdb355c81';
 
     public function __construct(
         private readonly EntityManagerInterface $em,
@@ -144,7 +144,7 @@ final class VectorService
         $metadata->setTitle(sprintf('%s, %s', $work->title, $act));
 
         return new TextDocument(
-            id: Uuid::v5(Uuid::fromString(self::NAMESPACE), sprintf('%s:%d:%d', $work->id, $scene->section, $scene->scene))->toRfc4122(),
+            id: Uuid::v5(Uuid::fromString(self::UUID_NAMESPACE), sprintf('%s:%d:%d', $work->id, $scene->section, $scene->scene))->toRfc4122(),
             content: $content,
             metadata: $metadata,
         );

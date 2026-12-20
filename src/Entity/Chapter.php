@@ -18,7 +18,7 @@ final class Chapter
 {
     /** @var Collection<int, Paragraph> */
     #[ORM\OneToMany(targetEntity: Paragraph::class, mappedBy: 'chapter', cascade: ['persist'], orphanRemoval: true)]
-    #[ORM\OrderBy(['ordinal' => 'ASC'])]
+    #[ORM\OrderBy(['ordinal' => \SortDirection::Ascending])]
     public Collection $paragraphs;
 
     public function __construct(
