@@ -130,6 +130,9 @@ final readonly class LanternService
         $staging = ['workId' => $workId, 'edition' => 'folger', 'workQid' => $source['article']['wikidata'], 'source' => $source['tei'],
             'scriptSha256' => hash('sha256', $xml), 'castSha256' => hash('sha256', $catalog),
             'roles' => $roles, 'events' => $events];
+        if ($casting = $this->sources->casting($workId)) {
+            $staging['casting'] = $casting;
+        }
         return ['script' => $xml, 'cast' => $catalog, 'staging' => $staging];
     }
 }

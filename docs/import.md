@@ -37,3 +37,25 @@ Five other shared QIDs remain under review in reviewQids. They may describe hist
 The script and catalog endpoints use the same work ID as MCP get_staging. Omit scene for the whole play or pass a two-digit Lantern scene such as 01. Each event carries the TEI direction ID, Lantern scene and shot, cue type, participants, text and resulting explicit stage presence. A mixed direction can yield multiple events on the same shot. A direction within dialogue splits the Lantern line at the cue. This does not increase the speech count. “Within” maps to offscreen speech. Presence is reconstructed from explicit entrances and exits. It is not a camera or movement plan.
 
 RPH checks both SHA-256 digests against the downloaded XML before creating a draft. Run `php bin/console bard:import comedyerrors bard-comedyerrors-folger` in RPH against the matching BARD_URL. The shot catalog preserves source metadata, while the Lantern file owns editable words and action. Existing drafts are never replaced.
+
+## Casting breakdowns
+
+`resources/casting.json` contains optional editorial suggestions keyed by work and
+full TEI person ID. Keep these outside the generated identity snapshot. Each
+`get_staging` response can carry a `casting` object with a production, source URL
+and roles. Resolve a solo cue through `roles[cue][0]` before looking it up in
+`casting.roles`. Twin links refer to another TEI ID in the same play.
+
+- `playingAge` is the inclusive range advertised by the linked production.
+  Mercury Theatre's twenties and thirties span 20–39.
+- `speeches` identifies relevant passages in the pinned TEI at staging.source.
+  Dialogue includes jokes and unreliable witnesses.
+- `description` and `look` are Bardado interpretations. Andrew's lanky build
+  and Maria's short stature are casting choices. Neither measurements nor
+  HumGen settings belong in the scholarly role record.
+
+The pinned Comedy of Errors has a work link (Q506505) and no person-level
+Wikidata links. A check of P674, incoming P1441 and name searches for the
+twins found no verified matches. Keep the TEI IDs distinct. Revisit when
+Wikidata or ShakeDraCor gains coverage. A role in an audition notice is
+insufficient evidence for a QID.

@@ -13,7 +13,7 @@ final readonly class BardTools
     public function __construct(private \App\Service\LanternService $lantern, private WorkRepository $works, private PlayEdition $edition,
         private \App\Service\CharacterDirectory $directory, private \App\Service\RoleCounts $counts) {}
 
-    #[McpTool(name: 'get_staging', description: 'Folger cues in document order with TEI identifiers, Lantern shot IDs, targets and onStage after each direction. Optional scene is a Lantern scene id such as 01. Roles map Lantern cues to TEI IDs.')]
+    #[McpTool(name: 'get_staging', description: 'Folger cues in document order with TEI identifiers, Lantern shot IDs, targets and onStage after each direction. Optional scene is a Lantern scene id such as 01. Roles map Lantern cues to TEI IDs. Optional casting.roles gives editorial briefs by full TEI ID and playing ages from a named production.')]
     public function staging(string $workId, string $scene = ''): array
     {
         $data = $this->lantern->documents($workId)['staging'];

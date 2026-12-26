@@ -35,6 +35,27 @@ final class LanternServiceTest extends TestCase
         self::assertSame('stg-1400-1', $events['stg-1400.1b']['shot']);
     }
 
+    public function testCastingReferences(): void
+    {
+        foreach (['comedyerrors', '12night'] as $work) {
+            $staging = $this->service->documents($work)['staging'];
+            $xp = $this->edition->tei($work);
+            $roles = $staging['casting']['roles'];
+            self::assertNotEmpty($roles);
+            foreach ($roles as $id => $brief) {
+                self::assertContains([$id], $staging['roles']);
+                foreach ($brief['speeches'] ?? [] as $speech) {
+                    self::assertSame(1, $xp->query("//t:sp[@xml:id='$speech']")->length);
+                }
+                if (isset($brief['twin'])) {
+                    self::assertSame($id, $roles[$brief['twin']]['twin']);
+                }
+            }
+        }
+        self::assertSame('lanky', $roles['AndrewAguecheek_TN']['look']['build']);
+        self::assertSame([35, 45], $roles['Maria_TN']['playingAge']);
+    }
+
     public function testAllSpokenTextAndStageIdsSurviveInOrder(): void
     {
         foreach ($this->edition->works() as $work) {
